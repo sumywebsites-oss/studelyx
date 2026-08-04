@@ -1,0 +1,75 @@
+[2m16:34:55[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/catalog/page?url=https%3A%2F%2Fpidruchnyk.com.ua%2F8klas%2F[39m
+Error: connect ECONNREFUSED 127.0.0.1:4178
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16)
+[2m16:37:02[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /api/catalog/page?url=https%3A%2F%2Fpidruchnyk.com.ua%2F8klas%2F[39m
+Error: connect ECONNREFUSED 127.0.0.1:4178
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16)
+[2m18:03:52[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mCapacitor plugin "StudyFlowDownloads" already registered. Cannot register plugins twice.
+[2m18:23:18[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: #instantiateWasm: UnknownErrorException: Ensure that the `wasmUrl` API parameter is provided.
+[2m18:23:18[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: #getJsModule: TypeError: Failed to resolve module specifier 'nullopenjpeg_nowasm_fallback.js'
+[2m18:23:18[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p1_1": "JpxError: OpenJPEG failed to initialize".
+[2m18:23:18[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p1_2": "JpxError: OpenJPEG failed to initialize".
+[2m18:23:18[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p2_1": "JpxError: OpenJPEG failed to initialize".
+[2m18:23:18[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p2_2": "JpxError: OpenJPEG failed to initialize".
+[2m18:23:18[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m18:23:18[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m18:23:18[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m18:23:18[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m18:23:35[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m18:23:35[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m18:23:44[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m18:23:44[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m18:30:13[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: #instantiateWasm: UnknownErrorException: Ensure that the `wasmUrl` API parameter is provided.
+[2m18:30:13[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: #getJsModule: TypeError: Failed to resolve module specifier 'nullopenjpeg_nowasm_fallback.js'
+[2m18:30:13[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p2_1": "JpxError: OpenJPEG failed to initialize".
+[2m18:30:13[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p2_2": "JpxError: OpenJPEG failed to initialize".
+[2m18:30:14[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m18:30:14[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m18:40:47[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: #instantiateWasm: UnknownErrorException: Ensure that the `wasmUrl` API parameter is provided.
+[2m18:40:47[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: #getJsModule: TypeError: Failed to resolve module specifier 'nullopenjpeg_nowasm_fallback.js'
+[2m18:40:47[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p2_1": "JpxError: OpenJPEG failed to initialize".
+[2m18:40:47[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p2_2": "JpxError: OpenJPEG failed to initialize".
+[2m18:40:47[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: #instantiateWasm: UnknownErrorException: Ensure that the `wasmUrl` API parameter is provided.
+[2m18:40:47[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: #getJsModule: TypeError: Failed to resolve module specifier 'nullopenjpeg_nowasm_fallback.js'
+[2m18:40:47[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p2_1": "JpxError: OpenJPEG failed to initialize".
+[2m18:40:47[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p2_2": "JpxError: OpenJPEG failed to initialize".
+[2m18:41:36[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: #instantiateWasm: UnknownErrorException: Ensure that the `wasmUrl` API parameter is provided.
+[2m18:41:36[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: #getJsModule: TypeError: Failed to resolve module specifier 'nullopenjpeg_nowasm_fallback.js'
+[2m18:41:36[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p2_1": "JpxError: OpenJPEG failed to initialize".
+[2m18:41:36[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p2_2": "JpxError: OpenJPEG failed to initialize".
+[2m18:41:36[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m18:41:36[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m18:41:48[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m18:41:48[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m18:41:48[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p1_1": "JpxError: OpenJPEG failed to initialize".
+[2m18:41:48[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p1_2": "JpxError: OpenJPEG failed to initialize".
+[2m18:41:49[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m18:41:49[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m18:41:51[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m18:41:51[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m18:42:12[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m18:42:12[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m19:31:36[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: #instantiateWasm: UnknownErrorException: Ensure that the `wasmUrl` API parameter is provided.
+[2m19:31:36[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: #getJsModule: TypeError: Failed to resolve module specifier 'nullopenjpeg_nowasm_fallback.js'
+[2m19:31:36[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p2_1": "JpxError: OpenJPEG failed to initialize".
+[2m19:31:36[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p2_2": "JpxError: OpenJPEG failed to initialize".
+[2m19:31:36[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: #instantiateWasm: UnknownErrorException: Ensure that the `wasmUrl` API parameter is provided.
+[2m19:31:36[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: #getJsModule: TypeError: Failed to resolve module specifier 'nullopenjpeg_nowasm_fallback.js'
+[2m19:31:36[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p2_1": "JpxError: OpenJPEG failed to initialize".
+[2m19:31:36[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p2_2": "JpxError: OpenJPEG failed to initialize".
+[2m19:31:36[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: #instantiateWasm: UnknownErrorException: Ensure that the `wasmUrl` API parameter is provided.
+[2m19:31:36[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: #getJsModule: TypeError: Failed to resolve module specifier 'nullopenjpeg_nowasm_fallback.js'
+[2m19:31:36[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p2_1": "JpxError: OpenJPEG failed to initialize".
+[2m19:31:36[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p2_2": "JpxError: OpenJPEG failed to initialize".
+[2m19:40:23[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: #instantiateWasm: UnknownErrorException: Ensure that the `wasmUrl` API parameter is provided.
+[2m19:40:23[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: #getJsModule: TypeError: Failed to resolve module specifier 'nullopenjpeg_nowasm_fallback.js'
+[2m19:40:23[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p2_1": "JpxError: OpenJPEG failed to initialize".
+[2m19:40:23[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p2_2": "JpxError: OpenJPEG failed to initialize".
+[2m19:40:23[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: #instantiateWasm: UnknownErrorException: Ensure that the `wasmUrl` API parameter is provided.
+[2m19:40:23[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: #getJsModule: TypeError: Failed to resolve module specifier 'nullopenjpeg_nowasm_fallback.js'
+[2m19:40:23[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p2_1": "JpxError: OpenJPEG failed to initialize".
+[2m19:40:23[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p2_2": "JpxError: OpenJPEG failed to initialize".
+[2m19:40:23[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: #instantiateWasm: UnknownErrorException: Ensure that the `wasmUrl` API parameter is provided.
+[2m19:40:23[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: #getJsModule: TypeError: Failed to resolve module specifier 'nullopenjpeg_nowasm_fallback.js'
+[2m19:40:23[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p2_1": "JpxError: OpenJPEG failed to initialize".
+[2m19:40:23[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p2_2": "JpxError: OpenJPEG failed to initialize".

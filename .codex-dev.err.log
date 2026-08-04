@@ -1,0 +1,50 @@
+[2m01:21:44[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: #instantiateWasm: UnknownErrorException: Ensure that the `wasmUrl` API parameter is provided.
+[2m01:21:44[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: #getJsModule: TypeError: Failed to resolve module specifier 'nullopenjpeg_nowasm_fallback.js'
+[2m01:21:44[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p2_1": "JpxError: OpenJPEG failed to initialize".
+[2m01:21:44[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p2_2": "JpxError: OpenJPEG failed to initialize".
+[2m01:21:44[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m01:21:44[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m01:22:20[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m01:22:20[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m01:22:20[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p1_1": "JpxError: OpenJPEG failed to initialize".
+[2m01:22:20[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p1_2": "JpxError: OpenJPEG failed to initialize".
+[2m01:22:20[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m01:22:20[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m01:22:52[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m01:22:52[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m01:22:52[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m01:22:52[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m01:23:09[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: #instantiateWasm: UnknownErrorException: Ensure that the `wasmUrl` API parameter is provided.
+[2m01:23:09[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: #getJsModule: TypeError: Failed to resolve module specifier 'nullopenjpeg_nowasm_fallback.js'
+[2m01:23:09[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p1_1": "JpxError: OpenJPEG failed to initialize".
+[2m01:23:09[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p1_2": "JpxError: OpenJPEG failed to initialize".
+[2m01:23:09[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p2_1": "JpxError: OpenJPEG failed to initialize".
+[2m01:23:09[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Unable to decode image "img_p2_2": "JpxError: OpenJPEG failed to initialize".
+[2m01:23:09[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m01:23:09[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m01:23:09[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+[2m01:23:09[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mWarning: Dependent image isn't ready yet
+node:internal/fs/watchers:321
+    const error = new UVException({
+                  ^
+
+Error: EBUSY: resource busy or locked, watch 'C:\Users\danyk\Desktop\Study8\release-patch\win-unpacked\electron.exe'
+    at FSWatcher.<computed> (node:internal/fs/watchers:321:19)
+    at Object.watch (node:fs:2548:36)
+    at createFsWatchInstance (file:///C:/Users/danyk/Desktop/Study8/node_modules/vite/dist/node/chunks/node.js:9201:16)
+    at setFsWatchListener (file:///C:/Users/danyk/Desktop/Study8/node_modules/vite/dist/node/chunks/node.js:9243:14)
+    at NodeFsHandler._watchWithNodeFs (file:///C:/Users/danyk/Desktop/Study8/node_modules/vite/dist/node/chunks/node.js:9358:20)
+    at NodeFsHandler._handleFile (file:///C:/Users/danyk/Desktop/Study8/node_modules/vite/dist/node/chunks/node.js:9402:24)
+    at NodeFsHandler._addToNodeFs (file:///C:/Users/danyk/Desktop/Study8/node_modules/vite/dist/node/chunks/node.js:9576:26)
+Emitted 'error' event on FSWatcher instance at:
+    at FSWatcher._handleError (file:///C:/Users/danyk/Desktop/Study8/node_modules/vite/dist/node/chunks/node.js:10375:146)
+    at NodeFsHandler._addToNodeFs (file:///C:/Users/danyk/Desktop/Study8/node_modules/vite/dist/node/chunks/node.js:9581:18) {
+  errno: -4082,
+  syscall: 'watch',
+  code: 'EBUSY',
+  path: 'C:\\Users\\danyk\\Desktop\\Study8\\release-patch\\win-unpacked\\electron.exe',
+  filename: 'C:\\Users\\danyk\\Desktop\\Study8\\release-patch\\win-unpacked\\electron.exe'
+}
+
+Node.js v24.18.0
+Vite stopped with code 1

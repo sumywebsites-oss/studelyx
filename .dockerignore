@@ -1,0 +1,17 @@
+node_modules
+android
+data
+public/textbooks
+dist/textbooks
+bug-review-*
+tmp
+*.apk
+*.aab
+*.rar
+*.zip
+.git
+.idea
+.vscode
+.env*
+GOOGLE-CLIENT-ID.txt
+*.log

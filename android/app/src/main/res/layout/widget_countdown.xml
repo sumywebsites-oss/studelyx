@@ -1,0 +1,8 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget_root" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="12dp" android:background="@drawable/widget_card">
+<LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+<TextView android:id="@+id/widget_caption" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textColor="#B9D3FA" android:textSize="12sp" android:text="@string/widget_countdown_name"/>
+<TextClock android:id="@+id/widget_clock" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="#B9D3FA" />
+</LinearLayout>
+<Chronometer android:id="@+id/widget_timer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="28sp" android:textColor="#FFFFFF" android:textStyle="bold"/>
+<TextView android:id="@+id/widget_subject" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" android:textColor="#E9F2FF" android:maxLines="1" android:ellipsize="end"/>
+</LinearLayout>

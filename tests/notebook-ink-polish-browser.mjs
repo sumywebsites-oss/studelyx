@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict'
+import {mkdir,readFile} from 'node:fs/promises'
+import {waitForData} from './browserWait.mjs'
+const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright')
+const origin=process.env.STUDY_TEST_URL||'http://127.0.0.1:5197'
+const browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH}),context=await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'reduce',geolocation:{latitude:50.45,longitude:30.52},permissions:['geolocation']})
+let code=61
+await context.route('**/*',r=>{const url=new URL(r.request().url());if(url.hostname==='api.open-meteo.com'){assert.match(url.searchParams.get('current'),/is_day/);return r.fulfill({json:{current:{temperature_2m:12,apparent_temperature:11,weather_code:code,is_day:0}}})}return url.origin===origin?r.continue():r.abort()})
+const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());page.setDefaultTimeout(20000)
+await mkdir('tests/artifacts',{recursive:true})
+const go=path=>page.evaluate(path=>location.hash='#'+path,path)
+const get=()=>page.evaluate(async()=>(await import('/src/database/db.ts')).db.notebooks.get('ink-qa'))
+try{
+ await page.goto(origin,{waitUntil:'domcontentloaded',timeout:90000})
+ await page.evaluate(async()=>{const {db}=await import('/src/database/db.ts'),{createUserProfile}=await import('/src/services/setup.ts'),{useAppStore}=await import('/src/store/useAppStore.ts');const uid=await createUserProfile({name:'Ink QA',grade:8,language:'ru',theme:'dark',includeBooks:false,includeSources:false}),s=await db.settings.where('userId').equals(uid).first();await db.settings.update(s.id,{fontFamily:'Inter',lessonNotifications:false,homeworkNotifications:false});const now=new Date().toISOString();await db.notebooks.add({id:'ink-qa',userId:uid,subjectId:'algebra',title:'Рабочая тетрадь',kind:'digital',pages:['','Вторая страница'],fileIds:[],createdAt:now,updatedAt:now});await useAppStore.getState().selectUser(uid);useAppStore.getState().setDefaultUserId(uid);localStorage.setItem('studyflow-weather-enabled','true')})
+ await go('/subjects?subject=algebra');const panel=page.locator('.notebook-section');await panel.getByRole('button',{name:'Открыть',exact:true}).click()
+ const viewer=panel.locator('.notebook-viewer'),text=viewer.getByRole('textbox',{name:'Текст на странице',exact:true})
+ await text.fill('Пишу прямо на листе\nx = 12')
+ await waitForData(page,async()=>(await(await import('/src/database/db.ts')).db.notebooks.get('ink-qa')).pages[0].includes('x = 12'))
+ await viewer.getByRole('button',{name:'Курсив',exact:true}).click();await viewer.getByRole('combobox',{name:'Шрифт страницы',exact:true}).selectOption('serif')
+ await viewer.getByRole('button',{name:'Карандаш',exact:true}).click()
+ const layer=viewer.locator('.notebook-ink-layer');await layer.scrollIntoViewIfNeeded();let box=await layer.boundingBox()
+ const draw=async()=>{box=await layer.boundingBox();await page.mouse.move(box.x+box.width*.25,box.y+box.height*.22);await page.mouse.down();await page.mouse.move(box.x+box.width*.65,box.y+box.height*.35,{steps:10});await page.mouse.up()}
+ await draw();await waitForData(page,async()=>(await(await import('/src/database/db.ts')).db.notebooks.get('ink-qa')).pageMeta?.[0]?.ink?.length===1)
+ await viewer.getByRole('button',{name:'Прямая линия',exact:true}).click();await layer.scrollIntoViewIfNeeded();await draw()
+ await waitForData(page,async()=>(await(await import('/src/database/db.ts')).db.notebooks.get('ink-qa')).pageMeta?.[0]?.ink?.length===2)
+ await viewer.getByRole('button',{name:'Отменить изменение страницы',exact:true}).click();await waitForData(page,async()=>(await(await import('/src/database/db.ts')).db.notebooks.get('ink-qa')).pageMeta?.[0]?.ink?.length===1)
+ await viewer.getByRole('button',{name:'Повторить изменение страницы',exact:true}).click();await waitForData(page,async()=>(await(await import('/src/database/db.ts')).db.notebooks.get('ink-qa')).pageMeta?.[0]?.ink?.length===2)
+ await viewer.getByRole('button',{name:'Показать линейку',exact:true}).click();await viewer.locator('.notebook-ruler').waitFor()
+ await viewer.getByRole('button',{name:'Текст',exact:true}).click();await text.focus();await page.keyboard.press('Control+z');await waitForData(page,async()=>(await(await import('/src/database/db.ts')).db.notebooks.get('ink-qa')).pageMeta?.[0]?.ink?.length===1)
+ await page.keyboard.press('Control+y');await waitForData(page,async()=>(await(await import('/src/database/db.ts')).db.notebooks.get('ink-qa')).pageMeta?.[0]?.ink?.length===2)
+ await text.fill('Последняя запись перед переходом')
+ await viewer.getByRole('button',{name:'Следующая страница тетради',exact:true}).click();assert.equal((await get()).pages[0],'Последняя запись перед переходом')
+ await text.fill('Свой текст второй страницы');await viewer.getByRole('button',{name:'Предыдущая страница тетради',exact:true}).click();assert.equal((await get()).pages[1],'Свой текст второй страницы')
+ await page.reload({waitUntil:'domcontentloaded'});await panel.getByRole('button',{name:'Открыть',exact:true}).click();await viewer.locator('[data-ink-id]').first().waitFor()
+ assert.equal(await text.textContent(),'Последняя запись перед переходом');assert.equal((await get()).pageMeta[0].textStyle.italic,true);assert.equal(await viewer.locator('[data-ink-id]').count(),2)
+ await viewer.getByRole('button',{name:'Ластик',exact:true}).click();await layer.scrollIntoViewIfNeeded();box=await layer.boundingBox();await page.mouse.click(box.x+box.width*.4,box.y+box.height*.27);await waitForData(page,async()=>(await(await import('/src/database/db.ts')).db.notebooks.get('ink-qa')).pageMeta?.[0]?.ink?.length===1)
+ await viewer.screenshot({path:'tests/artifacts/notebook-live-desktop.png'})
+ const checks=await page.evaluate(async()=>{const {db}=await import('/src/database/db.ts'),{saveNotebookContent,notebookContent}=await import('/src/services/notebookInk.ts'),{pageMetadata}=await import('/src/services/notebookPagesModel.ts'),{createProfileSnapshot}=await import('/src/services/sync.ts');const n=await db.notebooks.get('ink-qa'),base=notebookContent(n,0),id=pageMetadata(n)[0].id;let foreign=false,stale=false;try{await saveNotebookContent('foreign',n.id,id,base,{...base,text:'bad'})}catch{foreign=true}try{await saveNotebookContent(n.userId,n.id,id,{...base,text:'stale'},{...base,text:'bad'})}catch{stale=true}const snap=await createProfileSnapshot(n.userId);return{foreign,stale,ink:snap.tables.notebooks.find(p=>p.id===n.id).pageMeta[0].ink.length}})
+ assert.deepEqual(checks,{foreign:true,stale:true,ink:1})
+ await go('/homework');await page.getByRole('button',{name:'Добавить задание',exact:true}).first().click();const modal=page.getByRole('dialog');await modal.getByRole('button',{name:'Далее →',exact:true}).click();assert.equal(await modal.locator('[data-form-section="1"]').isVisible(),true);await modal.getByRole('button',{name:'Назад',exact:true}).click();await modal.locator('.modal-header button').click()
+ await go('/settings?section=data');await page.getByRole('combobox',{name:'Состав экспорта',exact:true}).selectOption('full');const downloadEvent=page.waitForEvent('download');await page.getByRole('button',{name:'Скачать полную копию',exact:true}).click();const backup=JSON.parse(await readFile(await(await downloadEvent).path(),'utf8'));assert.equal(backup.notebooks.find(n=>n.id==='ink-qa').pageMeta[0].ink.length,1);await page.getByRole('combobox',{name:'Состав экспорта',exact:true}).selectOption('schedule');await page.locator('.universal-import .schedule-share-dialog').waitFor();await page.locator('.universal-import').screenshot({path:'tests/artifacts/data-transfer-unified.png'})
+ await go('/');await page.locator('.season-particles[data-season="rain"]').waitFor({state:'attached'});await page.locator('.season-night-moon').waitFor();assert.equal(await page.getByText('Мой макет',{exact:true}).count(),0)
+ await page.screenshot({path:'tests/artifacts/weather-rain-night.png'});code=75;await page.reload({waitUntil:'domcontentloaded'});await page.locator('.season-particles[data-season="winter"]').waitFor({state:'attached'})
+ await go('/subjects?subject=algebra');await panel.getByRole('button',{name:'Открыть',exact:true}).click();await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await viewer.screenshot({path:'tests/artifacts/notebook-live-mobile.png'})
+ // A parallel edit must not be silently overwritten, and an unsaved draft must survive reload.
+ await text.fill('Мой несохранённый черновик');await page.evaluate(async()=>{const {db}=await import('/src/database/db.ts'),n=await db.notebooks.get('ink-qa');await db.notebooks.update(n.id,{pages:['Из другого окна',n.pages[1]]})})
+ await viewer.locator('.notebook-ink-error').waitFor();assert.equal((await get()).pages[0],'Из другого окна');assert.equal(await text.textContent(),'Мой несохранённый черновик')
+ await page.reload({waitUntil:'domcontentloaded'});await panel.getByRole('button',{name:'Открыть',exact:true}).click();assert.equal(await text.textContent(),'Мой несохранённый черновик');await viewer.locator('.notebook-ink-error').waitFor();assert.equal((await get()).pages[0],'Из другого окна')
+ assert.deepEqual(errors,[]);console.log('PASS: live notebook typing, tools, autosave on navigation/reload, fonts/italic, undo/redo keys, eraser, full backup/snapshot/ownership, conflict recovery; next/back, unified exports, rain/snow/night, mobile')
+}catch(e){await page.screenshot({path:'tests/artifacts/notebook-ink-failure.png'});console.error(errors);throw e}finally{await context.close();await browser.close()}

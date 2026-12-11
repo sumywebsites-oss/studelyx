@@ -1,0 +1,18 @@
+.onboarding-policy-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+.onboarding-policy-row .onboarding-policy-acceptance { display:flex; flex:1 1 240px; align-items:flex-start; gap:10px; width:auto; margin:0; padding:8px 0; line-height:1.5; }
+.onboarding-policy-acceptance input[type=checkbox] { flex:0 0 18px; width:18px; height:18px; min-height:18px; margin-top:2px; }
+.onboarding-policy-acceptance span { flex:1; min-width:0; font-size:13px; }
+.onboarding-policy-row > button { flex:none; }
+.onboarding-optional { border:1px solid var(--line); border-radius:14px; padding:14px; }
+.onboarding-optional > summary { cursor:pointer; color:var(--text-2); font-size:14px; }
+.onboarding-optional[open] > summary { margin-bottom:16px; }
+.onboarding-optional .onboarding-profile-details { margin-bottom:14px; }
+@media(max-width:560px){
+ .onboarding-card::after { right:0; }
+ .onboarding-card.onboarding-step-1 { width:100%; max-width:100%; min-width:0; box-sizing:border-box; }
+ .onboarding-card.onboarding-step-1 > * { min-width:0; max-width:100%; }
+ .onboarding-card.onboarding-step-1 .setup-fields,.onboarding-card.onboarding-step-1 .onboarding-class-row,.onboarding-card.onboarding-step-1 .onboarding-preferences-row { min-width:0; width:100%; }
+ .onboarding-card.onboarding-step-1 .onboarding-profile-details,.onboarding-card.onboarding-step-1 .onboarding-preferences-row { grid-template-columns:minmax(0,1fr); }
+ .onboarding-card.onboarding-step-1 .profile-age-inputs { grid-template-columns:minmax(0,1fr); }
+ .onboarding-card.onboarding-step-1 :is(input,select,button) { max-width:100%; }
+}

@@ -1,0 +1,12 @@
+.download-tools, .download-filters { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; margin: 0 0 16px; }
+.download-tools > button, .download-link summary { display: inline-flex; align-items: center; gap: 8px; }
+.download-link summary { cursor: pointer; list-style: none; }
+.download-link summary::-webkit-details-marker { display: none; }
+.download-link[open] { flex: 1 1 100%; }
+.download-link form { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+.download-link input { flex: 1 1 14rem; min-width: 0; }
+.download-filters button { display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text-2); border-radius: 9px; }
+.download-filters button[aria-pressed=true] { background: var(--accent-soft); color: var(--accent-2); border-color: var(--accent); }
+.download-filters button span { font-variant-numeric: tabular-nums; }
+.downloads-page .download-item { border: 1px solid var(--line); }
+.downloads-page .download-state { border: 1px solid currentColor; }

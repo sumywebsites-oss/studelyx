@@ -1,0 +1,14 @@
+.dashboard-clock{font-variant-numeric:tabular-nums}.dashboard-clock.clock-style-analog{display:flex;align-items:center;gap:12px}.analog-clock-face{width:70px!important;height:70px!important;flex:0 0 70px;color:var(--text)}.clock-face-rim{fill:var(--surface);stroke:var(--line);stroke-width:2}.clock-tick{stroke:var(--text-3);stroke-width:2}.clock-hand-hour{stroke:var(--text);stroke-width:5;stroke-linecap:round}.clock-hand-minute{stroke:var(--text-2);stroke-width:3;stroke-linecap:round}.clock-hand-second{stroke:var(--accent);stroke-width:1.5}.clock-pin{fill:var(--accent)}
+.clock-tiles{display:flex;align-items:center;gap:5px}.clock-tile{display:grid;place-items:center;padding:8px;min-width:2.1em;border:1px solid var(--line);border-radius:6px;background:linear-gradient(var(--surface) 49%,var(--line) 50%,var(--surface) 51%);font-family:Inter,system-ui,sans-serif;font-size:1.2em;font-weight:650;color:var(--text)}.clock-period{font-size:.65em}.clock-preview{display:flex;justify-content:center;padding:18px;border:1px solid var(--line);border-radius:12px;margin-block:12px}.clock-preview .dashboard-clock{padding:12px}
+.dashboard-compact-widgets .analog-clock-face{width:42px!important;height:42px!important;flex-basis:42px}.dashboard-compact-widgets .clock-tile{padding:5px;min-width:1.8em;font-size:.82rem}.dashboard-widget-size-small .analog-clock-face{width:42px!important;height:42px!important;flex-basis:42px}.dashboard-widget-size-large .analog-clock-face{width:90px!important;height:90px!important;flex-basis:90px}
+.dashboard-clock.clock-style-tiles{display:flex;align-items:center;width:max-content;max-width:100%;grid-template-columns:none}
+.dashboard-clock-expanded { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:16px; overflow:auto; text-align:center; }
+.dashboard-clock-expanded > .dashboard-clock { border:0; background:none; padding:0; width:auto; max-width:100%; height:auto; flex:none; font-size:1.35rem; }
+.dashboard-clock-expanded > .dashboard-clock strong { font-size:inherit; }
+.dashboard-clock-expanded > p { margin:0; font-size:.8rem; color:var(--text-2); }
+.dashboard-clock-next { border-top:1px solid var(--line); padding-top:12px; display:grid; gap:6px; width:100%; overflow-wrap:anywhere; }
+.dashboard-clock-next small,.dashboard-clock-next span { font-size:.7rem; color:var(--text-2); }
+.dashboard-clock-next strong { font-size:.85rem; }
+.dashboard-clock-expanded.dashboard-widget-size-small { padding:8px; }
+.dashboard-clock-expanded.dashboard-widget-size-small .dashboard-clock { font-size:1rem; }
+.dashboard-clock-expanded .clock-tiles { flex-wrap:wrap; justify-content:center; }

@@ -1,0 +1,4 @@
+{
+  "pattern": "^(?:Ctrl\\+(?:Shift\\+)?|Alt\\+(?:Shift\\+)?)[A-Z0-9]$",
+  "reserved": ["Ctrl+A","Ctrl+C","Ctrl+F","Ctrl+L","Ctrl+N","Ctrl+P","Ctrl+R","Ctrl+S","Ctrl+T","Ctrl+V","Ctrl+W","Ctrl+X","Ctrl+Y","Ctrl+Z","Ctrl+Shift+I","Ctrl+Shift+J","Ctrl+Shift+N","Ctrl+Shift+T","Ctrl+Shift+W","Ctrl+Shift+Z"]
+}

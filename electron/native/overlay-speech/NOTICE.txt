@@ -1,0 +1,8 @@
+The Windows x64 overlay uses whisper.cpp v1.8.4 (CPU) and the multilingual Whisper base model, quantized to Q5_1. The MIT licenses for whisper.cpp and the Whisper model are included in this directory.
+Runtime: https://github.com/ggml-org/whisper.cpp/releases/tag/v1.8.4
+whisper-bin-x64.zip SHA-256: 74f973345cb52ef5ba3ec9e7e7af8e48cc8c71722d1528603b80588a11f82e3e
+Model: https://huggingface.co/ggerganov/whisper.cpp/blob/main/ggml-base-q5_1.bin
+Model SHA-256: 422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898
+
+Microsoft Visual C++ Redistributable x64 (14.52.37029.0) provides msvcp140.dll, vcruntime140.dll, vcruntime140_1.dll and vcomp140.dll for the speech executable. These Microsoft files come from the Visual Studio VC Redist x64 CRT and OpenMP directories.
+https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files

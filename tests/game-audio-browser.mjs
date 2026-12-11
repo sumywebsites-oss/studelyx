@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict';
+import {mkdir,readFile} from 'node:fs/promises';
+import {waitForData} from './browserWait.mjs';
+const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright'),origin=process.env.STUDY_TEST_URL||'http://127.0.0.1:5198';
+const browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,args:['--mute-audio','--autoplay-policy=no-user-gesture-required']}),context=await browser.newContext({viewport:{width:1500,height:1000},reducedMotion:'reduce'});
+await context.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(30000);
+const go=route=>page.evaluate(route=>location.hash='#'+route,route);
+try{
+ await mkdir('tests/artifacts',{recursive:true});await page.goto(origin,{waitUntil:'domcontentloaded',timeout:90000});await page.locator('.onboarding-page').waitFor();
+ const uid=await page.evaluate(async()=>{const{createUserProfile}=await import('/src/services/setup.ts'),{useAppStore}=await import('/src/store/useAppStore.ts'),{db}=await import('/src/database/db.ts');const id=await createUserProfile({name:'Game audio QA',grade:8,language:'ru',theme:'dark',includeBooks:false,includeSources:false});await db.settings.update('settings-'+id,{interfaceSounds:false,reducedMotion:true,seasonalEffects:false,fontFamily:'Inter',lessonNotifications:false,homeworkNotifications:false});await useAppStore.getState().selectUser(id);useAppStore.getState().setDefaultUserId(id);return id});
+ // Real decoding and source playback for every mapped event, no oscillator fallback.
+ const playback=await page.evaluate(async uid=>{const{InterfaceAudio}=await import('/src/services/interfaceAudio.ts'),{INTERFACE_SOUND_PREVIEWS}=await import('/src/services/interfaceSounds.ts');const result=[];for(const preset of ['minecraft','half-life','cs']){const p=new InterfaceAudio(uid);for(const{tone}of INTERFACE_SOUND_PREVIEWS)result.push({preset,tone,result:await p.play(tone,15,{preset,clips:{}})});p.dispose()}return result},uid);
+ assert.equal(playback.length,72);assert.deepEqual(playback.filter(v=>v.result!=='played'),[]);
+ const ambient=await page.evaluate(async()=>{const{AMBIENT_TRACKS}=await import('/src/services/gameAudio.ts');const c=new AudioContext();try{return await Promise.all(AMBIENT_TRACKS.map(async t=>{const a=await c.decodeAudioData(await(await fetch('/'+t.path)).arrayBuffer());return{id:t.id,duration:a.duration}}))}finally{await c.close()}});assert.ok(ambient.every(t=>t.duration>0&&t.duration<1800));
+ await go('/settings?section=appearance');await page.locator('.appearance-library-launch button').click();const library=page.locator('.appearance-library-dialog'),properties=page.locator('.appearance-properties-dialog');
+ for(const [name,preset] of [['Minecraft','minecraft'],['Half-Life','half-life'],['CS','cs']]){
+  await library.getByRole('button',{name,exact:true}).click();await properties.getByRole('heading',{name:'Свойства темы'}).waitFor();await properties.getByRole('button',{name:'Применить',exact:true}).click();await properties.getByRole('button',{name:'Да, применить',exact:true}).click();await properties.waitFor({state:'hidden'});
+  await waitForData(page,async({uid,preset})=>{const s=await(await import('/src/database/db.ts')).db.settings.get('settings-'+uid);return s.interfaceSoundSet?.preset===preset&&!s.homeAudio.enabled},{uid,preset});
+  if(name!=='CS')await page.locator('.appearance-library-launch button').click();
+ }
+ await go('/settings?section=appearance&appearancePanel=colors&setting=home-music');const editor=page.locator('.appearance-music-editor');await page.waitForFunction(()=>document.querySelector('.appearance-music-editor')?.open);
+ await editor.getByLabel('Файл музыки',{exact:true}).setInputFiles({name:'broken.mp3',mimeType:'audio/mpeg',buffer:Buffer.from('not-audio')});await editor.getByRole('alert').waitFor();
+ await editor.getByLabel('Файл музыки',{exact:true}).setInputFiles({name:'my-ambient.wav',mimeType:'audio/wav',buffer:await readFile('public/audio/games/half-life/crickets.wav')});await editor.getByText('my-ambient.wav',{exact:true}).waitFor();await editor.getByRole('switch').check();
+ const slider=editor.locator('input[type=range]');await slider.fill('22');await slider.dispatchEvent('change');
+ await page.locator('.appearance-save-bar').getByRole('button',{name:'Сохранить',exact:true}).click();
+ await waitForData(page,async uid=>(await(await import('/src/database/db.ts')).db.settings.get('settings-'+uid)).homeAudio?.enabled,uid);
+ const clipId=await page.evaluate(async uid=>(await(await import('/src/database/db.ts')).db.settings.get('settings-'+uid)).homeAudio.clip.fileId,uid);
+ await go('/');await page.locator('.home-audio-bar audio').waitFor({state:'attached'});await page.bringToFront();
+ await page.waitForFunction(()=>{const a=document.querySelector('.home-audio-bar audio');return a?.src.startsWith('blob:')&&!a.paused&&a.currentTime>0});
+ assert.equal(await page.locator('.home-audio-bar audio').evaluate(a=>a.volume),.22);await page.locator('.home-audio-bar').screenshot({path:'tests/artifacts/home-music-bar.png'});
+ await page.locator('.home-audio-bar button').click();assert.equal(await page.locator('.home-audio-bar audio').evaluate(a=>a.paused),true);await page.locator('.home-audio-bar button').click();await page.waitForFunction(()=>!document.querySelector('.home-audio-bar audio').paused);
+ await page.evaluate(()=>{window.__oldMusic=document.querySelector('.home-audio-bar audio')});await go('/homework');await page.waitForFunction(()=>window.__oldMusic.paused&&!document.querySelector('.home-audio-bar'));
+ await go('/');await page.waitForFunction(()=>document.querySelector('.home-audio-bar audio')?.paused===false);
+ // Background/focus loss pauses and resumes; no sound at zero volume.
+ await page.evaluate(()=>{window.__focus=document.hasFocus;document.hasFocus=()=>false;window.dispatchEvent(new Event('blur'))});await page.waitForFunction(()=>document.querySelector('.home-audio-bar audio').paused);
+ await page.evaluate(()=>{document.hasFocus=window.__focus;window.dispatchEvent(new Event('focus'))});await page.waitForFunction(()=>!document.querySelector('.home-audio-bar audio').paused);
+ await page.evaluate(async uid=>{const{db}=await import('/src/database/db.ts');const s=await db.settings.get('settings-'+uid);await db.settings.update(s.id,{homeAudio:{...s.homeAudio,volume:0}})},uid);await page.waitForFunction(()=>document.querySelector('.home-audio-bar audio').paused&&document.querySelector('.home-audio-bar audio').volume===0);
+ // Homework semantic sounds happen after successful mutations, no duplicate on rejected optimistic patch.
+ const tones=await page.evaluate(async uid=>{const{db}=await import('/src/database/db.ts'),{updateHomeworkItem}=await import('/src/services/homeworkEditing.ts');const list=[],handler=e=>list.push(e.detail.tone);window.addEventListener('studelyx:sound',handler);try{const item={id:crypto.randomUUID(),userId:uid,subjectId:'qa',description:'QA',status:'pending',dueDate:'2026-12-10',attachments:[]};await db.homework.add(item);await updateHomeworkItem(uid,item,{status:'done'});try{await updateHomeworkItem(uid,item,{status:'done'})}catch{}await updateHomeworkItem(uid,{...item,status:'done'},{status:'pending'});return list}finally{window.removeEventListener('studelyx:sound',handler)}},uid);assert.deepEqual(tones,['task','taskReopened']);
+ // Active/saved themes retain music files, unreferenced uploads are cleaned up.
+ const retained=await page.evaluate(async({uid,clipId})=>{const{discardSoundUploads}=await import('/src/services/appearanceAssets.ts'),{db}=await import('/src/database/db.ts');await discardSoundUploads(uid,[clipId]);return!!await db.files.get(clipId)},{uid,clipId});assert.equal(retained,true);
+ await page.reload();await page.locator('.home-audio-bar').waitFor();assert.equal(await page.locator('.home-audio-bar audio').evaluate(a=>a.paused),true);
+ await go('/settings?section=appearance&appearancePanel=colors&setting=home-music');await page.waitForFunction(()=>document.querySelector('.appearance-music-editor')?.open);await page.setViewportSize({width:390,height:844});await editor.scrollIntoViewIfNeeded();assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);await page.screenshot({path:'tests/artifacts/home-music-editor-mobile.png'});
+ const old=await page.evaluate(async()=>{const el=document.querySelector('audio');window.__oldMusic=el;const{createUserProfile}=await import('/src/services/setup.ts'),{useAppStore}=await import('/src/store/useAppStore.ts');const id=await createUserProfile({name:'Other audio QA',grade:8,language:'uk',theme:'dark',includeBooks:false,includeSources:false});await useAppStore.getState().selectUser(id);return id});assert.notEqual(old,uid);await go('/');await page.waitForFunction(()=>!document.querySelector('.home-audio-bar'));
+ assert.deepEqual(errors,[]);console.log('PASS 72 real game event samples; 4 ambient loops; theme confirmation and defaults; custom music validation/save/reload; playback/pause/route/blur/zero volume; profile isolation; homework committed-only sounds; responsive editor.');
+}catch(e){await page.screenshot({path:'tests/artifacts/game-audio-failure.png'});throw e}finally{await context.close();await browser.close()}

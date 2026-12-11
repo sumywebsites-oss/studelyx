@@ -1,0 +1,13 @@
+.universal-import { display:grid; gap:16px; margin:20px 0; padding:20px; border:1px solid var(--line); border-radius:16px; min-width:0; }
+.universal-import header { display:flex; gap:12px; align-items:flex-start; }
+.universal-import h3,.universal-import p { margin:0; }
+.universal-import p,.universal-import small { color:var(--text-2); font-size:13px; line-height:1.6; }
+.universal-import fieldset { display:grid; gap:16px; padding:0; border:0; min-width:0; }
+.universal-import button { justify-self:start; }
+.import-sections { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.import-sections label,.import-confirm,.import-full-choice { display:flex; align-items:center; gap:12px; padding:12px; border:1px solid var(--line); border-radius:10px; }
+.universal-import input[type=checkbox] { width:18px; height:18px; min-height:18px; flex:none; }
+.import-sections label span { display:grid; gap:4px; }
+.import-filename { overflow-wrap:anywhere; }
+.universal-import .schedule-share-dialog .check-field { display:flex; align-items:flex-start; gap:10px; padding:12px; border:1px solid var(--line); border-radius:10px; line-height:1.6; }
+@media(max-width:650px){.import-sections{grid-template-columns:1fr}.universal-import{padding:12px}}

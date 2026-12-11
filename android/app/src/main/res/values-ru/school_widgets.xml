@@ -1,0 +1,9 @@
+<resources>
+    <string name="widget_countdown_name">До урока или перемены</string>
+    <string name="widget_schedule_name">Расписание занятий</string>
+    <string name="widget_lesson_ends">До конца урока</string>
+    <string name="widget_break_ends">До конца перемены</string>
+    <string name="widget_lesson_starts">До начала урока</string>
+    <string name="widget_empty">Предстоящих занятий нет</string>
+    <string name="widget_open">Открой Studelyx и выбери профиль</string>
+</resources>

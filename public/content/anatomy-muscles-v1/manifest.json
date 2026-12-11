@@ -1,0 +1,797 @@
+{
+  "id": "bodyparts3d-muscles",
+  "version": 1,
+  "sourceVersion": "BodyParts3D 4.0 / ISA / obj_99",
+  "asset": "muscles.glb",
+  "bytes": 5454144,
+  "sha256": "84455608bcfd1453f5c39376e4ba0c1e3a795707eab7f2136f58389cdaa8a5d0",
+  "triangles": 245904,
+  "bounds": {
+    "min": [
+      -0.23512100219726562,
+      -0.038806400299072265,
+      -0.024546699523925783
+    ],
+    "max": [
+      0.23512100219726562,
+      1.506239990234375,
+      0.21935299682617188
+    ]
+  },
+  "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "license": "CC-BY-4.0",
+  "sourceLicense": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+  "sourceUrl": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_BP3D_4.0_obj_99.zip",
+  "sourceSha256": "40665852c49f218326590e204db91064a1ecfc3c6f8cbd7bbbcaac62c7cd409e",
+  "changes": "Selected muscle elements; OBJ converted to indexed GLB with vertex deduplication (1e-6 m); original reduced-resolution geometry retained; millimetres/z-up converted to metres/y-up in the common skeleton frame.",
+  "parts": [
+    {
+      "id": "FMA13398",
+      "sourceName": "right serratus anterior",
+      "label": {
+        "uk": "Передній зубчастий м’яз · праворуч",
+        "ru": "Передняя зубчатая мышца · справа",
+        "en": "right serratus anterior"
+      },
+      "region": "chest",
+      "kind": "serratus anterior",
+      "side": "right",
+      "portion": "whole",
+      "elements": [
+        "FJ1459"
+      ]
+    },
+    {
+      "id": "FMA13399",
+      "sourceName": "left serratus anterior",
+      "label": {
+        "uk": "Передній зубчастий м’яз · ліворуч",
+        "ru": "Передняя зубчатая мышца · слева",
+        "en": "left serratus anterior"
+      },
+      "region": "chest",
+      "kind": "serratus anterior",
+      "side": "left",
+      "portion": "whole",
+      "elements": [
+        "FJ1459M"
+      ]
+    },
+    {
+      "id": "FMA22328",
+      "sourceName": "right gluteus maximus",
+      "label": {
+        "uk": "Великий сідничний м’яз · праворуч",
+        "ru": "Большая ягодичная мышца · справа",
+        "en": "right gluteus maximus"
+      },
+      "region": "pelvis",
+      "kind": "gluteus maximus",
+      "side": "right",
+      "portion": "whole",
+      "elements": [
+        "FJ1418"
+      ]
+    },
+    {
+      "id": "FMA22329",
+      "sourceName": "left gluteus maximus",
+      "label": {
+        "uk": "Великий сідничний м’яз · ліворуч",
+        "ru": "Большая ягодичная мышца · слева",
+        "en": "left gluteus maximus"
+      },
+      "region": "pelvis",
+      "kind": "gluteus maximus",
+      "side": "left",
+      "portion": "whole",
+      "elements": [
+        "FJ1418M"
+      ]
+    },
+    {
+      "id": "FMA22330",
+      "sourceName": "right gluteus medius",
+      "label": {
+        "uk": "Середній сідничний м’яз · праворуч",
+        "ru": "Средняя ягодичная мышца · справа",
+        "en": "right gluteus medius"
+      },
+      "region": "pelvis",
+      "kind": "gluteus medius",
+      "side": "right",
+      "portion": "whole",
+      "elements": [
+        "FJ1419"
+      ]
+    },
+    {
+      "id": "FMA22331",
+      "sourceName": "left gluteus medius",
+      "label": {
+        "uk": "Середній сідничний м’яз · ліворуч",
+        "ru": "Средняя ягодичная мышца · слева",
+        "en": "left gluteus medius"
+      },
+      "region": "pelvis",
+      "kind": "gluteus medius",
+      "side": "left",
+      "portion": "whole",
+      "elements": [
+        "FJ1419M"
+      ]
+    },
+    {
+      "id": "FMA22544",
+      "sourceName": "right tibialis anterior",
+      "label": {
+        "uk": "Передній великогомілковий м’яз · праворуч",
+        "ru": "Передняя большеберцовая мышца · справа",
+        "en": "right tibialis anterior"
+      },
+      "region": "legs",
+      "kind": "tibialis anterior",
+      "side": "right",
+      "portion": "whole",
+      "elements": [
+        "FJ1439"
+      ]
+    },
+    {
+      "id": "FMA22545",
+      "sourceName": "left tibialis anterior",
+      "label": {
+        "uk": "Передній великогомілковий м’яз · ліворуч",
+        "ru": "Передняя большеберцовая мышца · слева",
+        "en": "left tibialis anterior"
+      },
+      "region": "legs",
+      "kind": "tibialis anterior",
+      "side": "left",
+      "portion": "whole",
+      "elements": [
+        "FJ1439M"
+      ]
+    },
+    {
+      "id": "FMA22558",
+      "sourceName": "right soleus",
+      "label": {
+        "uk": "Камбалоподібний м’яз · праворуч",
+        "ru": "Камбаловидная мышца · справа",
+        "en": "right soleus"
+      },
+      "region": "legs",
+      "kind": "soleus",
+      "side": "right",
+      "portion": "whole",
+      "elements": [
+        "FJ1437"
+      ]
+    },
+    {
+      "id": "FMA22559",
+      "sourceName": "left soleus",
+      "label": {
+        "uk": "Камбалоподібний м’яз · ліворуч",
+        "ru": "Камбаловидная мышца · слева",
+        "en": "left soleus"
+      },
+      "region": "legs",
+      "kind": "soleus",
+      "side": "left",
+      "portion": "whole",
+      "elements": [
+        "FJ1437M"
+      ]
+    },
+    {
+      "id": "FMA33581",
+      "sourceName": "ascending part of right trapezius",
+      "label": {
+        "uk": "Трапецієподібний м’яз · висхідна частина · праворуч",
+        "ru": "Трапециевидная мышца · восходящая часть · справа",
+        "en": "ascending part of right trapezius"
+      },
+      "region": "spine",
+      "kind": "trapezius",
+      "side": "right",
+      "portion": "ascending part",
+      "elements": [
+        "FJ1520"
+      ]
+    },
+    {
+      "id": "FMA33583",
+      "sourceName": "ascending part of left trapezius",
+      "label": {
+        "uk": "Трапецієподібний м’яз · висхідна частина · ліворуч",
+        "ru": "Трапециевидная мышца · восходящая часть · слева",
+        "en": "ascending part of left trapezius"
+      },
+      "region": "spine",
+      "kind": "trapezius",
+      "side": "left",
+      "portion": "ascending part",
+      "elements": [
+        "FJ1520M"
+      ]
+    },
+    {
+      "id": "FMA33584",
+      "sourceName": "transverse part of right trapezius",
+      "label": {
+        "uk": "Трапецієподібний м’яз · поперечна частина · праворуч",
+        "ru": "Трапециевидная мышца · поперечная часть · справа",
+        "en": "transverse part of right trapezius"
+      },
+      "region": "spine",
+      "kind": "trapezius",
+      "side": "right",
+      "portion": "transverse part",
+      "elements": [
+        "FJ1554"
+      ]
+    },
+    {
+      "id": "FMA33585",
+      "sourceName": "transverse part of left trapezius",
+      "label": {
+        "uk": "Трапецієподібний м’яз · поперечна частина · ліворуч",
+        "ru": "Трапециевидная мышца · поперечная часть · слева",
+        "en": "transverse part of left trapezius"
+      },
+      "region": "spine",
+      "kind": "trapezius",
+      "side": "left",
+      "portion": "transverse part",
+      "elements": [
+        "FJ1554M"
+      ]
+    },
+    {
+      "id": "FMA33586",
+      "sourceName": "descending part of right trapezius",
+      "label": {
+        "uk": "Трапецієподібний м’яз · низхідна частина · праворуч",
+        "ru": "Трапециевидная мышца · нисходящая часть · справа",
+        "en": "descending part of right trapezius"
+      },
+      "region": "spine",
+      "kind": "trapezius",
+      "side": "right",
+      "portion": "descending part",
+      "elements": [
+        "FJ1521"
+      ]
+    },
+    {
+      "id": "FMA33587",
+      "sourceName": "descending part of left trapezius",
+      "label": {
+        "uk": "Трапецієподібний м’яз · низхідна частина · ліворуч",
+        "ru": "Трапециевидная мышца · нисходящая часть · слева",
+        "en": "descending part of left trapezius"
+      },
+      "region": "spine",
+      "kind": "trapezius",
+      "side": "left",
+      "portion": "descending part",
+      "elements": [
+        "FJ1521M"
+      ]
+    },
+    {
+      "id": "FMA34680",
+      "sourceName": "clavicular part of right deltoid",
+      "label": {
+        "uk": "Дельтоподібний м’яз · ключична частина · праворуч",
+        "ru": "Дельтовидная мышца · ключичная часть · справа",
+        "en": "clavicular part of right deltoid"
+      },
+      "region": "arms",
+      "kind": "deltoid",
+      "side": "right",
+      "portion": "clavicular part",
+      "elements": [
+        "FJ1468"
+      ]
+    },
+    {
+      "id": "FMA34681",
+      "sourceName": "clavicular part of left deltoid",
+      "label": {
+        "uk": "Дельтоподібний м’яз · ключична частина · ліворуч",
+        "ru": "Дельтовидная мышца · ключичная часть · слева",
+        "en": "clavicular part of left deltoid"
+      },
+      "region": "arms",
+      "kind": "deltoid",
+      "side": "left",
+      "portion": "clavicular part",
+      "elements": [
+        "FJ1468M"
+      ]
+    },
+    {
+      "id": "FMA34682",
+      "sourceName": "acromial part of right deltoid",
+      "label": {
+        "uk": "Дельтоподібний м’яз · акроміальна частина · праворуч",
+        "ru": "Дельтовидная мышца · акромиальная часть · справа",
+        "en": "acromial part of right deltoid"
+      },
+      "region": "arms",
+      "kind": "deltoid",
+      "side": "right",
+      "portion": "acromial part",
+      "elements": [
+        "FJ1467"
+      ]
+    },
+    {
+      "id": "FMA34683",
+      "sourceName": "acromial part of left deltoid",
+      "label": {
+        "uk": "Дельтоподібний м’яз · акроміальна частина · ліворуч",
+        "ru": "Дельтовидная мышца · акромиальная часть · слева",
+        "en": "acromial part of left deltoid"
+      },
+      "region": "arms",
+      "kind": "deltoid",
+      "side": "left",
+      "portion": "acromial part",
+      "elements": [
+        "FJ1467M"
+      ]
+    },
+    {
+      "id": "FMA34684",
+      "sourceName": "spinal part of right deltoid",
+      "label": {
+        "uk": "Дельтоподібний м’яз · остьова частина · праворуч",
+        "ru": "Дельтовидная мышца · остистая часть · справа",
+        "en": "spinal part of right deltoid"
+      },
+      "region": "arms",
+      "kind": "deltoid",
+      "side": "right",
+      "portion": "spinal part",
+      "elements": [
+        "FJ1513"
+      ]
+    },
+    {
+      "id": "FMA34685",
+      "sourceName": "spinal part of left deltoid",
+      "label": {
+        "uk": "Дельтоподібний м’яз · остьова частина · ліворуч",
+        "ru": "Дельтовидная мышца · остистая часть · слева",
+        "en": "spinal part of left deltoid"
+      },
+      "region": "arms",
+      "kind": "deltoid",
+      "side": "left",
+      "portion": "spinal part",
+      "elements": [
+        "FJ1513M"
+      ]
+    },
+    {
+      "id": "FMA34690",
+      "sourceName": "clavicular part of right pectoralis major",
+      "label": {
+        "uk": "Великий грудний м’яз · ключична частина · праворуч",
+        "ru": "Большая грудная мышца · ключичная часть · справа",
+        "en": "clavicular part of right pectoralis major"
+      },
+      "region": "chest",
+      "kind": "pectoralis major",
+      "side": "right",
+      "portion": "clavicular part",
+      "elements": [
+        "FJ1447"
+      ]
+    },
+    {
+      "id": "FMA34691",
+      "sourceName": "clavicular part of left pectoralis major",
+      "label": {
+        "uk": "Великий грудний м’яз · ключична частина · ліворуч",
+        "ru": "Большая грудная мышца · ключичная часть · слева",
+        "en": "clavicular part of left pectoralis major"
+      },
+      "region": "chest",
+      "kind": "pectoralis major",
+      "side": "left",
+      "portion": "clavicular part",
+      "elements": [
+        "FJ1447M"
+      ]
+    },
+    {
+      "id": "FMA37665",
+      "sourceName": "right coracobrachialis",
+      "label": {
+        "uk": "Дзьобо-плечовий м’яз · праворуч",
+        "ru": "Клювовидно-плечевая мышца · справа",
+        "en": "right coracobrachialis"
+      },
+      "region": "arms",
+      "kind": "coracobrachialis",
+      "side": "right",
+      "portion": "whole",
+      "elements": [
+        "FJ1488"
+      ]
+    },
+    {
+      "id": "FMA37666",
+      "sourceName": "left coracobrachialis",
+      "label": {
+        "uk": "Дзьобо-плечовий м’яз · ліворуч",
+        "ru": "Клювовидно-плечевая мышца · слева",
+        "en": "left coracobrachialis"
+      },
+      "region": "arms",
+      "kind": "coracobrachialis",
+      "side": "left",
+      "portion": "whole",
+      "elements": [
+        "FJ1488M"
+      ]
+    },
+    {
+      "id": "FMA37668",
+      "sourceName": "right brachialis",
+      "label": {
+        "uk": "Плечовий м’яз · праворуч",
+        "ru": "Плечевая мышца · справа",
+        "en": "right brachialis"
+      },
+      "region": "arms",
+      "kind": "brachialis",
+      "side": "right",
+      "portion": "whole",
+      "elements": [
+        "FJ1486"
+      ]
+    },
+    {
+      "id": "FMA37669",
+      "sourceName": "left brachialis",
+      "label": {
+        "uk": "Плечовий м’яз · ліворуч",
+        "ru": "Плечевая мышца · слева",
+        "en": "left brachialis"
+      },
+      "region": "arms",
+      "kind": "brachialis",
+      "side": "left",
+      "portion": "whole",
+      "elements": [
+        "FJ1486M"
+      ]
+    },
+    {
+      "id": "FMA37684",
+      "sourceName": "short head of right biceps brachii",
+      "label": {
+        "uk": "Двоголовий м’яз плеча · коротка головка · праворуч",
+        "ru": "Двуглавая мышца плеча · короткая головка · справа",
+        "en": "short head of right biceps brachii"
+      },
+      "region": "arms",
+      "kind": "biceps brachii",
+      "side": "right",
+      "portion": "short head",
+      "elements": [
+        "FJ1512"
+      ]
+    },
+    {
+      "id": "FMA37685",
+      "sourceName": "short head of left biceps brachii",
+      "label": {
+        "uk": "Двоголовий м’яз плеча · коротка головка · ліворуч",
+        "ru": "Двуглавая мышца плеча · короткая головка · слева",
+        "en": "short head of left biceps brachii"
+      },
+      "region": "arms",
+      "kind": "biceps brachii",
+      "side": "left",
+      "portion": "short head",
+      "elements": [
+        "FJ1512M"
+      ]
+    },
+    {
+      "id": "FMA37686",
+      "sourceName": "long head of right biceps brachii",
+      "label": {
+        "uk": "Двоголовий м’яз плеча · довга головка · праворуч",
+        "ru": "Двуглавая мышца плеча · длинная головка · справа",
+        "en": "long head of right biceps brachii"
+      },
+      "region": "arms",
+      "kind": "biceps brachii",
+      "side": "right",
+      "portion": "long head",
+      "elements": [
+        "FJ1478"
+      ]
+    },
+    {
+      "id": "FMA37687",
+      "sourceName": "long head of left biceps brachii",
+      "label": {
+        "uk": "Двоголовий м’яз плеча · довга головка · ліворуч",
+        "ru": "Двуглавая мышца плеча · длинная головка · слева",
+        "en": "long head of left biceps brachii"
+      },
+      "region": "arms",
+      "kind": "biceps brachii",
+      "side": "left",
+      "portion": "long head",
+      "elements": [
+        "FJ1478M"
+      ]
+    },
+    {
+      "id": "FMA37695",
+      "sourceName": "medial head of right triceps brachii",
+      "label": {
+        "uk": "Триголовий м’яз плеча · присередня головка · праворуч",
+        "ru": "Трёхглавая мышца плеча · медиальная головка · справа",
+        "en": "medial head of right triceps brachii"
+      },
+      "region": "arms",
+      "kind": "triceps brachii",
+      "side": "right",
+      "portion": "medial head",
+      "elements": [
+        "FJ1480"
+      ]
+    },
+    {
+      "id": "FMA37696",
+      "sourceName": "medial head of left triceps brachii",
+      "label": {
+        "uk": "Триголовий м’яз плеча · присередня головка · ліворуч",
+        "ru": "Трёхглавая мышца плеча · медиальная головка · слева",
+        "en": "medial head of left triceps brachii"
+      },
+      "region": "arms",
+      "kind": "triceps brachii",
+      "side": "left",
+      "portion": "medial head",
+      "elements": [
+        "FJ1480M"
+      ]
+    },
+    {
+      "id": "FMA37697",
+      "sourceName": "lateral head of right triceps brachii",
+      "label": {
+        "uk": "Триголовий м’яз плеча · бічна головка · праворуч",
+        "ru": "Трёхглавая мышца плеча · латеральная головка · справа",
+        "en": "lateral head of right triceps brachii"
+      },
+      "region": "arms",
+      "kind": "triceps brachii",
+      "side": "right",
+      "portion": "lateral head",
+      "elements": [
+        "FJ1477"
+      ]
+    },
+    {
+      "id": "FMA37698",
+      "sourceName": "lateral head of left triceps brachii",
+      "label": {
+        "uk": "Триголовий м’яз плеча · бічна головка · ліворуч",
+        "ru": "Трёхглавая мышца плеча · латеральная головка · слева",
+        "en": "lateral head of left triceps brachii"
+      },
+      "region": "arms",
+      "kind": "triceps brachii",
+      "side": "left",
+      "portion": "lateral head",
+      "elements": [
+        "FJ1477M"
+      ]
+    },
+    {
+      "id": "FMA37699",
+      "sourceName": "long head of right triceps brachii",
+      "label": {
+        "uk": "Триголовий м’яз плеча · довга головка · праворуч",
+        "ru": "Трёхглавая мышца плеча · длинная головка · справа",
+        "en": "long head of right triceps brachii"
+      },
+      "region": "arms",
+      "kind": "triceps brachii",
+      "side": "right",
+      "portion": "long head",
+      "elements": [
+        "FJ1479"
+      ]
+    },
+    {
+      "id": "FMA37700",
+      "sourceName": "long head of left triceps brachii",
+      "label": {
+        "uk": "Триголовий м’яз плеча · довга головка · ліворуч",
+        "ru": "Трёхглавая мышца плеча · длинная головка · слева",
+        "en": "long head of left triceps brachii"
+      },
+      "region": "arms",
+      "kind": "triceps brachii",
+      "side": "left",
+      "portion": "long head",
+      "elements": [
+        "FJ1479M"
+      ]
+    },
+    {
+      "id": "FMA38928",
+      "sourceName": "right rectus femoris",
+      "label": {
+        "uk": "Прямий м’яз стегна · праворуч",
+        "ru": "Прямая мышца бедра · справа",
+        "en": "right rectus femoris"
+      },
+      "region": "legs",
+      "kind": "rectus femoris",
+      "side": "right",
+      "portion": "whole",
+      "elements": [
+        "FJ1433"
+      ]
+    },
+    {
+      "id": "FMA38929",
+      "sourceName": "left rectus femoris",
+      "label": {
+        "uk": "Прямий м’яз стегна · ліворуч",
+        "ru": "Прямая мышца бедра · слева",
+        "en": "left rectus femoris"
+      },
+      "region": "legs",
+      "kind": "rectus femoris",
+      "side": "left",
+      "portion": "whole",
+      "elements": [
+        "FJ1433M"
+      ]
+    },
+    {
+      "id": "FMA45874",
+      "sourceName": "abdominal part of right pectoralis major",
+      "label": {
+        "uk": "Великий грудний м’яз · черевна частина · праворуч",
+        "ru": "Большая грудная мышца · брюшная часть · справа",
+        "en": "abdominal part of right pectoralis major"
+      },
+      "region": "chest",
+      "kind": "pectoralis major",
+      "side": "right",
+      "portion": "abdominal part",
+      "elements": [
+        "FJ1446"
+      ]
+    },
+    {
+      "id": "FMA45875",
+      "sourceName": "abdominal part of left pectoralis major",
+      "label": {
+        "uk": "Великий грудний м’яз · черевна частина · ліворуч",
+        "ru": "Большая грудная мышца · брюшная часть · слева",
+        "en": "abdominal part of left pectoralis major"
+      },
+      "region": "chest",
+      "kind": "pectoralis major",
+      "side": "left",
+      "portion": "abdominal part",
+      "elements": [
+        "FJ1446M"
+      ]
+    },
+    {
+      "id": "FMA45957",
+      "sourceName": "medial head of right gastrocnemius",
+      "label": {
+        "uk": "Литковий м’яз · присередня головка · праворуч",
+        "ru": "Икроножная мышца · медиальная головка · справа",
+        "en": "medial head of right gastrocnemius"
+      },
+      "region": "legs",
+      "kind": "gastrocnemius",
+      "side": "right",
+      "portion": "medial head",
+      "elements": [
+        "FJ1397"
+      ]
+    },
+    {
+      "id": "FMA45958",
+      "sourceName": "medial head of left gastrocnemius",
+      "label": {
+        "uk": "Литковий м’яз · присередня головка · ліворуч",
+        "ru": "Икроножная мышца · медиальная головка · слева",
+        "en": "medial head of left gastrocnemius"
+      },
+      "region": "legs",
+      "kind": "gastrocnemius",
+      "side": "left",
+      "portion": "medial head",
+      "elements": [
+        "FJ1397M"
+      ]
+    },
+    {
+      "id": "FMA45960",
+      "sourceName": "lateral head of right gastrocnemius",
+      "label": {
+        "uk": "Литковий м’яз · бічна головка · праворуч",
+        "ru": "Икроножная мышца · латеральная головка · справа",
+        "en": "lateral head of right gastrocnemius"
+      },
+      "region": "legs",
+      "kind": "gastrocnemius",
+      "side": "right",
+      "portion": "lateral head",
+      "elements": [
+        "FJ1394"
+      ]
+    },
+    {
+      "id": "FMA45961",
+      "sourceName": "lateral head of left gastrocnemius",
+      "label": {
+        "uk": "Литковий м’яз · бічна головка · ліворуч",
+        "ru": "Икроножная мышца · латеральная головка · слева",
+        "en": "lateral head of left gastrocnemius"
+      },
+      "region": "legs",
+      "kind": "gastrocnemius",
+      "side": "left",
+      "portion": "lateral head",
+      "elements": [
+        "FJ1394M"
+      ]
+    },
+    {
+      "id": "FMA79979",
+      "sourceName": "sternocostal part of right pectoralis major",
+      "label": {
+        "uk": "Великий грудний м’яз · грудинно-реброва частина · праворуч",
+        "ru": "Большая грудная мышца · грудино-рёберная часть · справа",
+        "en": "sternocostal part of right pectoralis major"
+      },
+      "region": "chest",
+      "kind": "pectoralis major",
+      "side": "right",
+      "portion": "sternocostal part",
+      "elements": [
+        "FJ1464"
+      ]
+    },
+    {
+      "id": "FMA79980",
+      "sourceName": "sternocostal part of left pectoralis major",
+      "label": {
+        "uk": "Великий грудний м’яз · грудинно-реброва частина · ліворуч",
+        "ru": "Большая грудная мышца · грудино-рёберная часть · слева",
+        "en": "sternocostal part of left pectoralis major"
+      },
+      "region": "chest",
+      "kind": "pectoralis major",
+      "side": "left",
+      "portion": "sternocostal part",
+      "elements": [
+        "FJ1464M"
+      ]
+    }
+  ]
+}

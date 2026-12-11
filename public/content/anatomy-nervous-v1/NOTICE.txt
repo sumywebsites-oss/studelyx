@@ -1,0 +1,4 @@
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+https://creativecommons.org/licenses/by/4.0/
+Studelyx: selected and grouped anatomical elements; OBJ converted to indexed GLB, metres/y-up. Source geometry retained. Educational, reduced-resolution model, not for diagnosis. This is a selected atlas, not every organ or nerve. See manifest.json for source hashes and exact elements.

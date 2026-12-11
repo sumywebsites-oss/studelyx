@@ -1,0 +1,9 @@
+<resources>
+    <string name="widget_countdown_name">Cuenta atrás</string>
+    <string name="widget_schedule_name">Horario de clases</string>
+    <string name="widget_lesson_ends">Hasta el fin de la clase</string>
+    <string name="widget_break_ends">Hasta el fin del descanso</string>
+    <string name="widget_lesson_starts">Hasta el inicio de la clase</string>
+    <string name="widget_empty">No hay clases próximas</string>
+    <string name="widget_open">Abre Studelyx y elige un perfil</string>
+</resources>

@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict'
+import {mkdir} from 'node:fs/promises'
+import {PDFDocument} from 'pdf-lib'
+import {waitForData} from './browserWait.mjs'
+const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright'),origin=process.env.STUDY_TEST_URL||'http://127.0.0.1:5198'
+const pdf=await PDFDocument.create();for(let n=1;n<=2;n++)pdf.addPage([300,420]).drawText('Book editor QA '+n,{x:25,y:350,size:20});const pdfBytes=Buffer.from(await pdf.save())
+const browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH}),context=await browser.newContext({viewport:{width:1440,height:950},reducedMotion:'reduce'})
+await context.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort())
+const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.dismiss());page.setDefaultTimeout(30000)
+const dialog=page.locator('.book-editor-dialog'),form=dialog.locator('form'),tab=name=>dialog.getByRole('tab',{name,exact:true}),input=name=>form.locator(`[name="${name}"]`),save=()=>form.getByRole('button',{name:'Сохранить',exact:true}).click(),open=async()=>{await page.locator('.book-card-edit').click();await dialog.waitFor()},book=()=>page.evaluate(async()=>{const{db}=await import('/src/database/db.ts');return db.books.get('editor-qa')})
+try{
+ await mkdir('tests/artifacts',{recursive:true});await page.goto(origin,{waitUntil:'domcontentloaded',timeout:90000});await page.locator('.onboarding-page').waitFor()
+ const uid=await page.evaluate(async()=>{
+  const{db}=await import('/src/database/db.ts'),{createUserProfile}=await import('/src/services/setup.ts'),{useAppStore}=await import('/src/store/useAppStore.ts')
+  const id=await createUserProfile({name:'Book editor QA',grade:8,language:'ru',theme:'dark',includeBooks:false,includeSources:false});await db.settings.update('settings-'+id,{seasonalEffects:false,interfaceSounds:false,reducedMotion:true,fontFamily:'Inter',lessonNotifications:false,homeworkNotifications:false})
+  await db.books.add({id:'editor-qa',userId:id,subjectId:'algebra',titleRu:'Учебник QA',titleUk:'Учебник QA',author:'Автор QA',grade:8,year:2025,pageCount:20,currentPage:4,progress:20,color:'#8292a0'})
+  await db.bookmarks.add({id:'editor-bookmark',userId:id,bookId:'editor-qa',page:2,title:'Keep this bookmark',createdAt:new Date().toISOString()})
+  await db.notes.add({id:'editor-note',userId:id,entityType:'book',entityId:'editor-qa',text:'Keep this note',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()})
+  await useAppStore.getState().selectUser(id);useAppStore.getState().setDefaultUserId(id);location.hash='#/books';return id
+ })
+ const original=await book();await open();assert.equal(await dialog.getByRole('tab').count(),3);assert.equal(await dialog.getByRole('tabpanel').count(),1);assert.equal(await tab('Основное').getAttribute('aria-selected'),'true')
+ await input('title').fill('Алгебра — новое название');await input('author').fill('Новый автор');await input('category').fill('Практика');await input('grade').fill('9')
+ await tab('Подробнее').click();await input('year').fill('2024');await input('publisher').fill('Издательство QA');await input('bookLanguage').fill('Українська');await input('description').fill('Описание из скрытой вкладки должно сохраниться.')
+ await tab('Основное').click();assert.equal(await input('title').inputValue(),'Алгебра — новое название');await tab('Основное').focus();await page.keyboard.press('ArrowRight');assert.equal(await tab('PDF и ссылка').getAttribute('aria-selected'),'true')
+ for(const payload of [{name:'empty.pdf',mimeType:'application/pdf',buffer:Buffer.alloc(0)},{name:'invalid.pdf',mimeType:'application/pdf',buffer:Buffer.from('not a pdf')}]){
+  await input('pdfFile').setInputFiles(payload);await tab('Основное').click();await save();await dialog.getByRole('alert').filter({hasText:'Нужен PDF'}).waitFor();assert.equal(await tab('PDF и ссылка').getAttribute('aria-selected'),'true');assert.deepEqual(await book(),original,'empty/invalid replacement never writes metadata')
+ }
+ await dialog.getByRole('button',{name:'Отменить выбор',exact:true}).click();assert.equal(await input('pdfFile').evaluate(el=>el.files.length),0)
+ await input('sourceUrl').fill('ftp://example.test/book.pdf');await tab('Основное').click();await save();await dialog.getByRole('alert').filter({hasText:'http://'}).waitFor();assert.equal(await tab('PDF и ссылка').getAttribute('aria-selected'),'true')
+ await input('sourceUrl').fill('https://example.test/book.pdf');await tab('Подробнее').click();await input('year').fill('9999');await tab('Основное').click();await save();await page.waitForFunction(()=>document.activeElement?.getAttribute('name')==='year');assert.equal(await tab('Подробнее').getAttribute('aria-selected'),'true');await input('year').fill('2024')
+ await tab('Основное').click();await save();await dialog.waitFor({state:'hidden'});let saved=await book();assert.equal(saved.titleRu,'Алгебра — новое название');assert.equal(saved.titleUk,saved.titleRu);assert.equal(saved.author,'Новый автор');assert.equal(saved.category,'Практика');assert.equal(saved.grade,9);assert.equal(saved.year,2024);assert.equal(saved.publisher,'Издательство QA');assert.equal(saved.bookLanguage,'Українська');assert.equal(saved.descriptionRu,'Описание из скрытой вкладки должно сохраниться.');assert.equal(saved.color,original.color);assert.equal(saved.sourceUrl,'https://example.test/book.pdf')
+ // Cancel resets every tab and the staged PDF, without writing or removing files.
+ await open();await input('title').fill('Не сохранять');await tab('PDF и ссылка').click();await input('pdfFile').setInputFiles({name:'cancelled.pdf',mimeType:'application/pdf',buffer:pdfBytes});await form.getByRole('button',{name:'Отмена',exact:true}).click();await dialog.waitFor({state:'hidden'});assert.deepEqual(await book(),saved)
+ await open();assert.equal(await input('title').inputValue(),saved.titleRu);assert.equal(await input('pdfFile').evaluate(el=>el.files.length),0);await tab('PDF и ссылка').click();await input('pdfFile').setInputFiles({name:'replacement-with-a-long-filename-for-the-editor.pdf',mimeType:'application/pdf',buffer:pdfBytes});await tab('Подробнее').click();await save();await dialog.waitFor({state:'hidden',timeout:60000});saved=await book();assert.ok(saved.fileId);assert.equal(saved.sourceType,'local');assert.equal(saved.pageCount,2);assert.equal(saved.currentPage,2);assert.ok(saved.coverImage?.startsWith('data:image/'))
+ assert.deepEqual(await page.evaluate(async()=>{const{db}=await import('/src/database/db.ts');return [(await db.bookmarks.get('editor-bookmark')).title,(await db.notes.get('editor-note')).text]}),['Keep this bookmark','Keep this note'])
+ // The user's custom font/palette, small windows and all tabs retain visible actions.
+ await open();await page.evaluate(async uid=>{const{db}=await import('/src/database/db.ts'),{useAppStore}=await import('/src/store/useAppStore.ts');await db.settings.update('settings-'+uid,{fontSize:'large',surfaceColor:'#5d5842',accentColor:'#75923c',uiScale:120});await useAppStore.getState().setFontFamily('Comic Sans MS')},uid)
+ await page.waitForFunction(()=>getComputedStyle(document.querySelector('.book-editor-dialog')).fontFamily.includes('Comic Sans'))
+ const layout=async()=>{
+  const b=await dialog.boundingBox(),footer=await dialog.locator('.book-editor-footer').boundingBox(),header=await dialog.locator('.modal-header').boundingBox(),saveButton=await form.getByRole('button',{name:'Сохранить',exact:true}).boundingBox(),height=await page.evaluate(()=>innerHeight)
+  assert.ok(b.y>=-1&&b.y+b.height<=height+1,'dialog fits viewport');assert.ok(saveButton.y>=header.y+header.height&&saveButton.y+saveButton.height<=height+1,'save always visible');assert.ok(footer.y>=header.y+header.height,'footer does not cover header')
+  assert.equal(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth+1),true);assert.equal(await dialog.locator('.book-editor-content').evaluate(el=>el.scrollWidth<=el.clientWidth+1),true);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true)
+ }
+ for(const viewport of [{width:1440,height:950},{width:900,height:650},{width:390,height:844},{width:390,height:560}]){
+  await page.setViewportSize(viewport)
+  for(const name of ['Основное','PDF и ссылка','Подробнее']){await tab(name).click();await layout();await dialog.locator('.book-editor-content').evaluate(el=>el.scrollTop=el.scrollHeight);await layout()}
+  await tab('Основное').click();await page.screenshot({path:`tests/artifacts/book-editor-${viewport.width}-${viewport.height}.png`})
+ }
+ await page.setViewportSize({width:1440,height:950});await tab('PDF и ссылка').click();await dialog.getByRole('status').filter({hasText:'replacement-with-a-long-filename'}).waitFor();await page.screenshot({path:'tests/artifacts/book-editor-source.png'})
+ await tab('Подробнее').click();assert.equal(await dialog.getByRole('button',{name:'Удалить учебник',exact:true}).isVisible(),false);await dialog.locator('.book-editor-danger summary').click();await dialog.getByRole('button',{name:'Удалить учебник',exact:true}).click();await page.waitForFunction(()=>document.querySelector('.book-editor-form')?.getAttribute('aria-busy')==='false');assert.ok(await book(),'cancelled confirmation does not delete')
+ await page.screenshot({path:'tests/artifacts/book-editor-details.png'});await form.getByRole('button',{name:'Отмена',exact:true}).click();await page.reload();await open();assert.equal(await input('title').inputValue(),saved.titleRu)
+ await form.getByRole('button',{name:'Отмена',exact:true}).click();await page.evaluate(async uid=>{const{db}=await import('/src/database/db.ts'),{useAppStore}=await import('/src/store/useAppStore.ts');await db.settings.update('settings-'+uid,{fontSize:'normal',uiScale:100});await useAppStore.getState().setLanguage('uk');await useAppStore.getState().setFontFamily('Inter')},uid)
+ await open();await dialog.getByRole('tab',{name:'Основне',exact:true}).waitFor();assert.equal(await dialog.getByRole('button',{name:'Зберегти',exact:true}).isVisible(),true);await dialog.getByRole('tab',{name:'Подробиці',exact:true}).click();await input('publisher').fill('Українське видавництво');await dialog.getByRole('button',{name:'Зберегти',exact:true}).click();await dialog.waitFor({state:'hidden'});await waitForData(page,async()=>(await(await import('/src/database/db.ts')).db.books.get('editor-qa')).publisher==='Українське видавництво')
+ assert.deepEqual(errors,[]);console.log('PASS book editor: three tabs, keyboard, retained fields, cross-tab validation, invalid PDF/URL, save/reload/cancel, staged file reset, real PDF replacement with bookmarks/notes, themed layouts at four viewport sizes, pinned actions, safe delete cancellation, RU/UK; isolated profile.')
+}catch(error){await page.screenshot({path:'tests/artifacts/book-editor-failure.png'});throw error}finally{await context.close();await browser.close()}

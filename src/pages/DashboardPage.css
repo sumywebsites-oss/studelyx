@@ -1,0 +1,155 @@
+/* The ordinary Home uses content flow; coordinates belong only to saved editor layouts. */
+.dashboard-page, .dashboard-page .dashboard-material-hub { color:var(--text); }
+.dashboard-page .dashboard-compact-greeting {
+  align-items: center;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  margin-bottom: 16px;
+}
+
+.dashboard-welcome { flex: 1 1 280px; min-width: 0; }
+.dashboard-page .dashboard-compact-greeting h1 {
+  margin: 0 0 5px;
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  letter-spacing: -.025em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.dashboard-page .dashboard-compact-greeting p { font-size: .72rem; line-height: 1.5; }
+.dashboard-page > .hero-search { min-height: 44px; margin-bottom: 14px; font-size: .76rem; }
+.dashboard-page > .hero-search span { min-width: 0; overflow-wrap: anywhere; }
+
+.dashboard-page .dashboard-compact-widgets {
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+}
+.dashboard-compact-widgets > [data-dashboard-item] { flex: 0 0 auto; min-width: 0; }
+.dashboard-compact-widgets :is(.dashboard-date, .dashboard-clock, .dashboard-weather, .streak-menu-trigger) {
+  width: auto;
+  min-width: 0;
+  min-height: 42px;
+  padding: 7px 10px;
+  transform: none;
+}
+.dashboard-compact-widgets :is(.dashboard-date, .dashboard-clock, .dashboard-weather) {
+  grid-template-columns: 19px auto;
+  column-gap: 6px;
+}
+.dashboard-compact-widgets :is(.dashboard-date, .dashboard-clock, .dashboard-weather) strong { font-size: .76rem; }
+.dashboard-compact-widgets :is(.dashboard-date, .dashboard-weather) small { font-size: .5rem; }
+.dashboard-compact-widgets .dashboard-widget-size-small { padding-inline: 7px; }
+.dashboard-compact-widgets .dashboard-widget-size-large { padding-inline: 13px; }
+.dashboard-compact-widgets .dashboard-widget-size-large strong { font-size: .9rem; }
+
+.dashboard-view-switch { display: inline-flex; gap: 3px; margin-top: 8px; }
+.dashboard-view-switch button {
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: .6rem;
+}
+.dashboard-view-switch button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-2); }
+.dashboard-view-switch button:disabled { opacity: .6; cursor: wait; }
+.dashboard-page .dashboard-view-error { color: var(--danger, #e46b73); margin-top: 6px; }
+
+.dashboard-flow-layout { display: flex; flex-wrap: wrap; align-items: stretch; gap: 14px; }
+.dashboard-flow-item { display: flex; flex: 1 1 calc(50% - 7px); min-width: 0; }
+.dashboard-flow-item.dashboard-flow-size-small { flex-basis: calc(33.333% - 10px); }
+.dashboard-flow-item.dashboard-flow-size-large,
+.dashboard-flow-item[data-dashboard-item="stats"] { flex-basis: 100%; }
+.dashboard-flow-item > .dashboard-section { width: 100%; min-width: 0; margin: 0; }
+.dashboard-flow-item > .dashboard-section:not(.card) > * { height: 100%; margin: 0; }
+.dashboard-flow-item :is(.current-card, .continue-card, .today-card, .homework-preview) { padding: 18px; }
+.dashboard-flow-item .current-card { min-height: 120px; }
+.dashboard-flow-item .homework-preview { min-height: 0; }
+.dashboard-flow-item .current-empty { margin-block: 25px 8px; font-size: 1rem; }
+.dashboard-flow-item .continue-card { min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+.dashboard-page .continue-card { color:var(--text); }
+.dashboard-freeform-item > .dashboard-font-probe { position:absolute; width:1rem; height:1rem; min-height:0; visibility:hidden; pointer-events:none; }
+/* The action owns a row: long titles and large fonts cannot paint over it. */
+.dashboard-freeform-item .continue-card { display:flex; flex-direction:column; gap:12px; padding:18px; overflow:hidden; }
+.dashboard-freeform-item .continue-card > .section-kicker { flex:none; overflow-wrap:anywhere; }
+.dashboard-freeform-item .continue-body { flex:1 1 0; min-height:0; margin:0; overflow:auto; align-items:flex-start; gap:14px; }
+.dashboard-freeform-item .continue-body > div:last-child { min-width:0; flex:1; }
+.dashboard-freeform-item .continue-body h2 { overflow-wrap:anywhere; font-size:1rem; }
+.dashboard-freeform-item .continue-body .mini-cover { flex:0 0 76px; width:76px; height:105px; }
+.dashboard-freeform-item .continue-card > .text-button { position:static; flex:none; align-self:flex-end; margin:0; max-width:100%; white-space:normal; }
+.dashboard-freeform-item .continue-card.dashboard-section-size-small .continue-body { gap:8px; }
+.dashboard-freeform-item .continue-card.dashboard-section-size-small .mini-cover { flex-basis:44px; width:44px; height:62px; }
+.dashboard-freeform-item .continue-card.dashboard-section-size-small .continue-body :is(p,.muted) { display:none; }
+.dashboard-freeform-item .dashboard-section-size-small .material-hub-columns { display:none; }
+.dashboard-freeform-item .dashboard-section-size-small.dashboard-material-hub { grid-template-rows:auto minmax(0,1fr); }
+.dashboard-freeform-item .dashboard-section-size-small .current-lesson-meta { display:none; }
+.dashboard-freeform-item .dashboard-section-size-small .today-row small { display:none; }
+.dashboard-flow-item .continue-body { margin: 0; }
+.dashboard-flow-item .continue-card > .text-button { position: static; align-self: flex-end; margin-top: auto; }
+.dashboard-flow-item .dashboard-material-card { min-height: 0; }
+.dashboard-flow-item .material-hub-stats { height: auto; min-height: 0; }
+.dashboard-flow-item .material-hub-stats > a { min-width: 0; padding-block: 13px; }
+.dashboard-flow-item :is(.activity-list, .today-list) { max-height: 360px; overflow: auto; }
+.dashboard-flow-item .today-empty { min-height: 72px; padding: 16px 0; }
+
+/* One moveable material hub; the lists scroll inside it, never reserve extra tiles. */
+.dashboard-page .dashboard-material-hub { grid-template-rows: auto auto minmax(0, 1fr); container-type: inline-size; }
+.dashboard-page .dashboard-material-hub .material-hub-stats { height: auto; flex: none; }
+.dashboard-page .dashboard-material-hub .material-hub-columns { min-height: 0; overflow: auto; }
+.dashboard-page .dashboard-material-hub .material-hub-columns > section { min-height: 0; display: flex; flex-direction: column; }
+.dashboard-page .material-hub-column-title { gap: 8px; flex-wrap: wrap; }
+.dashboard-page .material-hub-column-title h2 { margin: 0; display: flex; align-items: center; gap: 6px; font-size: .68rem; }
+.dashboard-page .material-hub-column-title a { font-size: .55rem; }
+.dashboard-page .dashboard-material-hub .activity-list { max-height: 180px; min-height: 0; overflow: auto; }
+.dashboard-page .dashboard-material-hub .activity-list > p { padding: 12px 0; margin: 0; color: var(--text-3); font-size: .6rem; }
+.dashboard-page .dashboard-material-hub .activity-list article { min-width: 0; }
+.dashboard-page .dashboard-material-hub .activity-list article > div { min-width: 0; }
+@container (max-width: 460px) {
+  .dashboard-material-hub .material-hub-columns { grid-template-columns: 1fr; }
+  .dashboard-material-hub .material-hub-stats > a { padding: 9px; grid-template-columns: auto auto; }
+  .dashboard-material-hub .material-hub-stats > a span { grid-column: 1 / -1; }
+}
+
+/* The lesson summary adapts to the saved tile, not to the browser viewport. */
+.dashboard-page .dashboard-freeform-item[data-dashboard-item="lesson"] { container-type: inline-size; }
+.dashboard-page .dashboard-freeform-item .dashboard-section-lesson { container: lesson-tile / size; }
+.dashboard-page .dashboard-freeform-item .current-card { padding: 16px; overflow: auto; }
+.dashboard-page .dashboard-freeform-item .current-card::after { display: none; }
+.dashboard-page .dashboard-freeform-item .current-body { margin-top: 12px; gap: 12px; align-items: flex-start; }
+.dashboard-page .dashboard-freeform-item .current-body > div:first-child { min-width: 0; flex: 1; }
+.dashboard-page .dashboard-freeform-item .current-body h2 { margin: 0 0 5px; font-size: clamp(1rem, 3cqi, 1.5rem); overflow-wrap: anywhere; }
+.dashboard-page .dashboard-freeform-item .current-body p { margin: 0 0 7px; font-size: .72rem; }
+.dashboard-page .current-lesson-meta { display: flex; flex-wrap: wrap; gap: 5px 10px; }
+.dashboard-page .dashboard-freeform-item .countdown { padding: 9px; flex: 0 0 auto; }
+.dashboard-page .dashboard-freeform-item .countdown strong { font-size: 1.1rem; }
+.dashboard-page .dashboard-freeform-item .lesson-countdown strong { font-size: 1.5rem; }
+/* A saved-height Today tile needs one bounded scroll area, not clipped auto-height children. */
+.dashboard-page .dashboard-freeform-item .today-card { display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding: 16px; }
+.dashboard-page .dashboard-freeform-item .today-card > .card-title { flex: none; flex-wrap: wrap; gap: 8px; }
+.dashboard-page .dashboard-freeform-item .today-card > .today-list { flex: 1 1 0; min-height: 0; max-height: none; overflow-y: auto; overflow-x: hidden; margin-top: 12px; }
+.dashboard-page .dashboard-freeform-item .today-row { padding: 10px 6px; gap: 9px; }
+.dashboard-page .dashboard-freeform-item .today-lesson-details { padding: 10px; margin-bottom: 8px; }
+.dashboard-page .dashboard-freeform-item .today-card:has(.today-focused) > .card-title h2 { display: none; }
+.today-focused-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; font-size: .65rem; color: var(--text-3); }
+.today-focused-toolbar .text-button { display: inline-flex; align-items: center; gap: 5px; font-size: .7rem; padding: 3px 0; }
+.today-focused-title { margin-bottom: 10px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 10px; }
+.today-focused-title strong { font-size: .8rem; }.today-focused-title small { font-size: .65rem; color: var(--text-3); text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+.dashboard-page .dashboard-freeform-item .today-focused .today-lesson-details { padding: 0; border: 0; }
+.dashboard-page .dashboard-freeform-item .next-lesson { margin-top: 12px; padding-top: 9px; flex-wrap: wrap; }
+
+/* A popover must escape its widget even in an explicitly positioned layout. */
+.dashboard-page .dashboard-freeform-item[data-dashboard-item="streak"] { overflow: visible; z-index: 40; }
+
+@media (max-width: 720px) {
+  .dashboard-page:not(.dashboard-embedded-preview) .dashboard-freeform-item .continue-body { flex:none; overflow:visible; }
+  .dashboard-page .dashboard-compact-greeting { gap: 12px; }
+  .dashboard-welcome { flex-basis: 100%; }
+  .dashboard-page .dashboard-compact-widgets { width: 100%; }
+  .dashboard-flow-item.dashboard-flow-item { flex-basis: 100%; }
+  .dashboard-page > .hero-search kbd { display: none; }
+  .dashboard-compact-widgets .streak-popover { position: fixed; top: auto; right: 14px; margin-top: 8px; }
+}
+.homework-preview .homework-countdown { display:inline-flex; align-items:center; gap:6px; margin-inline-start:8px; color:var(--accent); font-variant-numeric:tabular-nums; }

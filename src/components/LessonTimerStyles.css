@@ -1,0 +1,41 @@
+.lesson-timer-face { min-width:0; }
+.lesson-clock[data-countdown-style="ring"] { --lesson-ring-size:180px; min-width:0; display:flex; justify-content:center; width:100%; }
+.lesson-clock[data-countdown-style="ring"] .lesson-timer-face { position:relative; width:min(100%,var(--lesson-ring-size)); aspect-ratio:1; flex:none; }
+.lesson-progress-ring { display:block; width:100%; height:100%; overflow:visible; color:var(--accent); }
+.lesson-progress-ring circle { fill:none; stroke-width:7; }
+.lesson-ring-track { stroke:var(--line-strong,var(--line)); }
+.lesson-ring-value { stroke:currentColor; stroke-linecap:round; }
+.lesson-clock.is-ending .lesson-progress-ring { color:var(--warning,#d9ac58); }
+.lesson-clock.is-overtime .lesson-progress-ring { color:var(--danger,#e46b73); }
+/* Specific enough to override legacy tile density and the offline full-width timer. */
+.current-card[data-timer-style] .current-body .lesson-clock[data-countdown-style="ring"] .lesson-clock-digits,
+.card-style-preview .lesson-clock[data-countdown-style="ring"] .lesson-clock-digits { position:absolute; inset:18%; width:auto; display:flex; flex-direction:column; align-items:stretch; justify-content:center; gap:6px; }
+.current-card[data-timer-style] .current-body .lesson-clock[data-countdown-style="ring"] .lesson-countdown,
+.card-style-preview .lesson-clock[data-countdown-style="ring"] .lesson-countdown { display:flex; flex-direction:column; justify-content:center; align-items:center; flex:none; min-width:0; width:100%; padding:0; gap:3px; background:none; border:0; box-shadow:none; text-align:center; }
+.current-card[data-timer-style] .current-body .lesson-clock[data-countdown-style="ring"] .lesson-countdown > svg,
+.card-style-preview .lesson-clock[data-countdown-style="ring"] .lesson-countdown > svg { display:none; }
+.current-card[data-timer-style] .current-body .lesson-clock[data-countdown-style="ring"] .lesson-countdown strong,
+.card-style-preview .lesson-clock[data-countdown-style="ring"] .lesson-countdown strong { font-size:1.65rem; line-height:1.1; white-space:nowrap; }
+.current-card[data-timer-style] .current-body .lesson-clock[data-countdown-style="ring"] .countdown-caption,
+.card-style-preview .lesson-clock[data-countdown-style="ring"] .countdown-caption { font-size:.64rem; line-height:1.25; margin:0; }
+.current-card[data-timer-style] .current-body .lesson-clock[data-countdown-style="ring"] .lesson-clock-digits:has(> :nth-child(2)) .lesson-countdown strong { font-size:1.05rem; }
+.current-card[data-timer-style] .current-body .lesson-clock[data-countdown-style="ring"] .lesson-clock-digits:has(> :nth-child(2)) .countdown-caption { font-size:.53rem; }
+.current-card[data-timer-style] .current-body .lesson-clock[data-countdown-style="minimal"] .lesson-countdown,
+.card-style-preview .lesson-clock[data-countdown-style="minimal"] .lesson-countdown { background:none; border:0; box-shadow:none; padding:8px 0; }
+.lesson-clock[data-countdown-style="minimal"] .lesson-clock-progress { height:3px!important; }
+.current-card .lesson-clock[data-countdown-style="minimal"] .lesson-countdown > svg { display:none; }
+.current-card[data-timer-style="ring"] .current-body { flex-wrap:wrap; }
+.current-card[data-timer-style="ring"] .current-body > .lesson-clock { flex:0 1 190px; }
+.current-card--timer-focus[data-timer-style="ring"] .current-body > .lesson-clock { flex:none; }
+@container lesson-tile (max-height:440px) or (max-width:420px) {
+ .current-card .lesson-clock[data-countdown-style="ring"] { --lesson-ring-size:140px; }
+ .current-card[data-timer-style] .current-body .lesson-clock[data-countdown-style="ring"] .lesson-countdown strong { font-size:1.3rem; }
+}
+@container lesson-tile (max-height:310px) {
+ .current-card .lesson-clock[data-countdown-style="ring"] { --lesson-ring-size:112px; }
+ .current-card[data-timer-style] .current-body .lesson-clock[data-countdown-style="ring"] .lesson-countdown strong { font-size:1.1rem; }
+ .current-card[data-timer-style] .current-body .lesson-clock[data-countdown-style="ring"] .countdown-caption { font-size:.52rem; }
+ .current-card[data-timer-style] .current-body .lesson-clock[data-countdown-style="ring"] .lesson-clock-digits:has(> :nth-child(2)) { inset:15%; gap:4px; }
+ .current-card[data-timer-style] .current-body .lesson-clock[data-countdown-style="ring"] .lesson-clock-digits:has(> :nth-child(2)) .lesson-countdown strong { font-size:.9rem; }
+ .current-card[data-timer-style] .current-body .lesson-clock[data-countdown-style="ring"] .lesson-clock-digits:has(> :nth-child(2)) .countdown-caption { font-size:.48rem; }
+}

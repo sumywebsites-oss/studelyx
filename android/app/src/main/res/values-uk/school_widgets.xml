@@ -1,0 +1,9 @@
+<resources>
+    <string name="widget_countdown_name">До уроку або перерви</string>
+    <string name="widget_schedule_name">Розклад занять</string>
+    <string name="widget_lesson_ends">До кінця уроку</string>
+    <string name="widget_break_ends">До кінця перерви</string>
+    <string name="widget_lesson_starts">До початку уроку</string>
+    <string name="widget_empty">Майбутніх занять немає</string>
+    <string name="widget_open">Відкрий Studelyx і вибери профіль</string>
+</resources>

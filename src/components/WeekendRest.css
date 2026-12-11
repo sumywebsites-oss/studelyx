@@ -1,0 +1,7 @@
+.weekend-rest { display:grid; gap:12px; padding:20px 0 4px; }
+.weekend-rest h2,.weekend-rest p { margin:0; }
+.weekend-rest p,.weekend-countdown span,.weekend-countdown small { color:var(--text-2); }
+.weekend-countdown { display:grid; gap:6px; }
+.weekend-countdown strong { font-size:clamp(22px,2.4vw,32px); font-variant-numeric:tabular-nums; }
+.weekend-countdown small { font-size:12px; }
+.weekend-rest a { font-size:14px; color:var(--accent); }

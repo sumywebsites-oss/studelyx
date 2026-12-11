@@ -1,0 +1,20 @@
+{
+  "indexes": [
+    { "collectionGroup": "moderationEvents", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "targetUid", "order": "ASCENDING" }, { "fieldPath": "createdAt", "order": "DESCENDING" }] },
+    { "collectionGroup": "socialAudit", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "targetUid", "order": "ASCENDING" }, { "fieldPath": "createdAt", "order": "DESCENDING" }] },
+    { "collectionGroup": "friendRequests", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "from", "order": "ASCENDING" }, { "fieldPath": "status", "order": "ASCENDING" }] },
+    { "collectionGroup": "friendRequests", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "to", "order": "ASCENDING" }, { "fieldPath": "status", "order": "ASCENDING" }] },
+    {
+      "collectionGroup": "publicProfiles",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "publicProfile", "order": "ASCENDING" },
+        { "fieldPath": "username", "order": "ASCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": [
+    { "collectionGroup": "socialAudit", "fieldPath": "expireAt", "ttl": true, "indexes": [] },
+    { "collectionGroup": "socialRateLimits", "fieldPath": "expireAt", "ttl": true, "indexes": [] }
+  ]
+}

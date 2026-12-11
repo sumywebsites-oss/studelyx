@@ -1,7 +1,9 @@
 {
+  "functions": [{ "source": "functions", "codebase": "social" }],
   "firestore": {
     "database": "(default)",
     "location": "europe-central2",
-    "rules": "firestore.rules"
+    "rules": "firestore.community.rules",
+    "indexes": "firestore.indexes.json"
   }
 }

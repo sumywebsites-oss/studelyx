@@ -1,0 +1,6 @@
+.book-reorder-hint{font-size:.76rem;line-height:1.5;color:var(--text-3);margin:10px 0 18px}
+.book-card-wrapper .book-reorder-handle{position:absolute;right:10px;bottom:10px;z-index:2;cursor:grab;touch-action:none;background:var(--surface);width:30px;height:30px;min-height:30px}
+.book-card-wrapper .book-info{padding-bottom:14px}
+.book-card-wrapper.is-reordering{opacity:.65;user-select:none;outline:2px dashed var(--accent);outline-offset:3px;border-radius:16px}
+.book-card-wrapper.is-drop-target:not(.is-reordering){outline:3px solid var(--accent);outline-offset:3px;border-radius:16px}
+.book-card-wrapper.is-reordering .book-reorder-handle{cursor:grabbing}

@@ -1,10 +1,10 @@
-# Подключение Microsoft Teams к StudyFlow
+# Подключение Microsoft Teams к Studelyx
 
-StudyFlow получает только классы, задания, сроки и статус сдачи через Microsoft Graph. Пароль Microsoft не передаётся приложению, а видеозвонки продолжают открываться в официальном Microsoft Teams.
+Studelyx получает только классы, задания, сроки и статус сдачи через Microsoft Graph. Пароль Microsoft не передаётся приложению, а видеозвонки продолжают открываться в официальном Microsoft Teams.
 
 ## Что должен сделать администратор школы
 
-1. Открыть [Microsoft Entra — регистрации приложений](https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade) и создать регистрацию `StudyFlow`.
+1. Открыть [Microsoft Entra — регистрации приложений](https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade) и создать регистрацию `Studelyx`.
 2. Выбрать тип аккаунтов **Accounts in any organizational directory** для использования в разных школах или только каталог своей школы.
 3. В разделе **Authentication** включить **Allow public client flows**. Секрет приложения создавать не нужно.
 4. В **API permissions → Microsoft Graph → Delegated permissions** добавить:
@@ -14,7 +14,7 @@ StudyFlow получает только классы, задания, сроки
 5. Администратор Microsoft 365 должен предоставить согласие организации для образовательных разрешений.
 6. Скопировать **Application (client) ID**. Если приложение однокаталожное, также скопировать **Directory (tenant) ID**.
 
-## Что сделать в StudyFlow
+## Что сделать в Studelyx
 
 1. Открыть **Настройки → Microsoft Teams → Настройка приложения Microsoft**.
 2. Вставить Client ID.

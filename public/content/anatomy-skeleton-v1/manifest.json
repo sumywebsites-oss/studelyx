@@ -1,0 +1,3217 @@
+{
+  "id": "bodyparts3d-skeleton",
+  "version": 1,
+  "sourceVersion": "BodyParts3D 4.0 / PART-OF / obj_99",
+  "asset": "skeleton.glb",
+  "bytes": 10014964,
+  "sha256": "07dadcc6179a3dd7ef967832551b64da2045e6bc3f63e28ad865b890d9e9a0fe",
+  "triangles": 513164,
+  "bounds": {
+    "min": [
+      -0.3239140014648437,
+      -0.07047989654541016,
+      -0.018000999450683595
+    ],
+    "max": [
+      0.32393499755859373,
+      1.63627001953125,
+      0.23604400634765624
+    ]
+  },
+  "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "sourceLicense": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+  "sourceUrl": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_BP3D_4.0_obj_99.zip",
+  "sourceSha256": "9fbc713fffeee924a5a657d9813d84d7eb957bded63adb854931dd5e3eb61c97",
+  "changes": "Selected skeletal elements; OBJ converted to GLB, millimetres/z-up converted to metres/y-up; original reduced-resolution geometry retained.",
+  "parts": [
+    {
+      "id": "FMA7485",
+      "sourceName": "sternum",
+      "label": {
+        "uk": "Грудина",
+        "ru": "Грудина",
+        "en": "sternum"
+      },
+      "region": "chest",
+      "type": "flat",
+      "kind": "sternum",
+      "side": null,
+      "elements": [
+        "FJ3153",
+        "FJ3178",
+        "FJ3290"
+      ]
+    },
+    {
+      "id": "FMA7857",
+      "sourceName": "right first rib",
+      "label": {
+        "uk": "Ребро 1 · праворуч",
+        "ru": "Ребро 1 · справа",
+        "en": "right first rib"
+      },
+      "region": "chest",
+      "type": "flat",
+      "kind": "rib",
+      "side": "right",
+      "elements": [
+        "FJ3334"
+      ]
+    },
+    {
+      "id": "FMA7882",
+      "sourceName": "right second rib",
+      "label": {
+        "uk": "Ребро 2 · праворуч",
+        "ru": "Ребро 2 · справа",
+        "en": "right second rib"
+      },
+      "region": "chest",
+      "type": "flat",
+      "kind": "rib",
+      "side": "right",
+      "elements": [
+        "FJ3336"
+      ]
+    },
+    {
+      "id": "FMA7909",
+      "sourceName": "right third rib",
+      "label": {
+        "uk": "Ребро 3 · праворуч",
+        "ru": "Ребро 3 · справа",
+        "en": "right third rib"
+      },
+      "region": "chest",
+      "type": "flat",
+      "kind": "rib",
+      "side": "right",
+      "elements": [
+        "FJ3338"
+      ]
+    },
+    {
+      "id": "FMA7957",
+      "sourceName": "right fourth rib",
+      "label": {
+        "uk": "Ребро 4 · праворуч",
+        "ru": "Ребро 4 · справа",
+        "en": "right fourth rib"
+      },
+      "region": "chest",
+      "type": "flat",
+      "kind": "rib",
+      "side": "right",
+      "elements": [
+        "FJ3340"
+      ]
+    },
+    {
+      "id": "FMA7987",
+      "sourceName": "left first rib",
+      "label": {
+        "uk": "Ребро 1 · ліворуч",
+        "ru": "Ребро 1 · слева",
+        "en": "left first rib"
+      },
+      "region": "chest",
+      "type": "flat",
+      "kind": "rib",
+      "side": "left",
+      "elements": [
+        "FJ3228"
+      ]
+    },
+    {
+      "id": "FMA8012",
+      "sourceName": "left second rib",
+      "label": {
+        "uk": "Ребро 2 · ліворуч",
+        "ru": "Ребро 2 · слева",
+        "en": "left second rib"
+      },
+      "region": "chest",
+      "type": "flat",
+      "kind": "rib",
+      "side": "left",
+      "elements": [
+        "FJ3229"
+      ]
+    },
+    {
+      "id": "FMA8039",
+      "sourceName": "left third rib",
+      "label": {
+        "uk": "Ребро 3 · ліворуч",
+        "ru": "Ребро 3 · слева",
+        "en": "left third rib"
+      },
+      "region": "chest",
+      "type": "flat",
+      "kind": "rib",
+      "side": "left",
+      "elements": [
+        "FJ3230"
+      ]
+    },
+    {
+      "id": "FMA8066",
+      "sourceName": "right fifth rib",
+      "label": {
+        "uk": "Ребро 5 · праворуч",
+        "ru": "Ребро 5 · справа",
+        "en": "right fifth rib"
+      },
+      "region": "chest",
+      "type": "flat",
+      "kind": "rib",
+      "side": "right",
+      "elements": [
+        "FJ3342"
+      ]
+    },
+    {
+      "id": "FMA8093",
+      "sourceName": "left fifth rib",
+      "label": {
+        "uk": "Ребро 5 · ліворуч",
+        "ru": "Ребро 5 · слева",
+        "en": "left fifth rib"
+      },
+      "region": "chest",
+      "type": "flat",
+      "kind": "rib",
+      "side": "left",
+      "elements": [
+        "FJ3232"
+      ]
+    },
+    {
+      "id": "FMA8148",
+      "sourceName": "left fourth rib",
+      "label": {
+        "uk": "Ребро 4 · ліворуч",
+        "ru": "Ребро 4 · слева",
+        "en": "left fourth rib"
+      },
+      "region": "chest",
+      "type": "flat",
+      "kind": "rib",
+      "side": "left",
+      "elements": [
+        "FJ3231"
+      ]
+    },
+    {
+      "id": "FMA8175",
+      "sourceName": "right sixth rib",
+      "label": {
+        "uk": "Ребро 6 · праворуч",
+        "ru": "Ребро 6 · справа",
+        "en": "right sixth rib"
+      },
+      "region": "chest",
+      "type": "flat",
+      "kind": "rib",
+      "side": "right",
+      "elements": [
+        "FJ3344"
+      ]
+    },
+    {
+      "id": "FMA8202",
+      "sourceName": "left sixth rib",
+      "label": {
+        "uk": "Ребро 6 · ліворуч",
+        "ru": "Ребро 6 · слева",
+        "en": "left sixth rib"
+      },
+      "region": "chest",
+      "type": "flat",
+      "kind": "rib",
+      "side": "left",
+      "elements": [
+        "FJ3233"
+      ]
+    },
+    {
+      "id": "FMA8229",
+      "sourceName": "right seventh rib",
+      "label": {
+        "uk": "Ребро 7 · праворуч",
+        "ru": "Ребро 7 · справа",
+        "en": "right seventh rib"
+      },
+      "region": "chest",
+      "type": "flat",
+      "kind": "rib",
+      "side": "right",
+      "elements": [
+        "FJ3346"
+      ]
+    },
+    {
+      "id": "FMA8256",
+      "sourceName": "left seventh rib",
+      "label": {
+        "uk": "Ребро 7 · ліворуч",
+        "ru": "Ребро 7 · слева",
+        "en": "left seventh rib"
+      },
+      "region": "chest",
+      "type": "flat",
+      "kind": "rib",
+      "side": "left",
+      "elements": [
+        "FJ3234"
+      ]
+    },
+    {
+      "id": "FMA8283",
+      "sourceName": "right eighth rib",
+      "label": {
+        "uk": "Ребро 8 · праворуч",
+        "ru": "Ребро 8 · справа",
+        "en": "right eighth rib"
+      },
+      "region": "chest",
+      "type": "flat",
+      "kind": "rib",
+      "side": "right",
+      "elements": [
+        "FJ3347"
+      ]
+    },
+    {
+      "id": "FMA8310",
+      "sourceName": "left eighth rib",
+      "label": {
+        "uk": "Ребро 8 · ліворуч",
+        "ru": "Ребро 8 · слева",
+        "en": "left eighth rib"
+      },
+      "region": "chest",
+      "type": "flat",
+      "kind": "rib",
+      "side": "left",
+      "elements": [
+        "FJ3235"
+      ]
+    },
+    {
+      "id": "FMA8364",
+      "sourceName": "right ninth rib",
+      "label": {
+        "uk": "Ребро 9 · праворуч",
+        "ru": "Ребро 9 · справа",
+        "en": "right ninth rib"
+      },
+      "region": "chest",
+      "type": "flat",
+      "kind": "rib",
+      "side": "right",
+      "elements": [
+        "FJ3348"
+      ]
+    },
+    {
+      "id": "FMA8391",
+      "sourceName": "left ninth rib",
+      "label": {
+        "uk": "Ребро 9 · ліворуч",
+        "ru": "Ребро 9 · слева",
+        "en": "left ninth rib"
+      },
+      "region": "chest",
+      "type": "flat",
+      "kind": "rib",
+      "side": "left",
+      "elements": [
+        "FJ3236"
+      ]
+    },
+    {
+      "id": "FMA8445",
+      "sourceName": "right tenth rib",
+      "label": {
+        "uk": "Ребро 10 · праворуч",
+        "ru": "Ребро 10 · справа",
+        "en": "right tenth rib"
+      },
+      "region": "chest",
+      "type": "flat",
+      "kind": "rib",
+      "side": "right",
+      "elements": [
+        "FJ3330"
+      ]
+    },
+    {
+      "id": "FMA8472",
+      "sourceName": "left tenth rib",
+      "label": {
+        "uk": "Ребро 10 · ліворуч",
+        "ru": "Ребро 10 · слева",
+        "en": "left tenth rib"
+      },
+      "region": "chest",
+      "type": "flat",
+      "kind": "rib",
+      "side": "left",
+      "elements": [
+        "FJ3225"
+      ]
+    },
+    {
+      "id": "FMA8531",
+      "sourceName": "right eleventh rib",
+      "label": {
+        "uk": "Ребро 11 · праворуч",
+        "ru": "Ребро 11 · справа",
+        "en": "right eleventh rib"
+      },
+      "region": "chest",
+      "type": "flat",
+      "kind": "rib",
+      "side": "right",
+      "elements": [
+        "FJ3331"
+      ]
+    },
+    {
+      "id": "FMA8532",
+      "sourceName": "left eleventh rib",
+      "label": {
+        "uk": "Ребро 11 · ліворуч",
+        "ru": "Ребро 11 · слева",
+        "en": "left eleventh rib"
+      },
+      "region": "chest",
+      "type": "flat",
+      "kind": "rib",
+      "side": "left",
+      "elements": [
+        "FJ3226"
+      ]
+    },
+    {
+      "id": "FMA8533",
+      "sourceName": "right twelfth rib",
+      "label": {
+        "uk": "Ребро 12 · праворуч",
+        "ru": "Ребро 12 · справа",
+        "en": "right twelfth rib"
+      },
+      "region": "chest",
+      "type": "flat",
+      "kind": "rib",
+      "side": "right",
+      "elements": [
+        "FJ3332"
+      ]
+    },
+    {
+      "id": "FMA8534",
+      "sourceName": "left twelfth rib",
+      "label": {
+        "uk": "Ребро 12 · ліворуч",
+        "ru": "Ребро 12 · слева",
+        "en": "left twelfth rib"
+      },
+      "region": "chest",
+      "type": "flat",
+      "kind": "rib",
+      "side": "left",
+      "elements": [
+        "FJ3227"
+      ]
+    },
+    {
+      "id": "FMA9165",
+      "sourceName": "first thoracic vertebra",
+      "label": {
+        "uk": "Грудний хребець · T1",
+        "ru": "Грудной позвонок · T1",
+        "en": "first thoracic vertebra"
+      },
+      "region": "spine",
+      "type": "irregular",
+      "kind": "vertebra",
+      "side": null,
+      "elements": [
+        "FJ3158"
+      ]
+    },
+    {
+      "id": "FMA9187",
+      "sourceName": "second thoracic vertebra",
+      "label": {
+        "uk": "Грудний хребець · T2",
+        "ru": "Грудной позвонок · T2",
+        "en": "second thoracic vertebra"
+      },
+      "region": "spine",
+      "type": "irregular",
+      "kind": "vertebra",
+      "side": null,
+      "elements": [
+        "FJ3160"
+      ]
+    },
+    {
+      "id": "FMA9209",
+      "sourceName": "third thoracic vertebra",
+      "label": {
+        "uk": "Грудний хребець · T3",
+        "ru": "Грудной позвонок · T3",
+        "en": "third thoracic vertebra"
+      },
+      "region": "spine",
+      "type": "irregular",
+      "kind": "vertebra",
+      "side": null,
+      "elements": [
+        "FJ3163"
+      ]
+    },
+    {
+      "id": "FMA9248",
+      "sourceName": "fourth thoracic vertebra",
+      "label": {
+        "uk": "Грудний хребець · T4",
+        "ru": "Грудной позвонок · T4",
+        "en": "fourth thoracic vertebra"
+      },
+      "region": "spine",
+      "type": "irregular",
+      "kind": "vertebra",
+      "side": null,
+      "elements": [
+        "FJ3166"
+      ]
+    },
+    {
+      "id": "FMA9710",
+      "sourceName": "vomer",
+      "label": {
+        "uk": "Леміш",
+        "ru": "Сошник",
+        "en": "vomer"
+      },
+      "region": "skull",
+      "type": "flat",
+      "kind": "vomer",
+      "side": null,
+      "elements": [
+        "FJ3395"
+      ]
+    },
+    {
+      "id": "FMA9922",
+      "sourceName": "fifth thoracic vertebra",
+      "label": {
+        "uk": "Грудний хребець · T5",
+        "ru": "Грудной позвонок · T5",
+        "en": "fifth thoracic vertebra"
+      },
+      "region": "spine",
+      "type": "irregular",
+      "kind": "vertebra",
+      "side": null,
+      "elements": [
+        "FJ3169"
+      ]
+    },
+    {
+      "id": "FMA9945",
+      "sourceName": "sixth thoracic vertebra",
+      "label": {
+        "uk": "Грудний хребець · T6",
+        "ru": "Грудной позвонок · T6",
+        "en": "sixth thoracic vertebra"
+      },
+      "region": "spine",
+      "type": "irregular",
+      "kind": "vertebra",
+      "side": null,
+      "elements": [
+        "FJ3171"
+      ]
+    },
+    {
+      "id": "FMA9968",
+      "sourceName": "seventh thoracic vertebra",
+      "label": {
+        "uk": "Грудний хребець · T7",
+        "ru": "Грудной позвонок · T7",
+        "en": "seventh thoracic vertebra"
+      },
+      "region": "spine",
+      "type": "irregular",
+      "kind": "vertebra",
+      "side": null,
+      "elements": [
+        "FJ3173"
+      ]
+    },
+    {
+      "id": "FMA9991",
+      "sourceName": "eighth thoracic vertebra",
+      "label": {
+        "uk": "Грудний хребець · T8",
+        "ru": "Грудной позвонок · T8",
+        "en": "eighth thoracic vertebra"
+      },
+      "region": "spine",
+      "type": "irregular",
+      "kind": "vertebra",
+      "side": null,
+      "elements": [
+        "FJ3174"
+      ]
+    },
+    {
+      "id": "FMA10014",
+      "sourceName": "ninth thoracic vertebra",
+      "label": {
+        "uk": "Грудний хребець · T9",
+        "ru": "Грудной позвонок · T9",
+        "en": "ninth thoracic vertebra"
+      },
+      "region": "spine",
+      "type": "irregular",
+      "kind": "vertebra",
+      "side": null,
+      "elements": [
+        "FJ3175"
+      ]
+    },
+    {
+      "id": "FMA10037",
+      "sourceName": "tenth thoracic vertebra",
+      "label": {
+        "uk": "Грудний хребець · T10",
+        "ru": "Грудной позвонок · T10",
+        "en": "tenth thoracic vertebra"
+      },
+      "region": "spine",
+      "type": "irregular",
+      "kind": "vertebra",
+      "side": null,
+      "elements": [
+        "FJ3154"
+      ]
+    },
+    {
+      "id": "FMA10059",
+      "sourceName": "eleventh thoracic vertebra",
+      "label": {
+        "uk": "Грудний хребець · T11",
+        "ru": "Грудной позвонок · T11",
+        "en": "eleventh thoracic vertebra"
+      },
+      "region": "spine",
+      "type": "irregular",
+      "kind": "vertebra",
+      "side": null,
+      "elements": [
+        "FJ3155"
+      ]
+    },
+    {
+      "id": "FMA10081",
+      "sourceName": "twelfth thoracic vertebra",
+      "label": {
+        "uk": "Грудний хребець · T12",
+        "ru": "Грудной позвонок · T12",
+        "en": "twelfth thoracic vertebra"
+      },
+      "region": "spine",
+      "type": "irregular",
+      "kind": "vertebra",
+      "side": null,
+      "elements": [
+        "FJ3156"
+      ]
+    },
+    {
+      "id": "FMA12519",
+      "sourceName": "atlas",
+      "label": {
+        "uk": "Атлант · C1",
+        "ru": "Атлант · C1",
+        "en": "atlas"
+      },
+      "region": "spine",
+      "type": "irregular",
+      "kind": "atlas",
+      "side": null,
+      "elements": [
+        "FJ3176"
+      ]
+    },
+    {
+      "id": "FMA12520",
+      "sourceName": "axis",
+      "label": {
+        "uk": "Осьовий хребець · C2",
+        "ru": "Осевой позвонок · C2",
+        "en": "axis"
+      },
+      "region": "spine",
+      "type": "irregular",
+      "kind": "axis",
+      "side": null,
+      "elements": [
+        "FJ3177"
+      ]
+    },
+    {
+      "id": "FMA12521",
+      "sourceName": "third cervical vertebra",
+      "label": {
+        "uk": "Шийний хребець · C3",
+        "ru": "Шейный позвонок · C3",
+        "en": "third cervical vertebra"
+      },
+      "region": "spine",
+      "type": "irregular",
+      "kind": "vertebra",
+      "side": null,
+      "elements": [
+        "FJ3161"
+      ]
+    },
+    {
+      "id": "FMA12522",
+      "sourceName": "fourth cervical vertebra",
+      "label": {
+        "uk": "Шийний хребець · C4",
+        "ru": "Шейный позвонок · C4",
+        "en": "fourth cervical vertebra"
+      },
+      "region": "spine",
+      "type": "irregular",
+      "kind": "vertebra",
+      "side": null,
+      "elements": [
+        "FJ3164"
+      ]
+    },
+    {
+      "id": "FMA12523",
+      "sourceName": "fifth cervical vertebra",
+      "label": {
+        "uk": "Шийний хребець · C5",
+        "ru": "Шейный позвонок · C5",
+        "en": "fifth cervical vertebra"
+      },
+      "region": "spine",
+      "type": "irregular",
+      "kind": "vertebra",
+      "side": null,
+      "elements": [
+        "FJ3167"
+      ]
+    },
+    {
+      "id": "FMA12524",
+      "sourceName": "sixth cervical vertebra",
+      "label": {
+        "uk": "Шийний хребець · C6",
+        "ru": "Шейный позвонок · C6",
+        "en": "sixth cervical vertebra"
+      },
+      "region": "spine",
+      "type": "irregular",
+      "kind": "vertebra",
+      "side": null,
+      "elements": [
+        "FJ3170"
+      ]
+    },
+    {
+      "id": "FMA12525",
+      "sourceName": "seventh cervical vertebra",
+      "label": {
+        "uk": "Шийний хребець · C7",
+        "ru": "Шейный позвонок · C7",
+        "en": "seventh cervical vertebra"
+      },
+      "region": "spine",
+      "type": "irregular",
+      "kind": "vertebra",
+      "side": null,
+      "elements": [
+        "FJ3172"
+      ]
+    },
+    {
+      "id": "FMA13072",
+      "sourceName": "first lumbar vertebra",
+      "label": {
+        "uk": "Поперековий хребець · L1",
+        "ru": "Поясничный позвонок · L1",
+        "en": "first lumbar vertebra"
+      },
+      "region": "spine",
+      "type": "irregular",
+      "kind": "vertebra",
+      "side": null,
+      "elements": [
+        "FJ3157"
+      ]
+    },
+    {
+      "id": "FMA13073",
+      "sourceName": "second lumbar vertebra",
+      "label": {
+        "uk": "Поперековий хребець · L2",
+        "ru": "Поясничный позвонок · L2",
+        "en": "second lumbar vertebra"
+      },
+      "region": "spine",
+      "type": "irregular",
+      "kind": "vertebra",
+      "side": null,
+      "elements": [
+        "FJ3159"
+      ]
+    },
+    {
+      "id": "FMA13074",
+      "sourceName": "third lumbar vertebra",
+      "label": {
+        "uk": "Поперековий хребець · L3",
+        "ru": "Поясничный позвонок · L3",
+        "en": "third lumbar vertebra"
+      },
+      "region": "spine",
+      "type": "irregular",
+      "kind": "vertebra",
+      "side": null,
+      "elements": [
+        "FJ3162"
+      ]
+    },
+    {
+      "id": "FMA13075",
+      "sourceName": "fourth lumbar vertebra",
+      "label": {
+        "uk": "Поперековий хребець · L4",
+        "ru": "Поясничный позвонок · L4",
+        "en": "fourth lumbar vertebra"
+      },
+      "region": "spine",
+      "type": "irregular",
+      "kind": "vertebra",
+      "side": null,
+      "elements": [
+        "FJ3165"
+      ]
+    },
+    {
+      "id": "FMA13076",
+      "sourceName": "fifth lumbar vertebra",
+      "label": {
+        "uk": "Поперековий хребець · L5",
+        "ru": "Поясничный позвонок · L5",
+        "en": "fifth lumbar vertebra"
+      },
+      "region": "spine",
+      "type": "irregular",
+      "kind": "vertebra",
+      "side": null,
+      "elements": [
+        "FJ3168"
+      ]
+    },
+    {
+      "id": "FMA13322",
+      "sourceName": "right clavicle",
+      "label": {
+        "uk": "Ключиця · праворуч",
+        "ru": "Ключица · справа",
+        "en": "right clavicle"
+      },
+      "region": "arms",
+      "type": "long",
+      "kind": "clavicle",
+      "side": "right",
+      "elements": [
+        "FJ3362"
+      ]
+    },
+    {
+      "id": "FMA13323",
+      "sourceName": "left clavicle",
+      "label": {
+        "uk": "Ключиця · ліворуч",
+        "ru": "Ключица · слева",
+        "en": "left clavicle"
+      },
+      "region": "arms",
+      "type": "long",
+      "kind": "clavicle",
+      "side": "left",
+      "elements": [
+        "FJ3237"
+      ]
+    },
+    {
+      "id": "FMA13395",
+      "sourceName": "right scapula",
+      "label": {
+        "uk": "Лопатка · праворуч",
+        "ru": "Лопатка · справа",
+        "en": "right scapula"
+      },
+      "region": "arms",
+      "type": "flat",
+      "kind": "scapula",
+      "side": "right",
+      "elements": [
+        "FJ3384"
+      ]
+    },
+    {
+      "id": "FMA13396",
+      "sourceName": "left scapula",
+      "label": {
+        "uk": "Лопатка · ліворуч",
+        "ru": "Лопатка · слева",
+        "en": "left scapula"
+      },
+      "region": "arms",
+      "type": "flat",
+      "kind": "scapula",
+      "side": "left",
+      "elements": [
+        "FJ3279"
+      ]
+    },
+    {
+      "id": "FMA16202",
+      "sourceName": "sacrum",
+      "label": {
+        "uk": "Крижі",
+        "ru": "Крестец",
+        "en": "sacrum"
+      },
+      "region": "spine",
+      "type": "irregular",
+      "kind": "sacrum",
+      "side": null,
+      "elements": [
+        "FJ3393"
+      ]
+    },
+    {
+      "id": "FMA16586",
+      "sourceName": "right hip bone",
+      "label": {
+        "uk": "Тазова кістка · праворуч",
+        "ru": "Тазовая кость · справа",
+        "en": "right hip bone"
+      },
+      "region": "pelvis",
+      "type": "irregular",
+      "kind": "hip bone",
+      "side": "right",
+      "elements": [
+        "FJ3152"
+      ]
+    },
+    {
+      "id": "FMA16587",
+      "sourceName": "left hip bone",
+      "label": {
+        "uk": "Тазова кістка · ліворуч",
+        "ru": "Тазовая кость · слева",
+        "en": "left hip bone"
+      },
+      "region": "pelvis",
+      "type": "irregular",
+      "kind": "hip bone",
+      "side": "left",
+      "elements": [
+        "FJ3288"
+      ]
+    },
+    {
+      "id": "FMA23130",
+      "sourceName": "right humerus",
+      "label": {
+        "uk": "Плечова кістка · праворуч",
+        "ru": "Плечевая кость · справа",
+        "en": "right humerus"
+      },
+      "region": "arms",
+      "type": "long",
+      "kind": "humerus",
+      "side": "right",
+      "elements": [
+        "FJ3368"
+      ]
+    },
+    {
+      "id": "FMA23131",
+      "sourceName": "left humerus",
+      "label": {
+        "uk": "Плечова кістка · ліворуч",
+        "ru": "Плечевая кость · слева",
+        "en": "left humerus"
+      },
+      "region": "arms",
+      "type": "long",
+      "kind": "humerus",
+      "side": "left",
+      "elements": [
+        "FJ3262"
+      ]
+    },
+    {
+      "id": "FMA23464",
+      "sourceName": "right radius",
+      "label": {
+        "uk": "Променева кістка · праворуч",
+        "ru": "Лучевая кость · справа",
+        "en": "right radius"
+      },
+      "region": "arms",
+      "type": "long",
+      "kind": "radius",
+      "side": "right",
+      "elements": [
+        "FJ3349"
+      ]
+    },
+    {
+      "id": "FMA23465",
+      "sourceName": "left radius",
+      "label": {
+        "uk": "Променева кістка · ліворуч",
+        "ru": "Лучевая кость · слева",
+        "en": "left radius"
+      },
+      "region": "arms",
+      "type": "long",
+      "kind": "radius",
+      "side": "left",
+      "elements": [
+        "FJ3277"
+      ]
+    },
+    {
+      "id": "FMA23467",
+      "sourceName": "right ulna",
+      "label": {
+        "uk": "Ліктьова кістка · праворуч",
+        "ru": "Локтевая кость · справа",
+        "en": "right ulna"
+      },
+      "region": "arms",
+      "type": "long",
+      "kind": "ulna",
+      "side": "right",
+      "elements": [
+        "FJ3391"
+      ]
+    },
+    {
+      "id": "FMA23468",
+      "sourceName": "left ulna",
+      "label": {
+        "uk": "Ліктьова кістка · ліворуч",
+        "ru": "Локтевая кость · слева",
+        "en": "left ulna"
+      },
+      "region": "arms",
+      "type": "long",
+      "kind": "ulna",
+      "side": "left",
+      "elements": [
+        "FJ3286"
+      ]
+    },
+    {
+      "id": "FMA23725",
+      "sourceName": "right trapezoid",
+      "label": {
+        "uk": "Трапецієподібна кістка · праворуч",
+        "ru": "Трапециевидная кость · справа",
+        "en": "right trapezoid"
+      },
+      "region": "hands",
+      "type": "short",
+      "kind": "trapezoid",
+      "side": "right",
+      "elements": [
+        "FJ3389"
+      ]
+    },
+    {
+      "id": "FMA23938",
+      "sourceName": "middle phalanx of left index finger",
+      "label": {
+        "uk": "Середня фаланга · кисть · 2 · ліворуч",
+        "ru": "Средняя фаланга · кисть · 2 · слева",
+        "en": "middle phalanx of left index finger"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "left",
+      "elements": [
+        "FJ3296"
+      ]
+    },
+    {
+      "id": "FMA23940",
+      "sourceName": "middle phalanx of left middle finger",
+      "label": {
+        "uk": "Середня фаланга · кисть · 3 · ліворуч",
+        "ru": "Средняя фаланга · кисть · 3 · слева",
+        "en": "middle phalanx of left middle finger"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "left",
+      "elements": [
+        "FJ3299"
+      ]
+    },
+    {
+      "id": "FMA23942",
+      "sourceName": "middle phalanx of left ring finger",
+      "label": {
+        "uk": "Середня фаланга · кисть · 4 · ліворуч",
+        "ru": "Средняя фаланга · кисть · 4 · слева",
+        "en": "middle phalanx of left ring finger"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "left",
+      "elements": [
+        "FJ3291"
+      ]
+    },
+    {
+      "id": "FMA23944",
+      "sourceName": "middle phalanx of left little finger",
+      "label": {
+        "uk": "Середня фаланга · кисть · 5 · ліворуч",
+        "ru": "Средняя фаланга · кисть · 5 · слева",
+        "en": "middle phalanx of left little finger"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "left",
+      "elements": [
+        "FJ3297"
+      ]
+    },
+    {
+      "id": "FMA23951",
+      "sourceName": "distal phalanx of left thumb",
+      "label": {
+        "uk": "Дистальна фаланга · кисть · 1 · ліворуч",
+        "ru": "Дистальная фаланга · кисть · 1 · слева",
+        "en": "distal phalanx of left thumb"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "left",
+      "elements": [
+        "FJ3188"
+      ]
+    },
+    {
+      "id": "FMA23953",
+      "sourceName": "distal phalanx of left index finger",
+      "label": {
+        "uk": "Дистальна фаланга · кисть · 2 · ліворуч",
+        "ru": "Дистальная фаланга · кисть · 2 · слева",
+        "en": "distal phalanx of left index finger"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "left",
+      "elements": [
+        "FJ3183"
+      ]
+    },
+    {
+      "id": "FMA23955",
+      "sourceName": "distal phalanx of left middle finger",
+      "label": {
+        "uk": "Дистальна фаланга · кисть · 3 · ліворуч",
+        "ru": "Дистальная фаланга · кисть · 3 · слева",
+        "en": "distal phalanx of left middle finger"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "left",
+      "elements": [
+        "FJ3186"
+      ]
+    },
+    {
+      "id": "FMA23957",
+      "sourceName": "distal phalanx of left ring finger",
+      "label": {
+        "uk": "Дистальна фаланга · кисть · 4 · ліворуч",
+        "ru": "Дистальная фаланга · кисть · 4 · слева",
+        "en": "distal phalanx of left ring finger"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "left",
+      "elements": [
+        "FJ3187"
+      ]
+    },
+    {
+      "id": "FMA23959",
+      "sourceName": "distal phalanx of left little finger",
+      "label": {
+        "uk": "Дистальна фаланга · кисть · 5 · ліворуч",
+        "ru": "Дистальная фаланга · кисть · 5 · слева",
+        "en": "distal phalanx of left little finger"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "left",
+      "elements": [
+        "FJ3184"
+      ]
+    },
+    {
+      "id": "FMA24435",
+      "sourceName": "right scaphoid",
+      "label": {
+        "uk": "Човноподібна кістка зап’ястка · праворуч",
+        "ru": "Ладьевидная кость запястья · справа",
+        "en": "right scaphoid"
+      },
+      "region": "hands",
+      "type": "short",
+      "kind": "scaphoid",
+      "side": "right",
+      "elements": [
+        "FJ3383"
+      ]
+    },
+    {
+      "id": "FMA24436",
+      "sourceName": "left scaphoid",
+      "label": {
+        "uk": "Човноподібна кістка зап’ястка · ліворуч",
+        "ru": "Ладьевидная кость запястья · слева",
+        "en": "left scaphoid"
+      },
+      "region": "hands",
+      "type": "short",
+      "kind": "scaphoid",
+      "side": "left",
+      "elements": [
+        "FJ3278"
+      ]
+    },
+    {
+      "id": "FMA24437",
+      "sourceName": "right lunate",
+      "label": {
+        "uk": "Півмісяцева кістка · праворуч",
+        "ru": "Полулунная кость · справа",
+        "en": "right lunate"
+      },
+      "region": "hands",
+      "type": "short",
+      "kind": "lunate",
+      "side": "right",
+      "elements": [
+        "FJ3374"
+      ]
+    },
+    {
+      "id": "FMA24438",
+      "sourceName": "left lunate",
+      "label": {
+        "uk": "Півмісяцева кістка · ліворуч",
+        "ru": "Полулунная кость · слева",
+        "en": "left lunate"
+      },
+      "region": "hands",
+      "type": "short",
+      "kind": "lunate",
+      "side": "left",
+      "elements": [
+        "FJ3268"
+      ]
+    },
+    {
+      "id": "FMA24439",
+      "sourceName": "right triquetral",
+      "label": {
+        "uk": "Тригранна кістка · праворуч",
+        "ru": "Трёхгранная кость · справа",
+        "en": "right triquetral"
+      },
+      "region": "hands",
+      "type": "short",
+      "kind": "triquetral",
+      "side": "right",
+      "elements": [
+        "FJ3390"
+      ]
+    },
+    {
+      "id": "FMA24440",
+      "sourceName": "left triquetral",
+      "label": {
+        "uk": "Тригранна кістка · ліворуч",
+        "ru": "Трёхгранная кость · слева",
+        "en": "left triquetral"
+      },
+      "region": "hands",
+      "type": "short",
+      "kind": "triquetral",
+      "side": "left",
+      "elements": [
+        "FJ3285"
+      ]
+    },
+    {
+      "id": "FMA24441",
+      "sourceName": "right pisiform",
+      "label": {
+        "uk": "Горохоподібна кістка · праворуч",
+        "ru": "Гороховидная кость · справа",
+        "en": "right pisiform"
+      },
+      "region": "hands",
+      "type": "sesamoid",
+      "kind": "pisiform",
+      "side": "right",
+      "elements": [
+        "FJ3382"
+      ]
+    },
+    {
+      "id": "FMA24442",
+      "sourceName": "left pisiform",
+      "label": {
+        "uk": "Горохоподібна кістка · ліворуч",
+        "ru": "Гороховидная кость · слева",
+        "en": "left pisiform"
+      },
+      "region": "hands",
+      "type": "sesamoid",
+      "kind": "pisiform",
+      "side": "left",
+      "elements": [
+        "FJ3276"
+      ]
+    },
+    {
+      "id": "FMA24443",
+      "sourceName": "right trapezium",
+      "label": {
+        "uk": "Кістка-трапеція · праворуч",
+        "ru": "Кость-трапеция · справа",
+        "en": "right trapezium"
+      },
+      "region": "hands",
+      "type": "short",
+      "kind": "trapezium",
+      "side": "right",
+      "elements": [
+        "FJ3388"
+      ]
+    },
+    {
+      "id": "FMA24444",
+      "sourceName": "left trapezium",
+      "label": {
+        "uk": "Кістка-трапеція · ліворуч",
+        "ru": "Кость-трапеция · слева",
+        "en": "left trapezium"
+      },
+      "region": "hands",
+      "type": "short",
+      "kind": "trapezium",
+      "side": "left",
+      "elements": [
+        "FJ3283"
+      ]
+    },
+    {
+      "id": "FMA24445",
+      "sourceName": "left trapezoid",
+      "label": {
+        "uk": "Трапецієподібна кістка · ліворуч",
+        "ru": "Трапециевидная кость · слева",
+        "en": "left trapezoid"
+      },
+      "region": "hands",
+      "type": "short",
+      "kind": "trapezoid",
+      "side": "left",
+      "elements": [
+        "FJ3284"
+      ]
+    },
+    {
+      "id": "FMA24446",
+      "sourceName": "right capitate",
+      "label": {
+        "uk": "Головчаста кістка · праворуч",
+        "ru": "Головчатая кость · справа",
+        "en": "right capitate"
+      },
+      "region": "hands",
+      "type": "short",
+      "kind": "capitate",
+      "side": "right",
+      "elements": [
+        "FJ3361"
+      ]
+    },
+    {
+      "id": "FMA24447",
+      "sourceName": "left capitate",
+      "label": {
+        "uk": "Головчаста кістка · ліворуч",
+        "ru": "Головчатая кость · слева",
+        "en": "left capitate"
+      },
+      "region": "hands",
+      "type": "short",
+      "kind": "capitate",
+      "side": "left",
+      "elements": [
+        "FJ3257"
+      ]
+    },
+    {
+      "id": "FMA24448",
+      "sourceName": "right hamate",
+      "label": {
+        "uk": "Гачкувата кістка · праворуч",
+        "ru": "Крючковидная кость · справа",
+        "en": "right hamate"
+      },
+      "region": "hands",
+      "type": "short",
+      "kind": "hamate",
+      "side": "right",
+      "elements": [
+        "FJ3367"
+      ]
+    },
+    {
+      "id": "FMA24449",
+      "sourceName": "left hamate",
+      "label": {
+        "uk": "Гачкувата кістка · ліворуч",
+        "ru": "Крючковидная кость · слева",
+        "en": "left hamate"
+      },
+      "region": "hands",
+      "type": "short",
+      "kind": "hamate",
+      "side": "left",
+      "elements": [
+        "FJ3261"
+      ]
+    },
+    {
+      "id": "FMA24450",
+      "sourceName": "proximal phalanx of right thumb",
+      "label": {
+        "uk": "Проксимальна фаланга · кисть · 1 · праворуч",
+        "ru": "Проксимальная фаланга · кисть · 1 · справа",
+        "en": "proximal phalanx of right thumb"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "right",
+      "elements": [
+        "FJ3327"
+      ]
+    },
+    {
+      "id": "FMA24451",
+      "sourceName": "proximal phalanx of right index finger",
+      "label": {
+        "uk": "Проксимальна фаланга · кисть · 2 · праворуч",
+        "ru": "Проксимальная фаланга · кисть · 2 · справа",
+        "en": "proximal phalanx of right index finger"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "right",
+      "elements": [
+        "FJ3322"
+      ]
+    },
+    {
+      "id": "FMA24452",
+      "sourceName": "proximal phalanx of right middle finger",
+      "label": {
+        "uk": "Проксимальна фаланга · кисть · 3 · праворуч",
+        "ru": "Проксимальная фаланга · кисть · 3 · справа",
+        "en": "proximal phalanx of right middle finger"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "right",
+      "elements": [
+        "FJ3325"
+      ]
+    },
+    {
+      "id": "FMA24453",
+      "sourceName": "proximal phalanx of right ring finger",
+      "label": {
+        "uk": "Проксимальна фаланга · кисть · 4 · праворуч",
+        "ru": "Проксимальная фаланга · кисть · 4 · справа",
+        "en": "proximal phalanx of right ring finger"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "right",
+      "elements": [
+        "FJ3326"
+      ]
+    },
+    {
+      "id": "FMA24454",
+      "sourceName": "proximal phalanx of right little finger",
+      "label": {
+        "uk": "Проксимальна фаланга · кисть · 5 · праворуч",
+        "ru": "Проксимальная фаланга · кисть · 5 · справа",
+        "en": "proximal phalanx of right little finger"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "right",
+      "elements": [
+        "FJ3323"
+      ]
+    },
+    {
+      "id": "FMA24455",
+      "sourceName": "middle phalanx of right index finger",
+      "label": {
+        "uk": "Середня фаланга · кисть · 2 · праворуч",
+        "ru": "Средняя фаланга · кисть · 2 · справа",
+        "en": "middle phalanx of right index finger"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "right",
+      "elements": [
+        "FJ3303"
+      ]
+    },
+    {
+      "id": "FMA24456",
+      "sourceName": "middle phalanx of right middle finger",
+      "label": {
+        "uk": "Середня фаланга · кисть · 3 · праворуч",
+        "ru": "Средняя фаланга · кисть · 3 · справа",
+        "en": "middle phalanx of right middle finger"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "right",
+      "elements": [
+        "FJ3306"
+      ]
+    },
+    {
+      "id": "FMA24457",
+      "sourceName": "middle phalanx of right ring finger",
+      "label": {
+        "uk": "Середня фаланга · кисть · 4 · праворуч",
+        "ru": "Средняя фаланга · кисть · 4 · справа",
+        "en": "middle phalanx of right ring finger"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "right",
+      "elements": [
+        "FJ3292"
+      ]
+    },
+    {
+      "id": "FMA24458",
+      "sourceName": "middle phalanx of right little finger",
+      "label": {
+        "uk": "Середня фаланга · кисть · 5 · праворуч",
+        "ru": "Средняя фаланга · кисть · 5 · справа",
+        "en": "middle phalanx of right little finger"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "right",
+      "elements": [
+        "FJ3304"
+      ]
+    },
+    {
+      "id": "FMA24459",
+      "sourceName": "distal phalanx of right thumb",
+      "label": {
+        "uk": "Дистальна фаланга · кисть · 1 · праворуч",
+        "ru": "Дистальная фаланга · кисть · 1 · справа",
+        "en": "distal phalanx of right thumb"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "right",
+      "elements": [
+        "FJ3198"
+      ]
+    },
+    {
+      "id": "FMA24460",
+      "sourceName": "distal phalanx of right index finger",
+      "label": {
+        "uk": "Дистальна фаланга · кисть · 2 · праворуч",
+        "ru": "Дистальная фаланга · кисть · 2 · справа",
+        "en": "distal phalanx of right index finger"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "right",
+      "elements": [
+        "FJ3193"
+      ]
+    },
+    {
+      "id": "FMA24461",
+      "sourceName": "distal phalanx of right middle finger",
+      "label": {
+        "uk": "Дистальна фаланга · кисть · 3 · праворуч",
+        "ru": "Дистальная фаланга · кисть · 3 · справа",
+        "en": "distal phalanx of right middle finger"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "right",
+      "elements": [
+        "FJ3196"
+      ]
+    },
+    {
+      "id": "FMA24462",
+      "sourceName": "distal phalanx of right ring finger",
+      "label": {
+        "uk": "Дистальна фаланга · кисть · 4 · праворуч",
+        "ru": "Дистальная фаланга · кисть · 4 · справа",
+        "en": "distal phalanx of right ring finger"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "right",
+      "elements": [
+        "FJ3197"
+      ]
+    },
+    {
+      "id": "FMA24463",
+      "sourceName": "distal phalanx of right little finger",
+      "label": {
+        "uk": "Дистальна фаланга · кисть · 5 · праворуч",
+        "ru": "Дистальная фаланга · кисть · 5 · справа",
+        "en": "distal phalanx of right little finger"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "right",
+      "elements": [
+        "FJ3194"
+      ]
+    },
+    {
+      "id": "FMA24464",
+      "sourceName": "right first metacarpal bone",
+      "label": {
+        "uk": "П’ясткова кістка 1 · праворуч",
+        "ru": "Пястная кость 1 · справа",
+        "en": "right first metacarpal bone"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "metacarpal",
+      "side": "right",
+      "elements": [
+        "FJ3350"
+      ]
+    },
+    {
+      "id": "FMA24465",
+      "sourceName": "left first metacarpal bone",
+      "label": {
+        "uk": "П’ясткова кістка 1 · ліворуч",
+        "ru": "Пястная кость 1 · слева",
+        "en": "left first metacarpal bone"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "metacarpal",
+      "side": "left",
+      "elements": [
+        "FJ3240"
+      ]
+    },
+    {
+      "id": "FMA24466",
+      "sourceName": "right second metacarpal bone",
+      "label": {
+        "uk": "П’ясткова кістка 2 · праворуч",
+        "ru": "Пястная кость 2 · справа",
+        "en": "right second metacarpal bone"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "metacarpal",
+      "side": "right",
+      "elements": [
+        "FJ3352"
+      ]
+    },
+    {
+      "id": "FMA24467",
+      "sourceName": "left second metacarpal bone",
+      "label": {
+        "uk": "П’ясткова кістка 2 · ліворуч",
+        "ru": "Пястная кость 2 · слева",
+        "en": "left second metacarpal bone"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "metacarpal",
+      "side": "left",
+      "elements": [
+        "FJ3243"
+      ]
+    },
+    {
+      "id": "FMA24468",
+      "sourceName": "right third metacarpal bone",
+      "label": {
+        "uk": "П’ясткова кістка 3 · праворуч",
+        "ru": "Пястная кость 3 · справа",
+        "en": "right third metacarpal bone"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "metacarpal",
+      "side": "right",
+      "elements": [
+        "FJ3354"
+      ]
+    },
+    {
+      "id": "FMA24469",
+      "sourceName": "left third metacarpal bone",
+      "label": {
+        "uk": "П’ясткова кістка 3 · ліворуч",
+        "ru": "Пястная кость 3 · слева",
+        "en": "left third metacarpal bone"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "metacarpal",
+      "side": "left",
+      "elements": [
+        "FJ3246"
+      ]
+    },
+    {
+      "id": "FMA24470",
+      "sourceName": "right fourth metacarpal bone",
+      "label": {
+        "uk": "П’ясткова кістка 4 · праворуч",
+        "ru": "Пястная кость 4 · справа",
+        "en": "right fourth metacarpal bone"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "metacarpal",
+      "side": "right",
+      "elements": [
+        "FJ3356"
+      ]
+    },
+    {
+      "id": "FMA24471",
+      "sourceName": "left fourth metacarpal bone",
+      "label": {
+        "uk": "П’ясткова кістка 4 · ліворуч",
+        "ru": "Пястная кость 4 · слева",
+        "en": "left fourth metacarpal bone"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "metacarpal",
+      "side": "left",
+      "elements": [
+        "FJ3249"
+      ]
+    },
+    {
+      "id": "FMA24472",
+      "sourceName": "right fifth metacarpal bone",
+      "label": {
+        "uk": "П’ясткова кістка 5 · праворуч",
+        "ru": "Пястная кость 5 · справа",
+        "en": "right fifth metacarpal bone"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "metacarpal",
+      "side": "right",
+      "elements": [
+        "FJ3358"
+      ]
+    },
+    {
+      "id": "FMA24473",
+      "sourceName": "left fifth metacarpal bone",
+      "label": {
+        "uk": "П’ясткова кістка 5 · ліворуч",
+        "ru": "Пястная кость 5 · слева",
+        "en": "left fifth metacarpal bone"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "metacarpal",
+      "side": "left",
+      "elements": [
+        "FJ3252"
+      ]
+    },
+    {
+      "id": "FMA24474",
+      "sourceName": "right femur",
+      "label": {
+        "uk": "Стегнова кістка · праворуч",
+        "ru": "Бедренная кость · справа",
+        "en": "right femur"
+      },
+      "region": "legs",
+      "type": "long",
+      "kind": "femur",
+      "side": "right",
+      "elements": [
+        "FJ3365"
+      ]
+    },
+    {
+      "id": "FMA24475",
+      "sourceName": "left femur",
+      "label": {
+        "uk": "Стегнова кістка · ліворуч",
+        "ru": "Бедренная кость · слева",
+        "en": "left femur"
+      },
+      "region": "legs",
+      "type": "long",
+      "kind": "femur",
+      "side": "left",
+      "elements": [
+        "FJ3259"
+      ]
+    },
+    {
+      "id": "FMA24477",
+      "sourceName": "right tibia",
+      "label": {
+        "uk": "Великогомілкова кістка · праворуч",
+        "ru": "Большеберцовая кость · справа",
+        "en": "right tibia"
+      },
+      "region": "legs",
+      "type": "long",
+      "kind": "tibia",
+      "side": "right",
+      "elements": [
+        "FJ3387"
+      ]
+    },
+    {
+      "id": "FMA24478",
+      "sourceName": "left tibia",
+      "label": {
+        "uk": "Великогомілкова кістка · ліворуч",
+        "ru": "Большеберцовая кость · слева",
+        "en": "left tibia"
+      },
+      "region": "legs",
+      "type": "long",
+      "kind": "tibia",
+      "side": "left",
+      "elements": [
+        "FJ3282"
+      ]
+    },
+    {
+      "id": "FMA24480",
+      "sourceName": "right fibula",
+      "label": {
+        "uk": "Малогомілкова кістка · праворуч",
+        "ru": "Малоберцовая кость · справа",
+        "en": "right fibula"
+      },
+      "region": "legs",
+      "type": "long",
+      "kind": "fibula",
+      "side": "right",
+      "elements": [
+        "FJ3366"
+      ]
+    },
+    {
+      "id": "FMA24481",
+      "sourceName": "left fibula",
+      "label": {
+        "uk": "Малогомілкова кістка · ліворуч",
+        "ru": "Малоберцовая кость · слева",
+        "en": "left fibula"
+      },
+      "region": "legs",
+      "type": "long",
+      "kind": "fibula",
+      "side": "left",
+      "elements": [
+        "FJ3260"
+      ]
+    },
+    {
+      "id": "FMA24482",
+      "sourceName": "right talus",
+      "label": {
+        "uk": "Надп’яткова кістка · праворуч",
+        "ru": "Таранная кость · справа",
+        "en": "right talus"
+      },
+      "region": "feet",
+      "type": "short",
+      "kind": "talus",
+      "side": "right",
+      "elements": [
+        "FJ3385"
+      ]
+    },
+    {
+      "id": "FMA24483",
+      "sourceName": "left talus",
+      "label": {
+        "uk": "Надп’яткова кістка · ліворуч",
+        "ru": "Таранная кость · слева",
+        "en": "left talus"
+      },
+      "region": "feet",
+      "type": "short",
+      "kind": "talus",
+      "side": "left",
+      "elements": [
+        "FJ3280"
+      ]
+    },
+    {
+      "id": "FMA24486",
+      "sourceName": "right patella",
+      "label": {
+        "uk": "Надколінок · праворуч",
+        "ru": "Надколенник · справа",
+        "en": "right patella"
+      },
+      "region": "legs",
+      "type": "sesamoid",
+      "kind": "patella",
+      "side": "right",
+      "elements": [
+        "FJ3381"
+      ]
+    },
+    {
+      "id": "FMA24487",
+      "sourceName": "left patella",
+      "label": {
+        "uk": "Надколінок · ліворуч",
+        "ru": "Надколенник · слева",
+        "en": "left patella"
+      },
+      "region": "legs",
+      "type": "sesamoid",
+      "kind": "patella",
+      "side": "left",
+      "elements": [
+        "FJ3275"
+      ]
+    },
+    {
+      "id": "FMA24497",
+      "sourceName": "right calcaneus",
+      "label": {
+        "uk": "П’яткова кістка · праворуч",
+        "ru": "Пяточная кость · справа",
+        "en": "right calcaneus"
+      },
+      "region": "feet",
+      "type": "short",
+      "kind": "calcaneus",
+      "side": "right",
+      "elements": [
+        "FJ3360"
+      ]
+    },
+    {
+      "id": "FMA24498",
+      "sourceName": "left calcaneus",
+      "label": {
+        "uk": "П’яткова кістка · ліворуч",
+        "ru": "Пяточная кость · слева",
+        "en": "left calcaneus"
+      },
+      "region": "feet",
+      "type": "short",
+      "kind": "calcaneus",
+      "side": "left",
+      "elements": [
+        "FJ3256"
+      ]
+    },
+    {
+      "id": "FMA24500",
+      "sourceName": "navicular bone of right foot",
+      "label": {
+        "uk": "Човноподібна кістка стопи · праворуч",
+        "ru": "Ладьевидная кость стопы · справа",
+        "en": "navicular bone of right foot"
+      },
+      "region": "feet",
+      "type": "short",
+      "kind": "navicular",
+      "side": "right",
+      "elements": [
+        "FJ3308"
+      ]
+    },
+    {
+      "id": "FMA24501",
+      "sourceName": "navicular bone of left foot",
+      "label": {
+        "uk": "Човноподібна кістка стопи · ліворуч",
+        "ru": "Ладьевидная кость стопы · слева",
+        "en": "navicular bone of left foot"
+      },
+      "region": "feet",
+      "type": "short",
+      "kind": "navicular",
+      "side": "left",
+      "elements": [
+        "FJ3307"
+      ]
+    },
+    {
+      "id": "FMA24507",
+      "sourceName": "right first metatarsal bone",
+      "label": {
+        "uk": "Плеснова кістка 1 · праворуч",
+        "ru": "Плюсневая кость 1 · справа",
+        "en": "right first metatarsal bone"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "metatarsal",
+      "side": "right",
+      "elements": [
+        "FJ3351"
+      ]
+    },
+    {
+      "id": "FMA24508",
+      "sourceName": "left first metatarsal bone",
+      "label": {
+        "uk": "Плеснова кістка 1 · ліворуч",
+        "ru": "Плюсневая кость 1 · слева",
+        "en": "left first metatarsal bone"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "metatarsal",
+      "side": "left",
+      "elements": [
+        "FJ3241"
+      ]
+    },
+    {
+      "id": "FMA24509",
+      "sourceName": "right second metatarsal bone",
+      "label": {
+        "uk": "Плеснова кістка 2 · праворуч",
+        "ru": "Плюсневая кость 2 · справа",
+        "en": "right second metatarsal bone"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "metatarsal",
+      "side": "right",
+      "elements": [
+        "FJ3353"
+      ]
+    },
+    {
+      "id": "FMA24510",
+      "sourceName": "left second metatarsal bone",
+      "label": {
+        "uk": "Плеснова кістка 2 · ліворуч",
+        "ru": "Плюсневая кость 2 · слева",
+        "en": "left second metatarsal bone"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "metatarsal",
+      "side": "left",
+      "elements": [
+        "FJ3244"
+      ]
+    },
+    {
+      "id": "FMA24511",
+      "sourceName": "right third metatarsal bone",
+      "label": {
+        "uk": "Плеснова кістка 3 · праворуч",
+        "ru": "Плюсневая кость 3 · справа",
+        "en": "right third metatarsal bone"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "metatarsal",
+      "side": "right",
+      "elements": [
+        "FJ3355"
+      ]
+    },
+    {
+      "id": "FMA24512",
+      "sourceName": "left third metatarsal bone",
+      "label": {
+        "uk": "Плеснова кістка 3 · ліворуч",
+        "ru": "Плюсневая кость 3 · слева",
+        "en": "left third metatarsal bone"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "metatarsal",
+      "side": "left",
+      "elements": [
+        "FJ3247"
+      ]
+    },
+    {
+      "id": "FMA24513",
+      "sourceName": "right fourth metatarsal bone",
+      "label": {
+        "uk": "Плеснова кістка 4 · праворуч",
+        "ru": "Плюсневая кость 4 · справа",
+        "en": "right fourth metatarsal bone"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "metatarsal",
+      "side": "right",
+      "elements": [
+        "FJ3357"
+      ]
+    },
+    {
+      "id": "FMA24514",
+      "sourceName": "left fourth metatarsal bone",
+      "label": {
+        "uk": "Плеснова кістка 4 · ліворуч",
+        "ru": "Плюсневая кость 4 · слева",
+        "en": "left fourth metatarsal bone"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "metatarsal",
+      "side": "left",
+      "elements": [
+        "FJ3250"
+      ]
+    },
+    {
+      "id": "FMA24515",
+      "sourceName": "right fifth metatarsal bone",
+      "label": {
+        "uk": "Плеснова кістка 5 · праворуч",
+        "ru": "Плюсневая кость 5 · справа",
+        "en": "right fifth metatarsal bone"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "metatarsal",
+      "side": "right",
+      "elements": [
+        "FJ3359"
+      ]
+    },
+    {
+      "id": "FMA24516",
+      "sourceName": "left fifth metatarsal bone",
+      "label": {
+        "uk": "Плеснова кістка 5 · ліворуч",
+        "ru": "Плюсневая кость 5 · слева",
+        "en": "left fifth metatarsal bone"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "metatarsal",
+      "side": "left",
+      "elements": [
+        "FJ3253"
+      ]
+    },
+    {
+      "id": "FMA24521",
+      "sourceName": "right medial cuneiform bone",
+      "label": {
+        "uk": "Присередня клиноподібна кістка · праворуч",
+        "ru": "Медиальная клиновидная кость · справа",
+        "en": "right medial cuneiform bone"
+      },
+      "region": "feet",
+      "type": "short",
+      "kind": "medial cuneiform bone",
+      "side": "right",
+      "elements": [
+        "FJ3377"
+      ]
+    },
+    {
+      "id": "FMA24522",
+      "sourceName": "left medial cuneiform bone",
+      "label": {
+        "uk": "Присередня клиноподібна кістка · ліворуч",
+        "ru": "Медиальная клиновидная кость · слева",
+        "en": "left medial cuneiform bone"
+      },
+      "region": "feet",
+      "type": "short",
+      "kind": "medial cuneiform bone",
+      "side": "left",
+      "elements": [
+        "FJ3271"
+      ]
+    },
+    {
+      "id": "FMA24523",
+      "sourceName": "right intermediate cuneiform bone",
+      "label": {
+        "uk": "Проміжна клиноподібна кістка · праворуч",
+        "ru": "Промежуточная клиновидная кость · справа",
+        "en": "right intermediate cuneiform bone"
+      },
+      "region": "feet",
+      "type": "short",
+      "kind": "intermediate cuneiform bone",
+      "side": "right",
+      "elements": [
+        "FJ3370"
+      ]
+    },
+    {
+      "id": "FMA24524",
+      "sourceName": "left intermediate cuneiform bone",
+      "label": {
+        "uk": "Проміжна клиноподібна кістка · ліворуч",
+        "ru": "Промежуточная клиновидная кость · слева",
+        "en": "left intermediate cuneiform bone"
+      },
+      "region": "feet",
+      "type": "short",
+      "kind": "intermediate cuneiform bone",
+      "side": "left",
+      "elements": [
+        "FJ3264"
+      ]
+    },
+    {
+      "id": "FMA24525",
+      "sourceName": "right lateral cuneiform bone",
+      "label": {
+        "uk": "Бічна клиноподібна кістка · праворуч",
+        "ru": "Латеральная клиновидная кость · справа",
+        "en": "right lateral cuneiform bone"
+      },
+      "region": "feet",
+      "type": "short",
+      "kind": "lateral cuneiform bone",
+      "side": "right",
+      "elements": [
+        "FJ3373"
+      ]
+    },
+    {
+      "id": "FMA24526",
+      "sourceName": "left lateral cuneiform bone",
+      "label": {
+        "uk": "Бічна клиноподібна кістка · ліворуч",
+        "ru": "Латеральная клиновидная кость · слева",
+        "en": "left lateral cuneiform bone"
+      },
+      "region": "feet",
+      "type": "short",
+      "kind": "lateral cuneiform bone",
+      "side": "left",
+      "elements": [
+        "FJ3267"
+      ]
+    },
+    {
+      "id": "FMA24528",
+      "sourceName": "right cuboid bone",
+      "label": {
+        "uk": "Кубоподібна кістка · праворуч",
+        "ru": "Кубовидная кость · справа",
+        "en": "right cuboid bone"
+      },
+      "region": "feet",
+      "type": "short",
+      "kind": "cuboid bone",
+      "side": "right",
+      "elements": [
+        "FJ3364"
+      ]
+    },
+    {
+      "id": "FMA24529",
+      "sourceName": "left cuboid bone",
+      "label": {
+        "uk": "Кубоподібна кістка · ліворуч",
+        "ru": "Кубовидная кость · слева",
+        "en": "left cuboid bone"
+      },
+      "region": "feet",
+      "type": "short",
+      "kind": "cuboid bone",
+      "side": "left",
+      "elements": [
+        "FJ3258"
+      ]
+    },
+    {
+      "id": "FMA32634",
+      "sourceName": "proximal phalanx of right second toe",
+      "label": {
+        "uk": "Проксимальна фаланга · стопа · 2 · праворуч",
+        "ru": "Проксимальная фаланга · стопа · 2 · справа",
+        "en": "proximal phalanx of right second toe"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "right",
+      "elements": [
+        "FJ3319"
+      ]
+    },
+    {
+      "id": "FMA32635",
+      "sourceName": "proximal phalanx of left second toe",
+      "label": {
+        "uk": "Проксимальна фаланга · стопа · 2 · ліворуч",
+        "ru": "Проксимальная фаланга · стопа · 2 · слева",
+        "en": "proximal phalanx of left second toe"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "left",
+      "elements": [
+        "FJ3328"
+      ]
+    },
+    {
+      "id": "FMA32636",
+      "sourceName": "proximal phalanx of right third toe",
+      "label": {
+        "uk": "Проксимальна фаланга · стопа · 3 · праворуч",
+        "ru": "Проксимальная фаланга · стопа · 3 · справа",
+        "en": "proximal phalanx of right third toe"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "right",
+      "elements": [
+        "FJ3320"
+      ]
+    },
+    {
+      "id": "FMA32637",
+      "sourceName": "proximal phalanx of left third toe",
+      "label": {
+        "uk": "Проксимальна фаланга · стопа · 3 · ліворуч",
+        "ru": "Проксимальная фаланга · стопа · 3 · слева",
+        "en": "proximal phalanx of left third toe"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "left",
+      "elements": [
+        "FJ3311"
+      ]
+    },
+    {
+      "id": "FMA32638",
+      "sourceName": "proximal phalanx of right fourth toe",
+      "label": {
+        "uk": "Проксимальна фаланга · стопа · 4 · праворуч",
+        "ru": "Проксимальная фаланга · стопа · 4 · справа",
+        "en": "proximal phalanx of right fourth toe"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "right",
+      "elements": [
+        "FJ3321"
+      ]
+    },
+    {
+      "id": "FMA32639",
+      "sourceName": "proximal phalanx of left fourth toe",
+      "label": {
+        "uk": "Проксимальна фаланга · стопа · 4 · ліворуч",
+        "ru": "Проксимальная фаланга · стопа · 4 · слева",
+        "en": "proximal phalanx of left fourth toe"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "left",
+      "elements": [
+        "FJ3312"
+      ]
+    },
+    {
+      "id": "FMA32640",
+      "sourceName": "proximal phalanx of right little toe",
+      "label": {
+        "uk": "Проксимальна фаланга · стопа · 5 · праворуч",
+        "ru": "Проксимальная фаланга · стопа · 5 · справа",
+        "en": "proximal phalanx of right little toe"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "right",
+      "elements": [
+        "FJ3324"
+      ]
+    },
+    {
+      "id": "FMA32641",
+      "sourceName": "proximal phalanx of left little toe",
+      "label": {
+        "uk": "Проксимальна фаланга · стопа · 5 · ліворуч",
+        "ru": "Проксимальная фаланга · стопа · 5 · слева",
+        "en": "proximal phalanx of left little toe"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "left",
+      "elements": [
+        "FJ3315"
+      ]
+    },
+    {
+      "id": "FMA32642",
+      "sourceName": "middle phalanx of right second toe",
+      "label": {
+        "uk": "Середня фаланга · стопа · 2 · праворуч",
+        "ru": "Средняя фаланга · стопа · 2 · справа",
+        "en": "middle phalanx of right second toe"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "right",
+      "elements": [
+        "FJ3300"
+      ]
+    },
+    {
+      "id": "FMA32643",
+      "sourceName": "middle phalanx of left second toe",
+      "label": {
+        "uk": "Середня фаланга · стопа · 2 · ліворуч",
+        "ru": "Средняя фаланга · стопа · 2 · слева",
+        "en": "middle phalanx of left second toe"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "left",
+      "elements": [
+        "FJ3293"
+      ]
+    },
+    {
+      "id": "FMA32644",
+      "sourceName": "middle phalanx of right third toe",
+      "label": {
+        "uk": "Середня фаланга · стопа · 3 · праворуч",
+        "ru": "Средняя фаланга · стопа · 3 · справа",
+        "en": "middle phalanx of right third toe"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "right",
+      "elements": [
+        "FJ3301"
+      ]
+    },
+    {
+      "id": "FMA32645",
+      "sourceName": "middle phalanx of left third toe",
+      "label": {
+        "uk": "Середня фаланга · стопа · 3 · ліворуч",
+        "ru": "Средняя фаланга · стопа · 3 · слева",
+        "en": "middle phalanx of left third toe"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "left",
+      "elements": [
+        "FJ3294"
+      ]
+    },
+    {
+      "id": "FMA32646",
+      "sourceName": "middle phalanx of right fourth toe",
+      "label": {
+        "uk": "Середня фаланга · стопа · 4 · праворуч",
+        "ru": "Средняя фаланга · стопа · 4 · справа",
+        "en": "middle phalanx of right fourth toe"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "right",
+      "elements": [
+        "FJ3302"
+      ]
+    },
+    {
+      "id": "FMA32647",
+      "sourceName": "middle phalanx of left fourth toe",
+      "label": {
+        "uk": "Середня фаланга · стопа · 4 · ліворуч",
+        "ru": "Средняя фаланга · стопа · 4 · слева",
+        "en": "middle phalanx of left fourth toe"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "left",
+      "elements": [
+        "FJ3295"
+      ]
+    },
+    {
+      "id": "FMA32650",
+      "sourceName": "distal phalanx of right big toe",
+      "label": {
+        "uk": "Дистальна фаланга · стопа · 1 · праворуч",
+        "ru": "Дистальная фаланга · стопа · 1 · справа",
+        "en": "distal phalanx of right big toe"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "right",
+      "elements": [
+        "FJ3192"
+      ]
+    },
+    {
+      "id": "FMA32651",
+      "sourceName": "distal phalanx of left big toe",
+      "label": {
+        "uk": "Дистальна фаланга · стопа · 1 · ліворуч",
+        "ru": "Дистальная фаланга · стопа · 1 · слева",
+        "en": "distal phalanx of left big toe"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "left",
+      "elements": [
+        "FJ3182"
+      ]
+    },
+    {
+      "id": "FMA32652",
+      "sourceName": "distal phalanx of right second toe",
+      "label": {
+        "uk": "Дистальна фаланга · стопа · 2 · праворуч",
+        "ru": "Дистальная фаланга · стопа · 2 · справа",
+        "en": "distal phalanx of right second toe"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "right",
+      "elements": [
+        "FJ3189"
+      ]
+    },
+    {
+      "id": "FMA32653",
+      "sourceName": "distal phalanx of left second toe",
+      "label": {
+        "uk": "Дистальна фаланга · стопа · 2 · ліворуч",
+        "ru": "Дистальная фаланга · стопа · 2 · слева",
+        "en": "distal phalanx of left second toe"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "left",
+      "elements": [
+        "FJ3179"
+      ]
+    },
+    {
+      "id": "FMA32654",
+      "sourceName": "distal phalanx of right third toe",
+      "label": {
+        "uk": "Дистальна фаланга · стопа · 3 · праворуч",
+        "ru": "Дистальная фаланга · стопа · 3 · справа",
+        "en": "distal phalanx of right third toe"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "right",
+      "elements": [
+        "FJ3190"
+      ]
+    },
+    {
+      "id": "FMA32655",
+      "sourceName": "distal phalanx of left third toe",
+      "label": {
+        "uk": "Дистальна фаланга · стопа · 3 · ліворуч",
+        "ru": "Дистальная фаланга · стопа · 3 · слева",
+        "en": "distal phalanx of left third toe"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "left",
+      "elements": [
+        "FJ3180"
+      ]
+    },
+    {
+      "id": "FMA32656",
+      "sourceName": "distal phalanx of right fourth toe",
+      "label": {
+        "uk": "Дистальна фаланга · стопа · 4 · праворуч",
+        "ru": "Дистальная фаланга · стопа · 4 · справа",
+        "en": "distal phalanx of right fourth toe"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "right",
+      "elements": [
+        "FJ3191"
+      ]
+    },
+    {
+      "id": "FMA32657",
+      "sourceName": "distal phalanx of left fourth toe",
+      "label": {
+        "uk": "Дистальна фаланга · стопа · 4 · ліворуч",
+        "ru": "Дистальная фаланга · стопа · 4 · слева",
+        "en": "distal phalanx of left fourth toe"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "left",
+      "elements": [
+        "FJ3181"
+      ]
+    },
+    {
+      "id": "FMA32658",
+      "sourceName": "distal phalanx of right little toe",
+      "label": {
+        "uk": "Дистальна фаланга · стопа · 5 · праворуч",
+        "ru": "Дистальная фаланга · стопа · 5 · справа",
+        "en": "distal phalanx of right little toe"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "right",
+      "elements": [
+        "FJ3195"
+      ]
+    },
+    {
+      "id": "FMA32659",
+      "sourceName": "distal phalanx of left little toe",
+      "label": {
+        "uk": "Дистальна фаланга · стопа · 5 · ліворуч",
+        "ru": "Дистальная фаланга · стопа · 5 · слева",
+        "en": "distal phalanx of left little toe"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "left",
+      "elements": [
+        "FJ3185"
+      ]
+    },
+    {
+      "id": "FMA43253",
+      "sourceName": "proximal phalanx of right big toe",
+      "label": {
+        "uk": "Проксимальна фаланга · стопа · 1 · праворуч",
+        "ru": "Проксимальная фаланга · стопа · 1 · справа",
+        "en": "proximal phalanx of right big toe"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "right",
+      "elements": [
+        "FJ3310"
+      ]
+    },
+    {
+      "id": "FMA43254",
+      "sourceName": "proximal phalanx of left big toe",
+      "label": {
+        "uk": "Проксимальна фаланга · стопа · 1 · ліворуч",
+        "ru": "Проксимальная фаланга · стопа · 1 · слева",
+        "en": "proximal phalanx of left big toe"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "left",
+      "elements": [
+        "FJ3329"
+      ]
+    },
+    {
+      "id": "FMA52734",
+      "sourceName": "frontal bone",
+      "label": {
+        "uk": "Лобова кістка",
+        "ru": "Лобная кость",
+        "en": "frontal bone"
+      },
+      "region": "skull",
+      "type": "flat",
+      "kind": "frontal bone",
+      "side": null,
+      "elements": [
+        "FJ3200"
+      ]
+    },
+    {
+      "id": "FMA52735",
+      "sourceName": "occipital bone",
+      "label": {
+        "uk": "Потилична кістка",
+        "ru": "Затылочная кость",
+        "en": "occipital bone"
+      },
+      "region": "skull",
+      "type": "flat",
+      "kind": "occipital bone",
+      "side": null,
+      "elements": [
+        "FJ3309"
+      ]
+    },
+    {
+      "id": "FMA52736",
+      "sourceName": "sphenoid bone",
+      "label": {
+        "uk": "Клиноподібна кістка",
+        "ru": "Клиновидная кость",
+        "en": "sphenoid bone"
+      },
+      "region": "skull",
+      "type": "irregular",
+      "kind": "sphenoid bone",
+      "side": null,
+      "elements": [
+        "FJ3394"
+      ]
+    },
+    {
+      "id": "FMA52738",
+      "sourceName": "right temporal bone",
+      "label": {
+        "uk": "Скронева кістка · праворуч",
+        "ru": "Височная кость · справа",
+        "en": "right temporal bone"
+      },
+      "region": "skull",
+      "type": "irregular",
+      "kind": "temporal bone",
+      "side": "right",
+      "elements": [
+        "FJ3386"
+      ]
+    },
+    {
+      "id": "FMA52739",
+      "sourceName": "left temporal bone",
+      "label": {
+        "uk": "Скронева кістка · ліворуч",
+        "ru": "Височная кость · слева",
+        "en": "left temporal bone"
+      },
+      "region": "skull",
+      "type": "irregular",
+      "kind": "temporal bone",
+      "side": "left",
+      "elements": [
+        "FJ3281"
+      ]
+    },
+    {
+      "id": "FMA52740",
+      "sourceName": "ethmoid",
+      "label": {
+        "uk": "Решітчаста кістка",
+        "ru": "Решётчатая кость",
+        "en": "ethmoid"
+      },
+      "region": "skull",
+      "type": "irregular",
+      "kind": "ethmoid",
+      "side": null,
+      "elements": [
+        "FJ3199"
+      ]
+    },
+    {
+      "id": "FMA52748",
+      "sourceName": "mandible",
+      "label": {
+        "uk": "Нижня щелепа",
+        "ru": "Нижняя челюсть",
+        "en": "mandible"
+      },
+      "region": "skull",
+      "type": "irregular",
+      "kind": "mandible",
+      "side": null,
+      "elements": [
+        "FJ3289"
+      ]
+    },
+    {
+      "id": "FMA52749",
+      "sourceName": "hyoid bone",
+      "label": {
+        "uk": "Під’язикова кістка",
+        "ru": "Подъязычная кость",
+        "en": "hyoid bone"
+      },
+      "region": "skull",
+      "type": "irregular",
+      "kind": "hyoid bone",
+      "side": null,
+      "elements": [
+        "FJ2772",
+        "FJ3201"
+      ]
+    },
+    {
+      "id": "FMA52788",
+      "sourceName": "right parietal bone",
+      "label": {
+        "uk": "Тім’яна кістка · праворуч",
+        "ru": "Теменная кость · справа",
+        "en": "right parietal bone"
+      },
+      "region": "skull",
+      "type": "flat",
+      "kind": "parietal bone",
+      "side": "right",
+      "elements": [
+        "FJ3380"
+      ]
+    },
+    {
+      "id": "FMA52789",
+      "sourceName": "left parietal bone",
+      "label": {
+        "uk": "Тім’яна кістка · ліворуч",
+        "ru": "Теменная кость · слева",
+        "en": "left parietal bone"
+      },
+      "region": "skull",
+      "type": "flat",
+      "kind": "parietal bone",
+      "side": "left",
+      "elements": [
+        "FJ3274"
+      ]
+    },
+    {
+      "id": "FMA52892",
+      "sourceName": "right zygomatic bone",
+      "label": {
+        "uk": "Вилична кістка · праворуч",
+        "ru": "Скуловая кость · справа",
+        "en": "right zygomatic bone"
+      },
+      "region": "skull",
+      "type": "irregular",
+      "kind": "zygomatic bone",
+      "side": "right",
+      "elements": [
+        "FJ3392"
+      ]
+    },
+    {
+      "id": "FMA52893",
+      "sourceName": "left zygomatic bone",
+      "label": {
+        "uk": "Вилична кістка · ліворуч",
+        "ru": "Скуловая кость · слева",
+        "en": "left zygomatic bone"
+      },
+      "region": "skull",
+      "type": "irregular",
+      "kind": "zygomatic bone",
+      "side": "left",
+      "elements": [
+        "FJ3287"
+      ]
+    },
+    {
+      "id": "FMA53645",
+      "sourceName": "right lacrimal bone",
+      "label": {
+        "uk": "Слізна кістка · праворуч",
+        "ru": "Слёзная кость · справа",
+        "en": "right lacrimal bone"
+      },
+      "region": "skull",
+      "type": "flat",
+      "kind": "lacrimal bone",
+      "side": "right",
+      "elements": [
+        "FJ3371"
+      ]
+    },
+    {
+      "id": "FMA53646",
+      "sourceName": "left lacrimal bone",
+      "label": {
+        "uk": "Слізна кістка · ліворуч",
+        "ru": "Слёзная кость · слева",
+        "en": "left lacrimal bone"
+      },
+      "region": "skull",
+      "type": "flat",
+      "kind": "lacrimal bone",
+      "side": "left",
+      "elements": [
+        "FJ3265"
+      ]
+    },
+    {
+      "id": "FMA53647",
+      "sourceName": "right nasal bone",
+      "label": {
+        "uk": "Носова кістка · праворуч",
+        "ru": "Носовая кость · справа",
+        "en": "right nasal bone"
+      },
+      "region": "skull",
+      "type": "flat",
+      "kind": "nasal bone",
+      "side": "right",
+      "elements": [
+        "FJ3378"
+      ]
+    },
+    {
+      "id": "FMA53648",
+      "sourceName": "left nasal bone",
+      "label": {
+        "uk": "Носова кістка · ліворуч",
+        "ru": "Носовая кость · слева",
+        "en": "left nasal bone"
+      },
+      "region": "skull",
+      "type": "flat",
+      "kind": "nasal bone",
+      "side": "left",
+      "elements": [
+        "FJ3272"
+      ]
+    },
+    {
+      "id": "FMA53649",
+      "sourceName": "right maxilla",
+      "label": {
+        "uk": "Верхня щелепа · праворуч",
+        "ru": "Верхняя челюсть · справа",
+        "en": "right maxilla"
+      },
+      "region": "skull",
+      "type": "irregular",
+      "kind": "maxilla",
+      "side": "right",
+      "elements": [
+        "FJ3375"
+      ]
+    },
+    {
+      "id": "FMA53650",
+      "sourceName": "left maxilla",
+      "label": {
+        "uk": "Верхня щелепа · ліворуч",
+        "ru": "Верхняя челюсть · слева",
+        "en": "left maxilla"
+      },
+      "region": "skull",
+      "type": "irregular",
+      "kind": "maxilla",
+      "side": "left",
+      "elements": [
+        "FJ3269"
+      ]
+    },
+    {
+      "id": "FMA53655",
+      "sourceName": "right palatine bone",
+      "label": {
+        "uk": "Піднебінна кістка · праворуч",
+        "ru": "Нёбная кость · справа",
+        "en": "right palatine bone"
+      },
+      "region": "skull",
+      "type": "irregular",
+      "kind": "palatine bone",
+      "side": "right",
+      "elements": [
+        "FJ3379"
+      ]
+    },
+    {
+      "id": "FMA53656",
+      "sourceName": "left palatine bone",
+      "label": {
+        "uk": "Піднебінна кістка · ліворуч",
+        "ru": "Нёбная кость · слева",
+        "en": "left palatine bone"
+      },
+      "region": "skull",
+      "type": "irregular",
+      "kind": "palatine bone",
+      "side": "left",
+      "elements": [
+        "FJ3273"
+      ]
+    },
+    {
+      "id": "FMA54737",
+      "sourceName": "right inferior nasal concha",
+      "label": {
+        "uk": "Нижня носова раковина · праворуч",
+        "ru": "Нижняя носовая раковина · справа",
+        "en": "right inferior nasal concha"
+      },
+      "region": "skull",
+      "type": "irregular",
+      "kind": "inferior nasal concha",
+      "side": "right",
+      "elements": [
+        "FJ3369"
+      ]
+    },
+    {
+      "id": "FMA54738",
+      "sourceName": "left inferior nasal concha",
+      "label": {
+        "uk": "Нижня носова раковина · ліворуч",
+        "ru": "Нижняя носовая раковина · слева",
+        "en": "left inferior nasal concha"
+      },
+      "region": "skull",
+      "type": "irregular",
+      "kind": "inferior nasal concha",
+      "side": "left",
+      "elements": [
+        "FJ3263"
+      ]
+    },
+    {
+      "id": "FMA65470",
+      "sourceName": "proximal phalanx of left thumb",
+      "label": {
+        "uk": "Проксимальна фаланга · кисть · 1 · ліворуч",
+        "ru": "Проксимальная фаланга · кисть · 1 · слева",
+        "en": "proximal phalanx of left thumb"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "left",
+      "elements": [
+        "FJ3318"
+      ]
+    },
+    {
+      "id": "FMA66791",
+      "sourceName": "proximal phalanx of left little finger",
+      "label": {
+        "uk": "Проксимальна фаланга · кисть · 5 · ліворуч",
+        "ru": "Проксимальная фаланга · кисть · 5 · слева",
+        "en": "proximal phalanx of left little finger"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "left",
+      "elements": [
+        "FJ3314"
+      ]
+    },
+    {
+      "id": "FMA71908",
+      "sourceName": "proximal phalanx of left middle finger",
+      "label": {
+        "uk": "Проксимальна фаланга · кисть · 3 · ліворуч",
+        "ru": "Проксимальная фаланга · кисть · 3 · слева",
+        "en": "proximal phalanx of left middle finger"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "left",
+      "elements": [
+        "FJ3316"
+      ]
+    },
+    {
+      "id": "FMA71915",
+      "sourceName": "proximal phalanx of left index finger",
+      "label": {
+        "uk": "Проксимальна фаланга · кисть · 2 · ліворуч",
+        "ru": "Проксимальная фаланга · кисть · 2 · слева",
+        "en": "proximal phalanx of left index finger"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "left",
+      "elements": [
+        "FJ3313"
+      ]
+    },
+    {
+      "id": "FMA71916",
+      "sourceName": "proximal phalanx of left ring finger",
+      "label": {
+        "uk": "Проксимальна фаланга · кисть · 4 · ліворуч",
+        "ru": "Проксимальная фаланга · кисть · 4 · слева",
+        "en": "proximal phalanx of left ring finger"
+      },
+      "region": "hands",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "left",
+      "elements": [
+        "FJ3317"
+      ]
+    },
+    {
+      "id": "FMA230986",
+      "sourceName": "middle phalanx of right little toe",
+      "label": {
+        "uk": "Середня фаланга · стопа · 5 · праворуч",
+        "ru": "Средняя фаланга · стопа · 5 · справа",
+        "en": "middle phalanx of right little toe"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "right",
+      "elements": [
+        "FJ3305"
+      ]
+    },
+    {
+      "id": "FMA230988",
+      "sourceName": "middle phalanx of left little toe",
+      "label": {
+        "uk": "Середня фаланга · стопа · 5 · ліворуч",
+        "ru": "Средняя фаланга · стопа · 5 · слева",
+        "en": "middle phalanx of left little toe"
+      },
+      "region": "feet",
+      "type": "long",
+      "kind": "phalanx",
+      "side": "left",
+      "elements": [
+        "FJ3298"
+      ]
+    }
+  ]
+}

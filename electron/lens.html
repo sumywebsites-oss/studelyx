@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Studelyx Lens</title><link rel="stylesheet" href="lens.css"></head>
+<body>
+<header><i class="lens-mark" aria-hidden="true"></i><strong>Studelyx <b>Lens</b></strong><button id="close" data-title="close" aria-label="Close">×</button></header>
+<main id="workspace">
+  <section id="welcome"><h1 data-copy="title"></h1></section>
+  <div id="capture-controls">
+    <label class="display-field"><span data-copy="screen"></span><select id="display"></select></label>
+    <div class="tool-row">
+      <button id="circle-capture" class="tool" aria-labelledby="circle-capture-label">
+        <span class="tool-demo lasso" aria-hidden="true"><i></i><b></b></span>
+        <strong id="circle-capture-label" data-copy="circle"></strong><small data-copy="circleHelp"></small>
+      </button>
+      <button id="capture" class="tool" aria-labelledby="capture-label">
+        <span class="tool-demo region" aria-hidden="true"><i></i><b></b></span>
+        <strong id="capture-label" data-copy="capture"></strong><small data-copy="regionHelp"></small>
+      </button>
+      <button id="open-file" class="tool" aria-labelledby="open-file-label">
+        <span class="tool-demo file" aria-hidden="true"><i></i><b></b></span>
+        <strong id="open-file-label" data-copy="openFile"></strong><small data-copy="fileHelp"></small>
+      </button>
+    </div>
+  </div>
+  <details id="privacy"><summary data-copy="privateTitle"></summary><p data-copy="privateBody"></p></details>
+  <section id="preview" hidden>
+    <div class="preview-grid">
+      <section class="image-panel"><h2 data-copy="imageHeading"></h2>
+        <div class="image-frame"><img id="fragment" data-alt="imageHeading"></div>
+        <div class="fragment-actions"><button id="circle-fragment" data-copy="circle"></button><button id="copy-image" data-copy="copyImage"></button><button id="clear" data-copy="clear"></button></div>
+        <div class="search-panel">
+          <label><span data-copy="imageEngine"></span><select id="visual-provider"></select></label>
+          <button id="visual-search" class="primary" aria-describedby="visual-note" disabled></button>
+          <p id="visual-note" class="muted"></p>
+        </div>
+      </section>
+      <section class="text-panel"><h2 data-copy="textHeading"></h2>
+        <label for="ocr-language" data-copy="ocrLanguage"></label>
+        <div class="ocr-controls"><select id="ocr-language"></select><button id="recognize" data-copy="recognize"></button></div>
+        <p id="ocr-note" class="muted"></p><label for="recognized" data-copy="text"></label>
+        <textarea id="recognized" rows="4" maxlength="20000" spellcheck="false"></textarea>
+        <button id="copy-text" data-copy="copyText"></button>
+        <div class="search-panel">
+          <div class="search-provider-row"><label><span data-copy="provider"></span><select id="search-provider" aria-describedby="provider-host"></select></label><small id="provider-host" class="muted"></small></div>
+          <label class="consent"><input id="consent" type="checkbox"><span id="search-consent"></span></label>
+          <button id="search" disabled></button>
+        </div>
+      </section>
+    </div>
+  </section>
+  <p id="status" role="status" aria-live="polite"></p><p id="error" role="alert"></p>
+</main>
+<section id="selection-screen" hidden><div id="selection-viewport"><img id="screen-image" alt=""><div id="selection" hidden></div><svg id="outline" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" hidden><path id="outline-path"/></svg></div><div class="selection-toolbar"><div class="selection-instructions"><strong id="selection-hint"></strong><small id="key-hint"></small></div><label id="circle-provider-field" hidden><span data-copy="imageEngine"></span><select id="circle-provider"></select></label><button id="select-all" data-copy="selectAll"></button><button id="cancel-selection" data-copy="cancel"></button><button id="use-selection" class="primary" disabled data-copy="use"></button><button id="circle-search" class="primary" aria-describedby="key-hint" hidden disabled></button><span id="selection-error" role="alert"></span></div></section>
+<div class="lens-edge-light" aria-hidden="true"></div>
+<script src="lens.js"></script></body></html>

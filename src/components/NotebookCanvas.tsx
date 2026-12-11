@@ -1,0 +1,86 @@
+import {useEffect,useMemo,useRef,useState,type PointerEvent} from 'react'
+import {ArrowDown,ArrowUp,Bold,Circle,Copy,Eraser,Eye,EyeOff,Highlighter,Italic,Layers,Lock,Minus,MousePointer2,PaintBucket,Pencil,Plus,Redo2,Ruler,Square,Trash2,Type,Undo2,Unlock} from 'lucide-react'
+import type {Notebook} from '../types'
+import {notebookContent} from '../services/notebookInk'
+import {notebookLayers,strokeHit,textRuns,type InkTool,type NotebookStroke,type NotebookTextStyle} from '../services/notebookInkModel'
+import {inkBounds,translateInk} from '../services/notebookDrawing'
+import {fillNotebookRegion} from '../services/notebookFloodFill'
+import {pageMetadata} from '../services/notebookPagesModel'
+import {useNotebookCanvas} from './useNotebookCanvas'
+import {paperClass,paperStyle} from './NotebookAppearance'
+import {ColorPicker} from './ColorPicker'
+import {downloadBlob} from '../services/notebooks'
+import {NotebookInkView} from './NotebookInkView'
+import {NotebookRichText,type RichTextHandle} from './NotebookRichText'
+import './NotebookCanvas.css'
+
+export function NotebookCanvas({notebook,index,ru,zoom,onReady}:{notebook:Notebook;index:number;ru:boolean;zoom:number;onReady:(flush:()=>Promise<boolean>)=>void}){
+ const meta=pageMetadata(notebook)[index],a=useNotebookCanvas(notebook.userId,notebook.id,meta.id,notebookContent(notebook,index))
+ const [tool,setTool]=useState<InkTool|'text'|'eraser'|'select'>('text'),[color,setColor]=useState('#315987'),[width,setWidth]=useState(3),[draft,setDraft]=useState<NotebookStroke>(),[ruler,setRuler]=useState(false)
+ const [pixelErase,setPixelErase]=useState(false),[layersOpen,setLayersOpen]=useState(false),[layerId,setLayerId]=useState('base'),[selected,setSelected]=useState<string[]>([]),[preview,setPreview]=useState<NotebookStroke[]>(),[fillBusy,setFillBusy]=useState(false),[operationError,setOperationError]=useState('')
+ const [ppcm,setPpcm]=useState(()=>{const value=Number(localStorage.getItem('studelyx-ruler-ppcm'));return value>=20&&value<=100?value:37.8})
+ const stroke=useRef<NotebookStroke|undefined>(undefined),svg=useRef<SVGSVGElement>(null),rich=useRef<RichTextHandle>(null),alive=useRef(true),filling=useRef(false)
+ const drag=useRef<{start:{x:number;y:number};ink:NotebookStroke[];ids:string[];moved?:NotebookStroke[]}|undefined>(undefined)
+ const content=useRef(a.value);content.current=a.value
+ const layers=notebookLayers(a.value.layers),active=layers.find(l=>l.id===layerId)??layers.at(-1)!,editable=!active.hidden&&!active.locked
+ useEffect(()=>{onReady(async()=>!filling.current&&await a.retry())},[a.retry,onReady])
+ useEffect(()=>{alive.current=true;return()=>{alive.current=false}},[])
+ useEffect(()=>{setSelected(ids=>ids.filter(id=>a.value.ink.some(s=>s.id===id&&layers.some(l=>l.id===(s.layerId??'base')&&!l.locked&&!l.hidden))))},[a.value.ink,a.value.layers])
+ const point=(e:PointerEvent)=>{const r=svg.current!.getBoundingClientRect();return{x:Math.max(0,Math.min(1000,(e.clientX-r.left)/r.width*1000)),y:Math.max(0,Math.min(1300,(e.clientY-r.top)/r.height*1300))}}
+ const changeInk=(ink:NotebookStroke[])=>a.change({...content.current,ink})
+ const hit=(p:{x:number;y:number})=>layers.slice().reverse().filter(l=>!l.hidden&&!l.locked).flatMap(l=>content.current.ink.filter(s=>(s.layerId??'base')===l.id).slice().reverse()).find(s=>strokeHit(s,p))
+ const erase=(e:PointerEvent)=>{const value=content.current,p=point(e),found=value.ink.findLast(s=>(s.layerId??'base')===active.id&&strokeHit(s,p));if(found){content.current={...value,ink:value.ink.filter(s=>s.id!==found.id)};a.change(content.current)}}
+ const fill=async(p:{x:number;y:number})=>{if(!svg.current||filling.current)return;const initial=content.current;filling.current=true;setFillBusy(true);setOperationError('');try{const mark=await fillNotebookRegion(svg.current,active.id,color,p);if(!alive.current)return;if(content.current!==initial){setOperationError(ru?'Страница изменилась. Повтори заливку.':'Сторінка змінилася. Повтори заливку.');return}if(mark)changeInk([...initial.ink,mark])}catch(e){if(alive.current)setOperationError(String(e))}finally{filling.current=false;if(alive.current)setFillBusy(false)}}
+ const down=(e:PointerEvent<SVGSVGElement>)=>{
+  if(e.button!==0||tool==='text'||filling.current)return;e.preventDefault();e.currentTarget.focus();const p=point(e)
+  if(tool==='select'){const found=hit(p);if(!found){setSelected([]);return}const ids=e.shiftKey?(selected.includes(found.id)?selected.filter(id=>id!==found.id):[...selected,found.id]):selected.includes(found.id)?selected:[found.id];setSelected(ids);drag.current={start:p,ink:content.current.ink,ids};e.currentTarget.setPointerCapture(e.pointerId);return}
+  if(!editable)return
+  if(tool==='fill'){void fill(p);return}
+  e.currentTarget.setPointerCapture(e.pointerId)
+  if(tool==='eraser'&&!pixelErase){erase(e);return}
+  if(a.value.ink.length>=1000){setOperationError(ru?'На странице уже 1000 объектов. Создай новую страницу.':'На сторінці вже 1000 об’єктів. Створи нову сторінку.');return}
+  stroke.current={id:crypto.randomUUID(),tool:tool==='eraser'?'erase':tool,color,width:tool==='marker'?Math.max(12,width):tool==='eraser'?Math.max(12,width):width,layerId:active.id,points:[p]};setDraft(stroke.current)
+ }
+ const move=(e:PointerEvent<SVGSVGElement>)=>{
+  if(!e.currentTarget.hasPointerCapture(e.pointerId))return
+  if(drag.current){const d=drag.current,p=point(e);d.moved=translateInk(d.ink,d.ids,p.x-d.start.x,p.y-d.start.y);setPreview(d.moved);return}
+  if(tool==='eraser'&&!pixelErase){erase(e);return}
+  const s=stroke.current;if(!s)return;const p=point(e);stroke.current={...s,points:['line','rectangle','ellipse'].includes(s.tool)?[s.points[0],p]:s.points.length<4000?[...s.points,p]:s.points};setDraft(stroke.current)
+ }
+ const cancel=()=>{stroke.current=undefined;drag.current=undefined;setDraft(undefined);setPreview(undefined)}
+ const up=(e:PointerEvent<SVGSVGElement>)=>{if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId);if(stroke.current)changeInk([...content.current.ink,stroke.current]);if(drag.current?.moved)changeInk(drag.current.moved);cancel()}
+ const removeSelected=()=>{changeInk(content.current.ink.filter(s=>!selected.includes(s.id)));setSelected([])}
+ const duplicate=()=>{const copies=translateInk(a.value.ink.filter(s=>selected.includes(s.id)),selected,20,20).map(s=>({...s,id:crypto.randomUUID()}));changeInk([...a.value.ink,...copies]);setSelected(copies.map(s=>s.id))}
+ const options:[typeof tool,typeof Pencil,string][]=[['text',Type,'Текст'],['select',MousePointer2,ru?'Выделение и перемещение':'Виділення й переміщення'],['pen',Pencil,ru?'Карандаш':'Олівець'],['marker',Highlighter,'Маркер'],['line',Minus,ru?'Прямая линия':'Пряма лінія'],['rectangle',Square,ru?'Прямоугольник':'Прямокутник'],['ellipse',Circle,ru?'Эллипс':'Еліпс'],['fill',PaintBucket,ru?'Заливка':'Заливання'],['eraser',Eraser,ru?'Ластик':'Гумка']]
+ const ts=a.value.textStyle,format=(patch:Partial<NotebookTextStyle>)=>rich.current?.format(patch)
+ const runs=useMemo(()=>textRuns(a.value.text,a.value.runs,ts),[a.value.text,a.value.runs,ts])
+ const displayed=[...(preview??a.value.ink),...(draft?[draft]:[])]
+ const reorder=(id:string,delta:number)=>{const next=[...layers],i=next.findIndex(l=>l.id===id),j=i+delta;if(j<0||j>=next.length)return;[next[i],next[j]]=[next[j],next[i]];a.change({...a.value,layers:next})}
+ return <div className="notebook-canvas-editor" onKeyDown={e=>{
+  const target=e.target as HTMLElement;if(target.closest('input,select,textarea,[contenteditable=true]')&&!target.closest('.notebook-live-text'))return
+  if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.code==='KeyZ'||e.code==='KeyY')){e.preventDefault();e.stopPropagation();if(e.code==='KeyY'||e.shiftKey)a.redo();else a.undo();return}
+  if(tool==='select'&&!target.closest('input,select,[contenteditable=true]')&&selected.length){if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();removeSelected()}if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();const step=e.shiftKey?10:1;changeInk(translateInk(a.value.ink,selected,e.key==='ArrowLeft'?-step:e.key==='ArrowRight'?step:0,e.key==='ArrowUp'?-step:e.key==='ArrowDown'?step:0))}}
+ }}>
+  <div className="notebook-ink-toolbar" role="toolbar" aria-label={ru?'Инструменты тетради':'Інструменти зошита'}><div className="notebook-ink-tools">{options.map(([id,Icon,label])=><button key={id} type="button" className="icon-button" aria-label={label} title={label} aria-pressed={tool===id} disabled={fillBusy} onClick={()=>{cancel();setTool(id);if(id!=='eraser')setWidth(value=>Math.min(16,value))}}><Icon size={17}/></button>)}</div>
+   <ColorPicker label={ru?'Цвет':'Колір'} value={color} onChange={setColor}/>
+   <label className="notebook-ink-width"><span>{ru?'Толщина':'Товщина'}</span><input aria-label={ru?'Толщина линии':'Товщина лінії'} type="range" min={1} max={tool==='eraser'?100:16} value={width} onChange={e=>setWidth(Number(e.target.value))}/></label>
+   {tool==='eraser'&&<select aria-label={ru?'Режим ластика':'Режим гумки'} value={pixelErase?'pixel':'object'} onChange={e=>setPixelErase(e.target.value==='pixel')}><option value="object">{ru?'Целый объект':'Цілий об’єкт'}</option><option value="pixel">{ru?'Участок рисунка':'Ділянка малюнка'}</option></select>}
+   <button type="button" className="icon-button" title={ru?'Показать линейку':'Показати лінійку'} aria-label={ru?'Показать линейку':'Показати лінійку'} aria-pressed={ruler} onClick={()=>setRuler(v=>!v)}><Ruler size={17}/></button>
+   <button type="button" className="icon-button" aria-label={ru?'Слои рисунка':'Шари малюнка'} title={ru?'Слои рисунка':'Шари малюнка'} aria-expanded={layersOpen} onClick={()=>setLayersOpen(v=>!v)}><Layers size={17}/></button>
+   <button type="button" className="icon-button" aria-label={ru?'Отменить изменение страницы':'Скасувати зміну сторінки'} disabled={!a.canUndo||fillBusy} onClick={a.undo}><Undo2 size={17}/></button><button type="button" className="icon-button" aria-label={ru?'Повторить изменение страницы':'Повторити зміну сторінки'} disabled={!a.canRedo||fillBusy} onClick={a.redo}><Redo2 size={17}/></button>
+   <span className="notebook-save-status" role="status">{fillBusy?(ru?'Заливка…':'Заливання…'):a.status==='saving'?(ru?'Сохраняется…':'Зберігається…'):a.status==='pending'?(ru?'Изменения…':'Зміни…'):a.status==='saved'?(ru?'Сохранено':'Збережено'):ru?'Автосохранение':'Автозбереження'}</span>
+  </div>
+  {layersOpen&&<section className="notebook-layers" aria-label={ru?'Слои рисунка':'Шари малюнка'}><header><strong>{ru?'Слои · верхний перекрывает нижний':'Шари · верхній перекриває нижній'}</strong><button className="secondary-button" disabled={layers.length>=20||fillBusy} onClick={()=>{const id=crypto.randomUUID();a.change({...a.value,layers:[...layers,{id,name:String(layers.length+1)}]});setLayerId(id)}}><Plus size={15}/>{ru?'Слой':'Шар'}</button></header>{layers.slice().reverse().map((l,i)=><div className="notebook-layer-row" key={l.id} data-active={l.id===active.id}><button className="secondary-button" aria-pressed={l.id===active.id} onClick={()=>setLayerId(l.id)}>{ru?'Слой':'Шар'} {layers.length-i}</button><input aria-label={`${ru?'Название слоя':'Назва шару'} ${layers.length-i}`} value={l.name} maxLength={80} onChange={e=>a.change({...a.value,layers:layers.map(n=>n.id===l.id?{...n,name:e.target.value}:n)})}/><button className="icon-button" aria-label={`${l.hidden?(ru?'Показать':'Показати'):(ru?'Скрыть':'Приховати')} ${l.name}`} onClick={()=>a.change({...a.value,layers:layers.map(n=>n.id===l.id?{...n,hidden:!n.hidden}:n)})}>{l.hidden?<EyeOff size={16}/>:<Eye size={16}/>}</button><button className="icon-button" aria-label={`${l.locked?(ru?'Разблокировать':'Розблокувати'):(ru?'Заблокировать':'Заблокувати')} ${l.name}`} onClick={()=>a.change({...a.value,layers:layers.map(n=>n.id===l.id?{...n,locked:!n.locked}:n)})}>{l.locked?<Lock size={16}/>:<Unlock size={16}/>}</button><button className="icon-button" aria-label={ru?'Поднять слой':'Підняти шар'} disabled={i===0} onClick={()=>reorder(l.id,1)}><ArrowUp size={16}/></button><button className="icon-button" aria-label={ru?'Опустить слой':'Опустити шар'} disabled={i===layers.length-1} onClick={()=>reorder(l.id,-1)}><ArrowDown size={16}/></button><button className="icon-button" aria-label={ru?'Удалить слой':'Видалити шар'} disabled={layers.length===1||l.locked} onClick={()=>{a.change({...a.value,layers:layers.filter(n=>n.id!==l.id),ink:a.value.ink.filter(s=>(s.layerId??'base')!==l.id)});setSelected([])}}><Trash2 size={16}/></button></div>)}<small>{ru?'Текст страницы расположен под рисунком. Удаление слоя можно отменить.':'Текст сторінки розташований під малюнком. Видалення шару можна скасувати.'}</small></section>}
+  {!editable&&tool!=='text'&&tool!=='select'&&<p className="notebook-tool-hint" role="status">{ru?'Активный слой скрыт или заблокирован. Открой «Слои» и выбери доступный.':'Активний шар приховано або заблоковано. Відкрий «Шари» й обери доступний.'}</p>}
+  {tool==='select'&&<div className="notebook-text-toolbar"><span>{ru?'Выбрано':'Вибрано'}: {selected.length}</span><button className="icon-button" disabled={!selected.length} aria-label={ru?'Дублировать рисунок':'Дублювати малюнок'} onClick={duplicate}><Copy size={16}/></button><button className="icon-button" disabled={!selected.length} aria-label={ru?'Удалить выделенное':'Видалити виділене'} onClick={removeSelected}><Trash2 size={16}/></button><small>{ru?'Перетяни объект. Shift + щелчок — несколько объектов.':'Перетягни об’єкт. Shift + клацання — кілька об’єктів.'}</small></div>}
+  {tool==='text'&&<div className="notebook-text-toolbar" onPointerDown={e=>{if((e.target as HTMLElement).closest('button'))e.preventDefault()}}><select aria-label={ru?'Шрифт страницы':'Шрифт сторінки'} value={ts.font} onChange={e=>format({font:e.target.value as typeof ts.font})}><option value="sans">Inter</option><option value="serif">Georgia</option><option value="mono">Consolas</option></select><select aria-label={ru?'Размер текста':'Розмір тексту'} value={ts.size} onChange={e=>format({size:Number(e.target.value)})}>{[14,16,20,24,32].map(s=><option key={s} value={s}>{s}</option>)}</select><button className="icon-button" aria-label={ru?'Полужирный':'Напівжирний'} aria-pressed={ts.bold} onClick={()=>rich.current?.toggle('bold')}><Bold size={16}/></button><button className="icon-button" aria-label="Курсив" aria-pressed={ts.italic} onClick={()=>rich.current?.toggle('italic')}><Italic size={16}/></button><ColorPicker label={ru?'Цвет текста':'Колір тексту'} value={ts.color||'#273443'} onChange={color=>format({color})}/></div>}
+  {ruler&&<div className="notebook-ruler-calibration"><label>{ru?'Калибровка экранной линейки':'Калібрування екранної лінійки'}<input type="range" min={20} max={100} step={.1} value={ppcm} onChange={e=>{const v=Number(e.target.value);setPpcm(v);localStorage.setItem('studelyx-ruler-ppcm',String(v))}}/></label><div className="notebook-calibration-bar" style={{width:ppcm*10}}>10 см</div><small>{ru?'Совмести полосу с 10 см настоящей линейки. После смены масштаба Windows откалибруй снова. Без калибровки размер приблизительный.':'Сумісти смугу з 10 см справжньої лінійки. Після зміни масштабу Windows калібруй знову. Без калібрування розмір приблизний.'}</small></div>}
+  {(a.error||operationError)&&<div role="alert" className="notebook-ink-error">{a.error||operationError}{a.error&&<><button className="secondary-button" onClick={()=>void a.retry()}>{ru?'Повторить сохранение':'Повторити збереження'}</button><button className="secondary-button" onClick={()=>downloadBlob(new Blob([JSON.stringify(a.value,null,2)],{type:'application/json'}),'notebook-page-draft.json')}>{ru?'Скачать черновик':'Завантажити чернетку'}</button></>}</div>}
+  <div className="notebook-paper-viewport"><article className={paperClass(meta.paper??notebook.paper)} style={{...paperStyle(meta.paper??notebook.paper),zoom:zoom/100}}><header><span>{meta.title||(ru?'Заметки':'Нотатки')}</span><span>{String(index+1).padStart(2,'0')}</span></header>
+   {ruler&&<div className="notebook-ruler" aria-label={ru?'Экранная линейка, см':'Екранна лінійка, см'} style={{backgroundSize:`${ppcm/(zoom/100)/10}px 100%`}}>{Array.from({length:40},(_,i)=><span key={i} style={{left:i*ppcm/(zoom/100)}}>{i}</span>)}</div>}
+   <div className="notebook-drawing-surface"><NotebookRichText ref={rich} runs={runs} style={ts} ru={ru} readOnly={tool!=='text'} onChange={(runs,textStyle)=>a.change({...a.value,text:runs.map(r=>r.text).join(''),runs,textStyle})}/>
+    <svg ref={svg} tabIndex={tool==='text'?-1:0} className={`notebook-ink-layer tool-${tool}`} viewBox="0 0 1000 1300" preserveAspectRatio="none" aria-label={ru?'Рисунок на странице':'Малюнок на сторінці'} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={cancel}><NotebookInkView ink={displayed} layers={layers}/>{tool==='select'&&displayed.filter(s=>selected.includes(s.id)).map(s=>{const b=inkBounds(s);return <rect key={s.id} data-selection="true" x={b.x-5} y={b.y-5} width={b.width+10} height={b.height+10} fill="none" stroke="#2563eb" strokeWidth="2" strokeDasharray="8 5" pointerEvents="none"/>})}</svg>
+   </div>
+  </article></div>
+ </div>
+}

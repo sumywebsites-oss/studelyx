@@ -1,4 +1,4 @@
-# StudyFlow Cloud Sync
+# Studelyx Cloud Sync
 
 The production sync service runs as a single Cloud Run instance and keeps its
 SQLite database, authentication secret and Web Push keys in a private Cloud
@@ -14,7 +14,7 @@ Required Cloud Run configuration:
 - minimum instances: `0`
 - maximum instances: `1`
 - concurrency: `1`
-- unauthenticated HTTPS access: enabled (StudyFlow performs its own auth)
+- unauthenticated HTTPS access: enabled (Studelyx performs its own auth)
 - `STUDY8_GCS_BUCKET`: the private bucket name
 - `STUDY8_GOOGLE_CLIENT_ID`: Google Web OAuth client ID
 

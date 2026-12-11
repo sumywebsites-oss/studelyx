@@ -1,0 +1,37 @@
+.modal-card.dashboard-card-styles-dialog { width:min(820px,calc(100vw - 24px)); display:flex; flex-direction:column; overflow:hidden; }
+.dashboard-card-styles-body { padding:20px; overflow:auto; min-height:0; display:grid; gap:20px; }
+.dashboard-card-styles-body fieldset { padding:0; border:0; margin:0; min-width:0; }
+.dashboard-card-styles-body legend { font-size:1rem; font-weight:650; }
+.dashboard-card-styles-body p { font-size:.75rem; color:var(--text-2); line-height:1.55; margin:10px 0 14px; }
+.card-style-choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.card-style-choices > button { min-width:0; border:1px solid var(--line); background:var(--surface); color:var(--text); border-radius:14px; padding:10px; display:flex; flex-direction:column; align-items:center; gap:8px; }
+.card-style-choices > button[aria-pressed="true"] { border-color:var(--accent); background:var(--accent-soft); box-shadow:inset 0 0 0 1px var(--accent); }
+.card-style-choices > button > strong { font-size:.8rem; }
+.card-style-choices button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.card-style-preview { height:170px; width:100%; display:flex; align-items:center; justify-content:center; pointer-events:none; }
+.card-style-preview .lesson-clock { width:100%; --lesson-ring-size:145px; }
+.card-style-preview .lesson-countdown { min-width:0; max-width:100%; padding:10px; }
+.card-style-preview .lesson-countdown strong { display:flex; align-items:baseline; justify-content:center; white-space:nowrap; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:1.4rem; line-height:1.2; }
+.card-style-preview .lesson-countdown strong > span { grid-column:auto; font-size:inherit; color:inherit; line-height:inherit; flex:none; }
+.card-style-preview .lesson-countdown strong > .countdown-seconds { font-size:.72em; width:3ch; color:var(--text-2); }
+.card-style-preview .lesson-clock-digits > .lesson-countdown { flex:1; }
+.card-style-preview [data-countdown-style="minimal"] .lesson-countdown > svg { display:none; }
+.card-style-preview [data-countdown-style="minimal"] .lesson-countdown { display:flex; flex-direction:column; align-items:center; }
+.card-style-preview .countdown-caption { font-size:.62rem; }
+.card-style-choices-books { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.card-cover-preview { width:100%; height:150px; display:grid; place-items:center; pointer-events:none; }
+.card-cover-preview .book-cover { width:92px; height:130px; }
+.dashboard-card-styles-footer { padding:16px 20px; display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap; border-top:1px solid var(--line); }
+.dashboard-card-styles-dialog > :is(.modal-header,.dashboard-card-styles-footer) { flex:none; }
+.dashboard-card-styles-body [hidden]{display:none!important}
+.widget-style-tabs{padding:12px 20px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.widget-style-tabs button{border:1px solid transparent;background:transparent;color:var(--text-2);padding:10px 14px;border-radius:10px;font-size:.8rem}
+.widget-style-tabs button[aria-selected=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--text)}
+.clock-style-preview{height:130px;display:grid;place-items:center;width:100%;pointer-events:none}
+.clock-style-preview .dashboard-clock{max-width:100%;justify-content:center;flex-wrap:wrap;font-size:.8rem}
+.clock-style-options{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-top:20px}
+.clock-style-options label,.clock-motion-setting{display:flex;align-items:center;gap:10px;font-size:.85rem}
+.clock-style-options select{width:auto;min-width:110px}
+.clock-style-options input,.clock-motion-setting input{width:18px;height:18px;flex-shrink:0}
+.clock-motion-setting{margin-top:20px}
+@media(max-width:560px) { .card-style-choices:not(.card-style-choices-books) { grid-template-columns:1fr; } .card-style-choices:not(.card-style-choices-books) > button { flex-direction:row; justify-content:space-between; } .card-style-preview { width:150px; height:135px; } .card-style-preview .lesson-clock { --lesson-ring-size:125px; } .dashboard-card-styles-body { padding:14px; } }

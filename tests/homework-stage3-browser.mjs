@@ -1,0 +1,118 @@
+import assert from 'node:assert/strict'
+import {mkdir} from 'node:fs/promises'
+import {waitForData} from './browserWait.mjs'
+const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright')
+const browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH})
+const context=await browser.newContext({viewport:{width:1440,height:1050},reducedMotion:'reduce',timezoneId:'Europe/Kyiv'})
+await context.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort())
+const page=await context.newPage(),origin=process.env.STUDY_TEST_URL,errors=[]
+page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(25000);page.setDefaultNavigationTimeout(90000)
+await mkdir('tests/artifacts',{recursive:true})
+try {
+ await page.goto(origin,{waitUntil:'domcontentloaded'});await page.clock.setFixedTime(new Date('2026-09-09T04:10:00Z'))
+ const fixture=await page.evaluate(async()=>{
+  const{db}=await import('/src/database/db.ts'),{createUserProfile}=await import('/src/services/setup.ts'),{useAppStore}=await import('/src/store/useAppStore.ts')
+  const uid=await createUserProfile({name:'Homework stage 3 QA',grade:8,language:'uk',theme:'dark',includeBooks:true,includeSources:false})
+  await useAppStore.getState().selectUser(uid);useAppStore.getState().setDefaultUserId(uid)
+  const book=await db.books.where('userId').equals(uid).first(),settings=await db.settings.where('userId').equals(uid).first()
+  const bells=settings.activeBellScheduleId
+  await db.scheduleLessons.where('userId').equals(uid).delete();await db.bellPeriods.where('userId').equals(uid).delete()
+  await db.bellPeriods.bulkAdd([{id:'h3-p1',userId:uid,templateId:bells,lessonNumber:1,startTime:'08:00',endTime:'08:40'},{id:'h3-p2',userId:uid,templateId:bells,lessonNumber:2,startTime:'10:00',endTime:'10:40'}])
+  await db.scheduleLessons.bulkAdd([3,4].map(day=>({id:'h3-lesson-'+day,userId:uid,scheduleId:'main-'+uid,dayOfWeek:day,lessonNumber:1,subjectId:book.subjectId,isActive:true,bellPeriodId:'h3-p1',teacher:'Вчитель',color:'#7699d9',classroom:'',online:false,onlineUrl:''})))
+  const common={userId:uid,subjectId:book.subjectId,assignedDate:'2026-09-01',dueDate:'2026-09-05',status:'pending',attachments:[],personalNote:''}
+  await db.homework.bulkAdd([{...common,id:'h3-a',description:'Об’єкти вивчення та методи досліджень фізичної та соціальної географії'},{...common,id:'h3-b',title:'Фінансова стійкість',description:'Фінансова стійкість Виконати вправу'},{...common,id:'h3-day',description:'Без точного часу',dueDate:'2026-09-09'},{...common,id:'h3-teams',origin:'microsoft-teams',description:'Teams — опівночі',dueDate:'2026-09-08',externalDueDateTime:'2026-09-08T21:30:00Z'},{...common,id:'h3-cancelled',description:'Скасовано',dueDate:'2026-09-09',dueTime:'08:00',debtDisposition:'cancelled'}])
+  return{uid,subjectId:book.subjectId,bookId:book.id}
+ })
+ await page.goto(origin+'/#/homework');await page.locator('[data-homework-id=h3-a]').waitFor()
+ assert.equal(await page.locator('[data-homework-id=h3-a] .hw-excerpt').count(),0)
+ assert.equal(await page.locator('[data-homework-id=h3-b] .hw-excerpt').innerText(),'Виконати вправу')
+ const css=await page.locator('[data-homework-id=h3-a]').evaluate(n=>{const list=getComputedStyle(n.parentElement),r=n.getBoundingClientRect(),r2=n.nextElementSibling.getBoundingClientRect();return{border:list.borderTopWidth,gap:r2.top-r.bottom,background:list.backgroundColor}})
+ assert.equal(css.border,'0px');assert.ok(css.gap>=10);assert.equal(css.background,'rgba(0, 0, 0, 0)')
+ await page.evaluate(()=>{for(const[k,v]of Object.entries({'--bg':'#2a2535','--surface':'#453e54','--surface-2':'#514861','--line':'#74677e','--accent':'#c78e9c'}))document.documentElement.style.setProperty(k,v)})
+ await page.screenshot({path:'tests/artifacts/homework-list-stage3.png',fullPage:true})
+ await page.setViewportSize({width:390,height:844})
+ assert.ok(await page.locator('.homework-page').evaluate(n=>n.scrollWidth<=n.clientWidth+1))
+ await page.screenshot({path:'tests/artifacts/homework-list-stage3-mobile.png',fullPage:true})
+ await page.setViewportSize({width:1440,height:1050})
+ await page.locator('.homework-page .page-header .primary-button').click()
+ let form=page.getByRole('dialog').locator('form')
+ await form.locator('[name=subjectId]').selectOption(fixture.subjectId)
+ await form.locator('[name=title]').fill('Опрацювати приклади');await form.locator('[name=description]').fill('Розв’язати завдання 23 та 25.')
+ await form.locator('[name=deadlineMode]').selectOption('next-lesson')
+ await page.waitForFunction(()=>document.querySelector('[data-next-deadline]')?.textContent.includes('08:00'))
+ const absentSubject=await form.locator('[name=subjectId] option').evaluateAll((nodes,id)=>nodes.find(n=>n.value!==id).value,fixture.subjectId)
+ await form.locator('[name=subjectId]').selectOption(absentSubject)
+ await page.waitForFunction(()=>document.querySelector('[data-next-deadline]')?.textContent.includes('не знайдено'))
+ assert.equal(await form.getByRole('button',{name:'Зберегти',exact:true}).isDisabled(),true)
+ await form.locator('[name=subjectId]').selectOption(fixture.subjectId)
+ await page.waitForFunction(()=>document.querySelector('[data-next-deadline]')?.textContent.includes('08:00'))
+ // Notification layers must not intercept the save control of an open dialog.
+ await form.getByRole('button',{name:'Зберегти',exact:true}).scrollIntoViewIfNeeded()
+ assert.equal(await form.getByRole('button',{name:'Зберегти',exact:true}).evaluate(button=>{
+  const r=button.getBoundingClientRect(),nodes=['achievement-toast','telegram-notification-toast'].map(className=>{
+   const n=document.createElement('aside');n.className=className;n.dataset.qaModalOverlay='true'
+   Object.assign(n.style,{position:'fixed',left:r.left+'px',top:r.top+'px',right:'auto',bottom:'auto',width:r.width+'px',height:r.height+'px',animation:'none',transform:'none'})
+   n.textContent='QA notification';document.body.append(n);return n
+  })
+  const top=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2),inside=!!top?.closest('[role=dialog]')
+  nodes.forEach(n=>n.remove());return inside
+ }),true)
+ await form.getByRole('button',{name:'Зберегти',exact:true}).click()
+ await waitForData(page,async uid=>{const{db}=await import('/src/database/db.ts');return(await db.homework.where('userId').equals(uid).toArray()).some(h=>h.title==='Опрацювати приклади')},fixture.uid)
+ const task=await page.evaluate(async uid=>{const{db}=await import('/src/database/db.ts');return(await db.homework.where('userId').equals(uid).toArray()).find(h=>h.title==='Опрацювати приклади')},fixture.uid)
+ assert.equal(task.dueDate,'2026-09-09');assert.equal(task.dueTime,'08:00');assert.equal(task.dueRule.lessonId,'h3-lesson-3')
+ await page.getByRole('dialog').getByRole('heading',{name:'Опрацювати приклади',exact:true}).waitFor()
+ await page.evaluate(async()=>{const{db}=await import('/src/database/db.ts');await db.bellPeriods.update('h3-p1',{startTime:'09:15',endTime:'09:55'})})
+ await page.getByRole('button',{name:'Прийняти новий термін',exact:true}).waitFor()
+ assert.equal(await page.evaluate(async id=>{const{db}=await import('/src/database/db.ts');return(await db.homework.get(id)).dueTime},task.id),'08:00')
+ await page.screenshot({path:'tests/artifacts/homework-deadline-proposal.png',fullPage:true})
+ await page.getByRole('button',{name:'Прийняти новий термін',exact:true}).click()
+ await waitForData(page,async id=>{const{db}=await import('/src/database/db.ts');return(await db.homework.get(id)).dueTime==='09:15'},task.id)
+ await page.reload();await page.getByRole('dialog').getByRole('heading',{name:'Опрацювати приклади',exact:true}).waitFor()
+ await page.getByRole('link',{name:'Показати на календарі',exact:true}).click()
+ await page.locator('.calendar-time-column [data-homework-id="'+task.id+'"]').waitFor()
+ assert.equal(await page.locator('.calendar-all-day [data-homework-id="'+task.id+'"]').count(),0)
+ assert.equal(await page.locator('.calendar-all-day [data-homework-id=h3-day]').count(),1)
+ assert.equal(await page.locator('.calendar-time-column [data-homework-id=h3-teams]').count(),1)
+ assert.equal(await page.locator('.calendar-time-column [data-homework-id=h3-cancelled]').count(),0)
+ assert.match(await page.locator('.calendar-time-column [data-homework-id="'+task.id+'"]').getAttribute('aria-label'),/ДЗ до 09:15/)
+ await page.locator('.calendar-time-column [data-homework-id="'+task.id+'"]').scrollIntoViewIfNeeded()
+ await page.screenshot({path:'tests/artifacts/homework-calendar-stage3.png',fullPage:true})
+ await page.locator('.calendar-time-column [data-homework-id="'+task.id+'"]').click()
+ await page.getByRole('dialog').getByRole('link',{name:'Відкрити завдання',exact:true}).click()
+ await page.getByRole('dialog').getByRole('heading',{name:'Опрацювати приклади',exact:true}).waitFor()
+ // Reverting to a fixed deadline removes the binding; editing another field doesn't.
+ await page.getByRole('button',{name:'Редагувати',exact:true}).click();form=page.getByRole('dialog').locator('form')
+ await form.locator('[name=personalNote]').fill('Зберегти прив’язку');await form.getByRole('button',{name:'Зберегти',exact:true}).click()
+ await waitForData(page,async id=>{const{db}=await import('/src/database/db.ts');return(await db.homework.get(id)).personalNote==='Зберегти прив’язку'},task.id)
+ assert.ok(await page.evaluate(async id=>{const{db}=await import('/src/database/db.ts');return(await db.homework.get(id)).dueRule},task.id))
+ // Stale schedule choice must fail atomically; expired deadlines don't roll.
+ const safety=await page.evaluate(async({uid,id})=>{
+  const{db}=await import('/src/database/db.ts'),{loadHomeworkSchedule,updateHomeworkDeadline}=await import('/src/services/homeworkScheduleData.ts'),{findHomeworkLesson}=await import('/src/services/homeworkLessonDeadline.ts'),{exportFullBackup,importFullBackup}=await import('/src/services/backup.ts')
+  const original=await db.homework.get(id),choice=findHomeworkLesson(original.subjectId,original.dueRule.after,await loadHomeworkSchedule(uid))
+  await db.bellPeriods.update('h3-p1',{startTime:'09:00',endTime:'09:40'})
+  let stale=false;try{await updateHomeworkDeadline(uid,original,choice)}catch{stale=true}
+  const unchanged=JSON.stringify(original)===JSON.stringify(await db.homework.get(id)),backup=await exportFullBackup()
+  await importFullBackup(new File([JSON.stringify(backup)],'h3-backup.json'))
+  return{stale,unchanged,same:JSON.stringify(original)===JSON.stringify(await db.homework.get(id))}
+ },{uid:fixture.uid,id:task.id})
+ assert.deepEqual(safety,{stale:true,unchanged:true,same:true})
+ await page.goto(origin+'/#/homework?task='+task.id);await page.getByRole('dialog').getByRole('button',{name:'Редагувати',exact:true}).click()
+ form=page.getByRole('dialog').locator('form');await form.locator('[name=deadlineMode]').selectOption('fixed');await form.getByRole('button',{name:'Зберегти',exact:true}).click()
+ await waitForData(page,async id=>{const{db}=await import('/src/database/db.ts');return !(await db.homework.get(id)).dueRule},task.id)
+ await page.evaluate(async uid=>{
+ const{db}=await import('/src/database/db.ts');await db.focusSessions.add({id:'h3-focus',userId:uid,revision:1,phase:'finished',queue:[{homeworkId:'h3-a',title:'Географія',subjectId:'math',result:'done',workMs:1200000}],startedAt:Date.now()-1800000,lastTickAt:Date.now(),endedAt:Date.now(),workMs:1200000,breakMs:300000,currentBreakMs:0,awayMs:300000,breaks:1,leaseUntil:0})
+  await db.focusSessions.add({id:'h3-foreign-focus',userId:'other-synthetic-profile',revision:1,phase:'finished',queue:[],startedAt:Date.now()-600000,lastTickAt:Date.now(),endedAt:Date.now(),workMs:600000,breakMs:0,currentBreakMs:0,awayMs:0,breaks:0,leaseUntil:0})
+ },fixture.uid)
+ await page.goto(origin+'/#/statistics');await page.locator('.statistics-view-tabs').getByRole('button',{name:'Focus Mode',exact:true}).click()
+ await page.waitForFunction(()=>document.querySelector('.focus-statistics .focus-metrics')?.textContent.includes('20:00'))
+ assert.match(await page.locator('.focus-statistics .focus-metrics').innerText(),/20:00/)
+ await page.locator('.focus-chart button').last().focus();assert.match(await page.locator('.focus-chart-caption').innerText(),/20:00/)
+ await page.screenshot({path:'tests/artifacts/focus-statistics-stage3.png',fullPage:true})
+ await page.setViewportSize({width:390,height:844});await page.getByLabel('Період Focus',{exact:true}).selectOption('30')
+ await page.waitForFunction(()=>{const n=document.querySelector('.focus-chart-scroll');return n&&n.scrollLeft>0})
+ assert.ok(await page.locator('.focus-statistics').evaluate(n=>n.scrollWidth<=n.clientWidth+1))
+ await page.screenshot({path:'tests/artifacts/focus-statistics-mobile.png',fullPage:true})
+ assert.deepEqual(errors,[])
+ console.log('PASS Homework stage 3: separate card borders/excerpts, next-lesson creation, confirmed reschedule, reload, timed/calendar day/Teams timezone, detail links, preservation, stale choice, backup and Focus statistics/mobile')
+}catch(error){await page.screenshot({path:'tests/artifacts/homework-stage3-failure.png',fullPage:true});throw error}finally{await browser.close()}

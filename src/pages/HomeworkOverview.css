@@ -1,0 +1,24 @@
+.homework-overview { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:20px 0 14px; }
+.homework-overview button { display:grid; gap:8px; text-align:left; color:var(--text); padding:16px; background:var(--surface); border:1px solid var(--line); border-radius:14px; }
+.homework-overview strong { font-size:1.6rem; font-variant-numeric:tabular-nums; }
+.homework-overview span { font-size:.8rem; color:var(--text-2); }
+.homework-overview button[aria-pressed="true"] { background:var(--accent-soft); border-color:var(--accent); }
+.homework-overview button[data-filter="overdue"] strong { color:var(--danger,#e87878); }
+.homework-filter-bar { display:flex; align-items:end; flex-wrap:wrap; gap:10px; padding:14px; border:1px solid var(--line); border-radius:14px; margin-bottom:14px; background:var(--surface); }
+.homework-filter-bar label { display:grid; gap:6px; flex:1 1 185px; min-width:0; font-size:.75rem; color:var(--text-2); }
+.homework-filter-bar :is(input,select) { width:100%; min-width:0; font-size:.8rem; }
+.homework-filter-tabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
+.homework-filter-tabs button { display:flex; align-items:center; gap:8px; padding:9px 12px; background:var(--surface); color:var(--text-2); border:1px solid var(--line); border-radius:10px; font-size:.8rem; }
+.homework-filter-tabs button[aria-pressed="true"] { border-color:var(--accent); background:var(--accent-soft); color:var(--accent-2); }
+.homework-filter-tabs b { min-width:20px; text-align:center; padding:2px 4px; background:color-mix(in srgb,var(--text) 7%,transparent); border-radius:6px; font-size:.7rem; }
+.homework-filter-result { margin:12px 0; color:var(--text-3); font-size:.8rem; }
+.homework-filter-empty { display:grid; gap:12px; justify-items:center; padding:36px 16px; border:1px dashed var(--line); border-radius:16px; text-align:center; }
+.homework-kind-pill { padding:4px 8px; border-radius:8px; border:1px solid var(--line); font-size:.7rem; color:var(--text-2); }
+@media(max-width:600px) { .homework-overview { grid-template-columns:repeat(2,minmax(0,1fr)); }.homework-overview button { padding:12px; }.homework-filter-bar label { flex-basis:100%; } }
+.homework-overview small { color:var(--text-3); font-size:.7rem; line-height:1.5; }
+.homework-filter-tabs { align-items:flex-end; gap:12px; }
+.homework-view-select { display:grid; gap:6px; min-width:0; flex:1 1 220px; max-width:320px; font-size:.75rem; color:var(--text-2); }
+.homework-view-select select { width:100%; min-width:0; font-size:.8rem; }
+.homework-date-shortcuts { display:flex; gap:6px; flex-wrap:wrap; }
+.homework-counts-note { margin:0 0 12px; color:var(--text-3); font-size:.72rem; line-height:1.6; }
+@media(max-width:600px) { .homework-view-select { max-width:none; flex-basis:100%; }.homework-date-shortcuts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; }.homework-date-shortcuts button { justify-content:space-between; padding:8px; font-size:.7rem; } }

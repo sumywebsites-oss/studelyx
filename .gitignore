@@ -10,9 +10,18 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
-data
+preview-windows-stage5/
+tests/artifacts/
+/data/
 *.local
+functions/.env.*
+!functions/.env.example
+functions/.secret.*
 GOOGLE-CLIENT-ID.txt
+workers/**/.wrangler/
+workers/**/.dev.vars*
+workers/**/*service-account*.json
+workers/**/secrets*.json
 
 # Editor directories and files
 .vscode/*
@@ -24,3 +33,30 @@ GOOGLE-CLIENT-ID.txt
 *.njsproj
 *.sln
 *.sw?
+
+# Local configuration, signing material and user content
+.env
+.env.local
+.env.*.local
+*.jks
+*.keystore
+*.p12
+*.pfx
+*service-account*.json
+android/app/google-services.json
+*.sqlite*
+/public/textbooks/
+/public/covers/
+/public/audio/games/**/*.wav
+/public/audio/games/**/*.ogg
+
+# Generated distributions and native build directories
+/release-*/
+/dist-admin/
+/АРХИВ СТАРЫХ ВЕРСИЙ/
+/Screenshoots Play Market/
+/native/calculator-engine/.build/
+/native/calculator-engine/bin/
+*.apk
+*.aab
+*.tsbuildinfo

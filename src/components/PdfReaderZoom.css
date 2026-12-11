@@ -1,0 +1,37 @@
+/* One scroll surface for both layouts. Transforming a page never changes its base size. */
+.reader-smooth-zoom:not(.mode-google) .pdf-reader-viewport {
+  display: block; height: clamp(420px, 72dvh, 960px); min-height: 0;
+  overflow: auto; overscroll-behavior: contain; overflow-anchor: none;
+  scrollbar-width: thin; touch-action: pan-x pan-y;
+  scrollbar-gutter: stable;
+}
+.reader-smooth-zoom .reader-zoom-surface { position: relative; flex: none; min-width: 100%; }
+.reader-smooth-zoom .reader-zoom-layer {
+  position: absolute; margin: 0; transform-origin: top left; transition: none;
+  width: var(--reader-base-width); height: auto; overflow: visible;
+  min-height: 0; box-sizing: border-box;
+}
+.reader-smooth-zoom .single-page-viewport { padding: 24px; }
+.reader-smooth-zoom .single-page-viewport .pdf-book-page {
+  width: min(620px, calc(var(--reader-base-width) - 48px)); max-height: none;
+}
+.reader-smooth-zoom .single-page-viewport.spread-document .pdf-book-page {
+  width: min(1120px, calc(var(--reader-base-width) - 48px));
+}
+.reader-smooth-zoom .flipbook-viewport { width: calc(var(--reader-base-width) - 64px); min-height: 590px; padding-block: 20px; }
+/* A filter on the 3D page-turn ancestor forces Chromium to flatten/rebuild
+   the whole book texture. Pages already have their own paper shadows. */
+.reader-smooth-zoom .study-flip-book { width: 100%; flex-shrink: 0; filter:none; }
+.reader-smooth-zoom .reader-zoom-value { font-size: .875rem; min-width: 48px; }
+.reader-smooth-zoom .pdf-reader-toolbar button { min-width: 36px; min-height: 36px; }
+.reader-smooth-zoom .pdf-reader-toolbar :is(label,small,input) { font-size: .8rem; }
+.reader-smooth-zoom .reader-mode-switch button { font-size: .8rem; }
+.reader-smooth-zoom:fullscreen .pdf-reader-viewport { height: calc(100dvh - 130px); }
+@media(max-width:720px) {
+ .reader-smooth-zoom:not(.mode-google) .pdf-reader-viewport { height: 65dvh; min-height: 330px; }
+ .reader-smooth-zoom .flipbook-viewport { width: calc(var(--reader-base-width) - 24px); min-height: 400px; }
+ .reader-smooth-zoom .single-page-viewport { padding: 12px; }
+ .reader-smooth-zoom .single-page-viewport .pdf-book-page { width: calc(var(--reader-base-width) - 24px); }
+ .reader-smooth-zoom .pdf-reader-toolbar { flex-wrap: wrap; justify-content: center; overflow: visible; }
+ .reader-smooth-zoom .reader-quick-actions { position: static; justify-content: flex-end; }
+}

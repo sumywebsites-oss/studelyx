@@ -1,0 +1,2 @@
+.home-audio-bar{display:flex;align-items:center;gap:12px;max-width:600px;margin:0 0 18px auto;padding:10px 14px;border:1px solid var(--line);border-radius:var(--radius,16px);color:var(--text);background:var(--surface-2);box-sizing:border-box;min-width:0}
+.home-audio-bar>svg{color:var(--accent);flex-shrink:0}.home-audio-bar>span{display:grid;gap:5px;min-width:0;flex:1;overflow-wrap:anywhere}.home-audio-bar strong{font-size:.8rem}.home-audio-bar small{font-size:.7rem;color:var(--text-2)}.home-audio-bar button{flex-shrink:0}.home-audio-bar audio{display:none}

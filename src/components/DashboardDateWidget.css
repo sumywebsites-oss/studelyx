@@ -1,0 +1,23 @@
+.dashboard-date-widget { padding:14px; display:flex; flex-direction:column; gap:12px; min-width:0; overflow:auto; color:var(--text); }
+.dashboard-date-widget > header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; flex:none; }
+.dashboard-date-widget > header button { display:inline-flex; align-items:center; gap:6px; background:transparent; border:0; color:var(--text-2); padding:5px; font-size:.7rem; border-radius:6px; }
+.dashboard-date-widget > header > div { display:flex; }
+.dashboard-date-widget button:hover { background:var(--accent-soft); }
+.dashboard-date-widget button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+.dashboard-date-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; flex:none; }
+.dashboard-date-grid > button { min-width:0; padding:5px 1px; border:1px solid transparent; background:var(--surface-2); border-radius:7px; display:flex; flex-direction:column; align-items:center; gap:3px; color:var(--text); }
+.dashboard-date-grid small { font-size:.55rem; color:var(--text-3); }
+.dashboard-date-grid b { font-size:.75rem; }
+.dashboard-date-grid [aria-pressed="true"] { border-color:var(--accent); background:var(--accent-soft); }
+.dashboard-date-grid [data-today="true"] b { color:var(--accent-2); }
+.dashboard-date-grid [data-outside="true"] { opacity:.55; }
+.dashboard-date-marks { min-height:5px; display:flex; gap:2px; }
+.dashboard-date-marks i { width:4px; height:4px; border-radius:50%; background:var(--accent); }
+.dashboard-date-marks [data-kind="homework"] { background:#e9b45b; }
+.dashboard-date-marks [data-kind="event"] { background:#87c4ac; }
+.dashboard-date-agenda { display:grid; gap:8px; min-height:55px; overflow:auto; font-size:.7rem; }
+.dashboard-date-agenda :is(a,span) { color:var(--text-2); overflow-wrap:anywhere; }
+.dashboard-date-summary { font-size:.65rem; color:var(--text-2); }
+.dashboard-date-minimal { align-items:center; justify-content:center; text-align:center; width:100%; }
+.dashboard-date-minimal strong { font-size:.95rem; }
+.dashboard-date-minimal span { font-size:.7rem; color:var(--text-2); max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }

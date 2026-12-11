@@ -1,0 +1,6 @@
+.data-action-group.download-location-settings{display:grid;gap:14px;padding:20px;min-width:0}
+.download-location-settings h3{display:flex;align-items:center;gap:10px;margin:0}
+.download-location-settings h3 svg{flex-shrink:0}
+.download-location-settings p{margin:0;font-size:.88rem;font-weight:400;line-height:1.6;overflow-wrap:anywhere}
+.download-location-settings .download-location-path{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font-weight:600}
+.download-location-settings .settings-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0}

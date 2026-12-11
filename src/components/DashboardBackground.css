@@ -1,0 +1,55 @@
+.dashboard-page { position: relative; isolation: isolate; }
+.dashboard-background { position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: inherit; z-index: -1; background: var(--bg); }
+.dashboard-background-art, .dashboard-background-dim, .dashboard-background-overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dashboard-background-art { max-width: none; }
+/* Bleed blur past the clipped surface to avoid a transparent seam at its edges. */
+.dashboard-background[data-background-fit="cover"] .dashboard-background-art { inset: calc(-1 * var(--wallpaper-bleed, 0px)); width: calc(100% + 2 * var(--wallpaper-bleed, 0px)); height: calc(100% + 2 * var(--wallpaper-bleed, 0px)); }
+.dashboard-background-dim { background: #000; }
+.dashboard-background-overlay { background: var(--bg); }
+.app-shell[data-app-wallpaper="true"] { position: relative; isolation: isolate; background: transparent; }
+.app-wallpaper { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.app-wallpaper > .dashboard-background { z-index: 0; border-radius: 0; }
+.app-shell[data-app-wallpaper="true"] :is(.app-main,.page-content,.settings-center,.settings-panel) { background: transparent; }
+.app-shell[data-app-wallpaper="true"] :is(.sidebar,.topbar,.settings-navigation,.mobile-nav) { background: color-mix(in srgb,var(--surface-solid) 86%,transparent); }
+/* Readability tint belongs to the same viewport layer, never a padded page rectangle. */
+.app-shell[data-wallpaper-readable="true"] .app-wallpaper::after { content:""; position:absolute; inset:0; background:color-mix(in srgb,var(--bg) 65%,transparent); }
+.wallpaper-live-aurora { background-size: 180% 180%; animation: wallpaper-drift 24s ease-in-out infinite alternate; }
+@keyframes wallpaper-drift { from { background-position: 0% 20%; } to { background-position: 100% 80%; } }
+/* Readability dims the wallpaper, never overrides explicitly authored card or
+   text opacity. The embedded canvas needs the same tint as the live wallpaper. */
+.dashboard-embedded-preview[data-background-readable="true"] > .dashboard-background::after { content:""; position:absolute; inset:0; background:color-mix(in srgb,var(--bg) 65%,transparent); }
+.modal-card.dashboard-background-dialog { width: min(960px, calc(100vw - 24px)); display: flex; flex-direction: column; overflow: hidden; }
+.dashboard-background-dialog > .modal-header, .dashboard-background-dialog > .dashboard-background-footer { flex: none; }
+.dashboard-background-body { padding: 20px; overflow: auto; min-height: 0; overscroll-behavior: contain; }
+.dashboard-background-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, 1fr); gap: 24px; align-items: start; }
+.dashboard-background-preview { position: sticky; top: 0; min-width: 0; }
+.dashboard-background-sample { isolation: isolate; position: relative; padding: 24px; border: 1px solid var(--line); border-radius: 18px; min-height: 260px; display: grid; align-content: center; gap: 14px; }
+.dashboard-background-sample article { border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--surface) 45%, transparent); padding: 18px; display: grid; gap: 8px; color: var(--text); }
+.dashboard-background-sample[data-readable="true"] article { background: color-mix(in srgb, var(--surface) 80%, transparent); }
+.dashboard-background-sample small { color: var(--text-2); }
+.dashboard-background-preview p, .dashboard-background-controls > p { font-size: .72rem; color: var(--text-2); line-height: 1.6; }
+.dashboard-background-controls { display: grid; gap: 12px; min-width: 0; }
+.dashboard-background-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.dashboard-background-options button { padding: 9px 12px; font-size: .72rem; }
+.dashboard-background-options button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.dashboard-background-control { display: grid; gap: 8px; min-width: 0; font-size: .76rem; }
+.dashboard-background-control > span { display: flex; justify-content: space-between; gap: 12px; }
+.dashboard-background-control output { color: var(--text-2); font-variant-numeric: tabular-nums; }
+.dashboard-background-control input { width: 100%; min-width: 0; accent-color: var(--accent); }
+.dashboard-background-control input[type="range"] { padding: 0; height: 24px; min-height: 24px; border: 0; background: transparent; box-shadow: none; }
+.dashboard-background-dialog .dashboard-background-readability { display: flex; align-items: center; gap: 10px; font-size: .76rem; }
+.dashboard-background-readability input[type="checkbox"] { flex: 0 0 18px; width: 18px; height: 18px; min-height: 18px; padding: 0; margin: 0; accent-color: var(--accent); }
+.dashboard-background-footer { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; padding: 16px 20px; border-top: 1px solid var(--line); }
+.dashboard-background-error { color: var(--danger, #e46b73); font-size: .76rem; }
+.wallpaper-files { font-size: .72rem; padding: 10px; border: 1px solid var(--line); border-radius: 10px; }
+.wallpaper-files summary { cursor: pointer; }
+.wallpaper-files p { line-height: 1.5; color: var(--text-2); }
+.wallpaper-files > div { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 0; }
+.wallpaper-files > div > span { flex: 1; }
+.wallpaper-files button { padding: 7px 10px; font-size: .72rem; }
+@media (max-width: 620px) {
+ .dashboard-background-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+ .dashboard-background-preview { position: static; }
+ .dashboard-background-sample { min-height: 180px; padding: 16px; }
+ .dashboard-background-body { padding: 14px; }
+}

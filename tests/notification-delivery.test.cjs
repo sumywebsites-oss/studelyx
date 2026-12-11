@@ -1,0 +1,4 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const {EventEmitter}=require('node:events');const {deliverNotification}=require('../electron/notification-delivery.cjs');
+test('native show, failure, exception, no acknowledgement and cleanup',async()=>{
+ for(const mode of ['show','failed','throw','silent']){const notification=new EventEmitter();notification.show=()=>{if(mode==='throw')throw Error('broken');if(mode!=='silent')notification.emit(mode,{},'denied')};const result=await deliverNotification(notification,5);assert.equal(result.delivery,mode==='show'?'shown':mode==='silent'?'unconfirmed':'failed');assert.equal(result.shown,['show','silent'].includes(mode));assert.equal(notification.listenerCount('show'),0);assert.equal(notification.listenerCount('failed'),0)}
+});

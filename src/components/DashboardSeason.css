@@ -1,0 +1,35 @@
+.dashboard-page .dashboard-greeting[data-season] { --season-color:#dfa76e; position:relative; isolation:isolate; overflow:hidden; padding:20px 22px; border:1px solid color-mix(in srgb,var(--season-color) 16%,var(--line)); border-radius:18px; background:linear-gradient(115deg,color-mix(in srgb,var(--season-color) 7%,var(--surface)),var(--surface) 70%); }
+.dashboard-page .dashboard-greeting[data-season=winter] { --season-color:#83b9dd; }
+.dashboard-page .dashboard-greeting[data-season=spring] { --season-color:#94c7a5; }
+.dashboard-page .dashboard-greeting[data-season=summer] { --season-color:#e2c46e; }
+.dashboard-greeting[data-season] > :not(.dashboard-season-art) { position:relative; z-index:1; }
+.dashboard-season-label { display:inline-flex; align-items:center; gap:6px; color:var(--text-2); font-size:.7rem; margin-bottom:10px; }
+.dashboard-season-badges{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap}
+.season-event-label{color:var(--accent);padding:3px 8px;background:var(--accent-soft);border-radius:20px}
+.season-sun-label{color:var(--season-color)}
+.dashboard-season-label svg { color:var(--season-color); }
+.season-night-moon{display:inline-flex;align-items:center;gap:6px;color:#c5d5ff}
+.season-night-moon svg{color:#a5bbdf}
+.dashboard-season-art { position:absolute; inset:0 0 0 auto; width:240px; pointer-events:none; z-index:0; overflow:hidden; color:var(--season-color); opacity:.17; }
+.dashboard-season-art > svg { position:absolute; stroke-width:1; width:60px; height:60px; right:16px; top:-12px; rotate:-25deg; animation:season-breathe 12s ease-in-out infinite; }
+.dashboard-season-art > svg:nth-child(2) { width:34px; height:34px; right:140px; top:34px; rotate:20deg; animation-delay:-4s; }
+.dashboard-season-art > svg:nth-child(3) { width:88px; height:88px; right:62px; top:90px; rotate:50deg; animation-delay:-8s; }
+@keyframes season-breathe { 50% { translate:0 5px; } }
+:root[data-reduce-motion=true] .dashboard-season-art > svg { animation:none; }
+@media(prefers-reduced-motion:reduce) { .dashboard-season-art > svg { animation:none; } }
+@media(max-width:600px) { .dashboard-page .dashboard-greeting[data-season] { padding:16px; }.dashboard-season-art { width:150px; opacity:.12; } }
+@media(forced-colors:active) { .dashboard-season-art { display:none; } }
+
+/* Night replaces the season's warm palette, including in the light app theme. */
+.dashboard-page .dashboard-greeting[data-night=true]{--season-color:#adc9ff;color:#eef4ff;border-color:#314774;background:radial-gradient(ellipse at 88% 0%,#263f70 0%,transparent 60%),linear-gradient(120deg,#101b33,#152744 70%,#112039)}
+.dashboard-greeting[data-night=true] h1{color:#f1f5ff}
+.dashboard-page .dashboard-greeting[data-night=true] .dashboard-welcome p{color:#bdcbe3}
+.dashboard-greeting[data-night=true] .dashboard-compact-widgets{--text:#eef4ff;--text-2:#c3d1e9;--text-3:#a3b6d4;--surface:#192b48;--surface-2:#203451;--line:#3a5072;--line-strong:#536b93;--accent:#a8caff;--accent-2:#bbd6ff;--accent-soft:#2b4162}
+.dashboard-season-art.dashboard-night-art{width:46%;min-width:240px;inset:0 0 0 auto;opacity:.85;color:#c4d9ff}
+.dashboard-night-art>svg.night-art-moon{width:68px;height:68px;left:10px;right:auto;top:18px;rotate:0deg;stroke-width:1.2;filter:drop-shadow(0 0 14px #94b8ff66)}
+.dashboard-night-art>svg.night-art-star{right:auto;rotate:0;stroke-width:1;fill:currentColor;opacity:.55;animation:night-twinkle 7s ease-in-out infinite}
+@keyframes night-twinkle{50%{opacity:.2}}
+:root[data-reduce-motion=true] .dashboard-night-art>svg{animation:none}
+@media(prefers-reduced-motion:reduce){.dashboard-night-art>svg.night-art-star,.dashboard-night-art>svg.night-art-moon{animation:none}}
+@media(max-width:600px){.dashboard-season-art.dashboard-night-art{width:60%;min-width:180px;opacity:.6}.dashboard-night-art>svg.night-art-moon{left:auto;right:14px;top:14px;width:46px;height:46px}}
+@media(forced-colors:active){.dashboard-page .dashboard-greeting[data-night=true]{background:Canvas;color:CanvasText;border-color:CanvasText}.dashboard-greeting[data-night=true] h1,.dashboard-page .dashboard-greeting[data-night=true] .dashboard-welcome p,.season-night-moon{color:CanvasText}}

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; worker-src 'self'">
+<title>Studelyx · Overlay</title><link rel="stylesheet" href="overlay.css"></head>
+<body><main>
+<header><strong class="wordmark">Stude<span>lyx</span></strong><button type="button" id="dismiss" aria-label="Close">Esc ×</button></header>
+<aside class="rail">
+<section class="clock"><time id="now"></time><div id="date"></div></section>
+<section class="tile" id="lesson"><small id="caption"></small><h2 id="subject"></h2><div class="lesson-line"><strong id="timer"></strong><button id="join" hidden></button></div><progress max="1" id="progress" hidden></progress></section>
+<details class="tile" id="tasks"><summary><i></i><span id="task-label"></span><strong id="task-count"></strong></summary><ul id="task-list"></ul></details>
+<div id="custom"></div></aside>
+<section class="tile notices" id="notices"><h2 id="notice-label"></h2><ul id="notice-list"></ul></section>
+<section class="search-area"><form id="search"><div class="engine-picker"><button id="engine" type="button" aria-expanded="false" aria-controls="engine-list"><img id="engine-logo" width="22" height="22" alt=""><span id="engine-name"></span><span class="chevron" aria-hidden="true">⌄</span></button><div id="engine-list" role="group" hidden></div></div><input id="query" type="search" autocomplete="off" maxlength="1500"><button id="submit" type="submit" aria-label="Search">↵</button><div class="mic-controls"><button id="mic" type="button" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/></svg></button><button type="button" id="mic-settings" aria-expanded="false" aria-controls="mic-panel"><span aria-hidden="true">⌄</span></button></div><button id="lens" type="button"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3"/><circle cx="12" cy="12" r="4"/></svg>Lens</button></form>
+<div id="mic-panel" hidden><label for="input-device" id="device-label"></label><select id="input-device"></select></div>
+<p id="feedback" role="status"></p><button type="button" id="windows-voice" hidden></button><details id="history" hidden><summary id="history-label"></summary><div id="entries"></div><button id="clear" type="button"></button></details></section>
+<section id="results" role="dialog" aria-modal="true" aria-labelledby="result-host" hidden>
+  <div class="result-bar"><button type="button" id="result-back">←</button><strong id="result-host"></strong><button type="button" id="result-close">×</button></div>
+  <div id="result-area"><div id="result-status" role="status"></div><button type="button" id="result-retry" hidden></button></div>
+</section>
+</main><script src="overlay-recorder.js"></script><script src="overlay.js"></script></body></html>

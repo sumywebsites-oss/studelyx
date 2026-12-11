@@ -1,0 +1,31 @@
+.profile-welcome {
+  --welcome-light:var(--accent);
+  position:fixed; inset:0; z-index:1200; isolation:isolate; overflow:hidden;
+  display:grid; place-items:center; background:var(--bg); color:var(--text);
+}
+.welcome-disc {
+  position:absolute; inset:0; z-index:-1;
+  background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--welcome-light) 22%,var(--bg)),color-mix(in srgb,var(--welcome-light) 7%,var(--bg)) 65%);
+}
+.welcome-message { text-align:center; padding:1.2rem; max-width:min(52rem,92vw); min-width:0; }
+.welcome-symbol { display:block; margin-inline:auto; color:color-mix(in srgb,var(--welcome-light) 70%,var(--text)); }
+.welcome-message p { margin:12px 0 0; font:inherit; font-size:clamp(1.8rem,5vw,4.4rem); font-weight:430; letter-spacing:-.045em; line-height:1.12; text-wrap:balance; overflow-wrap:anywhere; }
+.welcome-message strong { font-weight:670; }
+.welcome-skip { position:absolute; right:max(1.2rem,env(safe-area-inset-right)); bottom:max(1.2rem,env(safe-area-inset-bottom)); display:flex; align-items:center; gap:8px; min-height:44px; padding:0 14px; color:var(--text-2); background:transparent; border:0; border-radius:10px; font:inherit; font-size:.82rem; }
+.welcome-skip:focus-visible { outline:2px solid var(--accent); }
+@media (prefers-reduced-motion:no-preference) {
+  :root:not([data-reduce-motion=true]) .profile-welcome:not([data-reduced]) {
+    animation:welcome-release 1.7s cubic-bezier(.6,.05,.8,.35) both;
+    & .welcome-message { animation:welcome-type 410ms 130ms ease-out both; }
+  }
+  :root:not([data-reduce-motion=true]) .page-content .page-header > .page-actions {
+    animation:welcome-actions 210ms ease-out;
+  }
+  :root:not([data-reduce-motion=true]) .page-content .empty-state > span:first-child > svg {
+    animation:welcome-inbox 300ms ease-out;
+  }
+}
+@keyframes welcome-type { from {opacity:0;transform:translateY(6px)} to {opacity:1;transform:none} }
+@keyframes welcome-release { 0%,65% {clip-path:circle(80vmax at center)} 100% {clip-path:circle(0 at center)} }
+@keyframes welcome-actions { from {opacity:.65;translate:0 4px} to {opacity:1;translate:none} }
+@keyframes welcome-inbox { from {opacity:.5;rotate:-8deg} to {opacity:1;rotate:0deg} }

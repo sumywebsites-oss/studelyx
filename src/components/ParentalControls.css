@@ -1,0 +1,22 @@
+.parental-controls { margin-top: 24px; padding: 18px; background: var(--bg-elevated); border: 1px solid var(--line-strong); border-radius: 16px; }
+.parental-controls > summary { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.parental-controls > summary span { display: grid; gap: 5px; }
+.parental-controls .parental-chevron { flex-shrink: 0; margin-left: auto; transition: transform .18s ease; }
+.parental-controls[open] .parental-chevron { transform: rotate(180deg); }
+.parental-controls small { font-size: .76rem; color: var(--text-3); line-height: 1.5; }
+.parental-controls p { font-size: .84rem; line-height: 1.6; color: var(--text-2); }
+.parental-controls .parental-boundary { color: var(--text-3); font-size: .76rem; }
+.parental-controls fieldset { display: grid; gap: 14px; padding: 0; border: 0; min-width: 0; }
+.parental-controls label { display: grid; gap: 8px; min-width: 0; }
+.parental-controls label.parental-switch { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--line); padding: 10px 0; }
+.parental-switch span { flex: 1; font-size: .84rem; }
+.parental-switch svg { flex-shrink: 0; color: var(--accent-2); }
+.parental-pin-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.parental-controls input { min-width: 0; }
+.parental-controls button { justify-self: start; }
+.parental-controls input[type=checkbox]:not(.switch) { width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--accent); }
+.parental-recovery { display: grid; gap: 12px; margin-top: 18px; padding: 16px; border: 1px solid var(--accent); border-radius: 12px; }
+.parental-recovery code { overflow-wrap: anywhere; user-select: all; }
+.parental-gate { max-width: 640px; padding: 30px; margin: 24px auto; }
+.parental-gate p { color: var(--text-2); line-height: 1.65; }
+@media(max-width:600px) { .parental-pin-row { grid-template-columns: 1fr; } }

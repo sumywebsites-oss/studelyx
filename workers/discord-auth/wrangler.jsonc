@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "studelyx-discord-login",
+  "account_id": "4bb71786bc38fcf908d1405712454249",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-08-31",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "secrets": { "required": ["DISCORD_CLIENT_SECRET", "FIREBASE_SERVICE_ACCOUNT"] },
+  "vars": {
+    "AUTH_ENABLED": "true",
+    "FIREBASE_PROJECT_ID": "study8-503812",
+    "DISCORD_CLIENT_ID": "1544021272894111784",
+    "PUBLIC_BASE_URL": "https://studelyx-discord-login.studelyx-discord-login.workers.dev/",
+    "ALLOWED_ORIGINS": "https://study8-503812.web.app,https://study8-503812.firebaseapp.com,http://127.0.0.1:5173,http://127.0.0.1:5187",
+    "ALLOW_LOOPBACK_ORIGINS": "true"
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "LOGIN", "class_name": "DiscordLogin" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DiscordLogin"] }]
+}

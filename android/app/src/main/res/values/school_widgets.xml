@@ -1,0 +1,9 @@
+<resources>
+    <string name="widget_countdown_name">Lesson countdown</string>
+    <string name="widget_schedule_name">Class schedule</string>
+    <string name="widget_lesson_ends">Until the lesson ends</string>
+    <string name="widget_break_ends">Until the break ends</string>
+    <string name="widget_lesson_starts">Until the lesson starts</string>
+    <string name="widget_empty">No upcoming classes</string>
+    <string name="widget_open">Open Studelyx and select a profile</string>
+</resources>

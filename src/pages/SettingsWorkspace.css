@@ -1,0 +1,149 @@
+/* A dedicated settings shell, independent of the dashboard layout. */
+.settings-inline-help { border:1px solid var(--line); border-radius:12px; padding:12px 16px; color:var(--text-2); }
+.settings-inline-help summary { cursor:pointer; font-size:14px; }
+.settings-inline-help p { margin:12px 0 0; max-width:78ch; line-height:1.6; }
+.best-subject-summary { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; padding:18px; border:1px solid var(--line); border-radius:14px; margin-bottom:24px; }
+.best-subject-summary > div { display:grid; gap:6px; }
+.best-subject-summary span,.best-subject-summary small { font-size:13px; color:var(--text-2); }
+.best-subject-summary a { color:var(--accent); }
+.app-shell.settings-shell { display:block; padding:0; }
+.settings-shell > .sidebar,.settings-shell .topbar,.settings-shell > .mobile-nav { display:none; }
+.settings-shell > .app-main { margin:0; padding:0; width:100%; max-width:none; }
+.settings-shell .page-content { padding:0; margin:0; max-width:none; }
+.settings-center .settings-workspace { display:grid; grid-template-columns:260px minmax(0,1fr); gap:0; min-height:100dvh; }
+.settings-center .settings-navigation { position:sticky; top:0; height:100dvh; overflow-y:auto; border:0; border-right:1px solid var(--line); border-radius:0; padding:18px 12px; background:var(--surface); scrollbar-width:thin; }
+.settings-back { display:flex; align-items:center; gap:10px; width:100%; min-height:44px; padding:8px; margin-bottom:18px; color:var(--text-2); text-align:left; font-size:14px; border-radius:9px; }
+.settings-back:hover { background:var(--surface-2); }
+.settings-center .settings-search { min-height:40px; border-radius:22px; grid-template-columns:18px minmax(0,1fr) auto; box-shadow:none; padding:0 10px; }
+.settings-center .settings-search input { height:40px; font-size:13px; }
+.settings-center .settings-search .icon-button { width:25px; min-height:25px; border:0; padding:0; }
+.settings-center .settings-navigation-list { gap:3px; }
+.settings-nav-group { font-size:12px; color:var(--text-3); padding:14px 10px 5px; margin:0; }
+.settings-center .settings-navigation-list button { font-size:14px; min-height:40px; font-weight:500; padding:9px 10px; }
+.settings-center .settings-navigation-list button.active { border-color:var(--accent); }
+.settings-center .settings-panel { display:block; padding:clamp(24px,5vw,72px) clamp(22px,5vw,80px); width:100%; max-width:1120px; margin:0 auto; }
+.settings-center .settings-section-heading { padding:0; margin:0 0 28px; }
+.settings-center .settings-section-heading h2 { font-size:1.5rem; }
+.settings-center .settings-section-heading p { font-size:.8rem; line-height:1.5; }
+.settings-center .weather-settings { margin-bottom:22px; }
+/* Named owners override the legacy positional selectors. */
+.settings-center .settings-category-grid > * { display:none; }
+.settings-center .category-general > .general-settings-card,
+.settings-center .category-profile > .profile-settings-card,
+.settings-center .category-security > .lock-settings-card,
+.settings-center .category-security > .community-privacy-card,
+.settings-center .category-appearance > .appearance-settings-card,
+.settings-center .category-schedule > .schedule-settings-card,
+.settings-center .category-notifications > .notification-settings-card,
+.settings-center .category-connections > .cloud-sync-card,
+.settings-center .category-connections > .teams-connection-card,
+.settings-center .category-connections > .telegram-news-card,
+.settings-center .category-sources > .gdz-settings-card,
+.settings-center .category-data > .compact-data-card,
+.settings-center .category-about > .about-card { display:block; }
+.settings-center .settings-category-grid { grid-template-columns:minmax(0,1fr); gap:22px; }
+.settings-center .settings-card { padding:24px; border-radius:18px; min-width:0; }
+.settings-center .setting-row { gap:20px; padding:18px 0; border-bottom:1px solid var(--line); }
+.settings-center .setting-row > span { min-width:0; flex:1; }
+.settings-center .setting-row small { line-height:1.55; }
+.settings-center .settings-card :is(input,select,textarea) { min-width:0; max-width:100%; }
+.settings-center .settings-card :is(label,form,fieldset) { min-width:0; }
+.settings-center .cloud-sync-card { order:0; }.settings-center .teams-connection-card { order:1; }.settings-center .telegram-news-card { order:2; }
+.settings-center .account-email-panel { width:100%; min-width:0; overflow-wrap:anywhere; margin-top:22px; }
+.settings-center .account-email-fields { min-width:0; width:100%; box-sizing:border-box; }
+.settings-center .account-email-actions { display:flex; flex-wrap:wrap; gap:10px; }
+.settings-center .account-email-actions button { white-space:normal; text-align:left; }
+.settings-center .profile-banner-preview { min-height:100px; height:100px; }
+.settings-center .settings-category-grid > .profile-settings-card { width:100%; max-width:none; }
+.settings-center .settings-category-grid .profile-settings-form { display:flex; flex-direction:column; align-items:stretch; gap:22px; }
+.settings-center .profile-settings-form > * { grid-area:auto !important; width:100%; }
+.settings-center .profile-settings-form > .avatar-editor { order:-1; width:76px; height:76px; align-self:flex-start; }
+.settings-center .profile-settings-form > .profile-name-field { max-width:none; }
+.settings-center .profile-settings-form :is(.profile-class-fields,.profile-demographics-grid) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.settings-center .profile-settings-form .profile-age-fields { grid-column:1/-1; }
+.settings-center .profile-settings-form .profile-cloud-fields { grid-template-columns:minmax(0,1fr); }
+.settings-center .profile-settings-form .profile-appearance-editor { padding:18px; border:1px solid var(--line); border-radius:14px; }
+.settings-center .profile-settings-form .profile-color-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:16px; }
+.settings-center .profile-settings-form .profile-banner-file { grid-column:1/-1; }
+.settings-center .profile-settings-form .form-actions { position:sticky; bottom:0; padding:14px 0; margin:0; background:var(--surface); z-index:1; }
+.settings-center .profile-section-title { font-size:1rem; margin:0 0 4px; padding-top:8px; }
+.settings-center .profile-cloud-fields { display:grid; gap:18px; }
+.settings-center .profile-banner-editor { padding:18px; border:1px solid var(--line); border-radius:14px; display:grid; gap:16px; }
+.settings-center .profile-progress-summary { display:none; }
+.settings-center .appearance-save-bar .saved { color:var(--text-3); }
+.settings-center .appearance-save-bar .saved i { background:var(--text-3); }
+.secret-input { position:relative; min-width:0; width:100%; }
+.secret-input > input { width:100%; padding-right:48px; }
+.secret-input > .icon-button { position:absolute; right:5px; top:50%; transform:translateY(-50%); width:36px; min-height:36px; height:36px; border:0; background:transparent; }
+.telegram-guide { margin:16px 0; border:1px solid var(--line); border-radius:12px; padding:14px; font-size:.8rem; }
+.telegram-guide summary { cursor:pointer; color:var(--accent-2); }
+.settings-center .schedule-settings-embedded { width:100%; max-height:none; border:0; border-radius:0; box-shadow:none; background:transparent; }
+.settings-center .schedule-settings-layout { display:block; }
+.settings-center .schedule-settings-nav { display:flex; flex-wrap:wrap; gap:6px; padding:14px 0; border:0; background:transparent; }
+.settings-center .schedule-settings-embedded .schedule-settings-nav { display:none; }
+.settings-center [hidden] { display:none !important; }
+.settings-overview .settings-category-grid { display:none; }
+.settings-center[data-schedule-page=""] .category-schedule > .schedule-settings-card { display:none !important; }
+.settings-category-tiles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.settings-category-tiles > button { display:flex; align-items:center; text-align:left; gap:18px; padding:22px; min-height:106px; border:1px solid var(--line); border-radius:16px; background:var(--surface); color:var(--text); }
+.settings-category-tiles > button:hover,.settings-category-tiles > button:focus-visible { background:var(--surface-2); border-color:var(--accent); }
+.settings-category-tiles > button > svg { flex:none; color:var(--accent-2); }.settings-category-tiles > button > span { flex:1; display:grid; gap:8px; min-width:0; }.settings-category-tiles strong { font-size:.95rem; }.settings-category-tiles small { font-size:.78rem; line-height:1.5; color:var(--text-3); }
+.settings-subpage-heading { margin:0 0 20px; }.settings-subpage-heading > button { display:flex; align-items:center; gap:8px; color:var(--accent-2); font-size:.8rem; padding:8px 0; }.settings-subpage-heading h3 { margin:12px 0; }
+.settings-center .category-connections[data-connection=discord] > .discord-settings-card { display:block; }
+.settings-center .category-connections[data-connection=discord] > :is(.cloud-sync-card,.teams-connection-card,.telegram-news-card) { display:none; }
+.discord-settings-card .discord-presence-setting { grid-template-columns:24px minmax(0,1fr) auto; }.discord-settings-card small { display:block; margin-top:12px; line-height:1.6; }
+@media(max-width:1000px){.settings-category-tiles { grid-template-columns:minmax(0,1fr); }}
+.settings-center .schedule-settings-content { padding:18px 0; }
+.settings-center .schedule-settings-footer { padding:14px 0; flex-wrap:wrap; }
+.settings-search-results { margin-bottom:28px; padding:18px; border:1px solid var(--line); border-radius:16px; background:var(--surface); }
+.settings-search-results h2 { font-size:1rem; margin:0 0 12px; }.settings-search-results h2 > span { color:var(--text-3); font-size:.8rem; margin-left:8px; }
+.settings-search-results > button { width:100%; display:flex; align-items:center; gap:12px; padding:13px 10px; border-radius:10px; text-align:left; color:var(--text); border:1px solid transparent; }
+.settings-search-results > button:hover,.settings-search-results > button:focus-visible { background:var(--accent-soft); border-color:var(--accent); }
+.settings-search-results > button > span { display:grid; gap:5px; }.settings-search-results strong { font-size:.82rem; }.settings-search-results small,.settings-search-results p { font-size:.75rem; color:var(--text-3); }
+.settings-search-highlight { outline:2px solid var(--accent); outline-offset:6px; border-radius:8px; scroll-margin:24px; }
+.settings-connection-tabs { display:flex; gap:6px; flex-wrap:wrap; padding:6px; border:1px solid var(--line); background:var(--surface); border-radius:13px; margin-bottom:22px; }
+.settings-connection-tabs button { flex:1; min-width:130px; padding:12px; color:var(--text-2); font-size:.82rem; border:1px solid transparent; border-radius:9px; }
+.settings-connection-tabs button[aria-current=page] { border-color:var(--accent); background:var(--accent-soft); color:var(--accent-2); }
+.settings-center .category-connections[data-connection=account] > :is(.teams-connection-card,.telegram-news-card),
+.settings-center .category-connections[data-connection=teams] > :is(.cloud-sync-card,.telegram-news-card),
+.settings-center .category-connections[data-connection=telegram] > :is(.cloud-sync-card,.teams-connection-card) { display:none; }
+@media(max-width:460px) { .settings-center .profile-settings-form :is(.profile-class-fields,.profile-demographics-grid,.profile-color-fields) { grid-template-columns:minmax(0,1fr); }.settings-connection-tabs button { min-width:0; padding:10px 6px; } }
+@media(max-width:760px) {
+ .settings-center .settings-workspace { grid-template-columns:minmax(0,1fr); }
+ .settings-center .settings-navigation { position:relative; height:auto; padding:12px; border-right:0; border-bottom:1px solid var(--line); }
+ .settings-center .settings-navigation-list { display:flex; overflow-x:auto; padding-top:10px; }.settings-center .settings-navigation-list button { width:max-content; }
+ .settings-nav-group { display:none; }.settings-back { margin-bottom:8px; }
+ .settings-center .settings-panel { padding:24px 16px; }.settings-center .settings-card { padding:18px; }
+}
+.discord-settings-card .discord-presence-setting {grid-template-columns:38px minmax(0,1fr) auto;gap:16px;align-items:start}
+.discord-presence-setting > span {align-self:start}.discord-presence-setting > .switch {align-self:center}.discord-presence-setting > div {min-width:0}.discord-presence-setting svg{display:block;flex:none}
+
+.shortcut-settings { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
+.shortcut-settings h3 { margin:0; }
+.settings-center .shortcut-settings .setting-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px; }
+.settings-center .shortcut-settings .setting-row > span { flex:1 1 12rem; }
+.shortcut-settings .settings-actions { display:flex; flex-wrap:wrap; gap:6px; }
+.shortcut-settings .settings-actions button { max-width:100%; white-space:normal; }
+.settings-center .shortcut-settings .shortcut-global { display:flex; align-items:center; gap:10px; padding-block:8px; }
+.settings-center .shortcut-settings input[type=checkbox] { inline-size:18px; block-size:18px; min-height:0; flex:none; accent-color:var(--accent); }
+.community-privacy-form .settings-free-area:not(.is-custom) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:16px 20px; }
+.community-privacy-form .settings-free-area > :is(div,fieldset,p,.privacy-presence-select) { grid-column:1/-1; }
+.community-privacy-form label[data-settings-block] { display:grid; align-content:start; gap:7px; min-width:0; }
+.community-privacy-form label[data-settings-block] > span { display:flex; gap:8px; align-items:center; color:var(--text-2); font-weight:600; font-size:.84rem; }
+.community-privacy-form label[data-settings-block] svg { color:var(--accent); flex:none; }
+@media (prefers-reduced-motion:no-preference) {
+  :root:not([data-reduce-motion=true]) .settings-category-grid > .settings-card,
+  :root:not([data-reduce-motion=true]) .settings-category-tiles { animation:settings-panel-enter 170ms ease-out; }
+}
+@keyframes settings-panel-enter { from { opacity:.65; translate:0 4px } to { opacity:1; translate:0 0 } }
+.community-privacy-form .settings-free-area:not(.is-custom) > [data-settings-block="privacy-help"] { min-height:0; }
+
+.cloud-access { width:min(100%,36rem); margin-inline:auto; }
+.cloud-access-modes { display:flex; gap:4px; padding:4px; background:var(--bg-elevated); border-radius:12px; }
+.cloud-access-modes button { flex:1; min-height:40px; border-radius:9px; color:var(--text-2); }
+.cloud-access-modes button[aria-pressed=true] { background:var(--surface-2); color:var(--accent-2); }
+.cloud-access .cloud-register-form { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+.cloud-access .cloud-provider-buttons { display:flex; flex-wrap:wrap; gap:8px; }
+.cloud-access .cloud-provider-buttons button { display:flex; flex:1 1 7rem; width:auto; align-items:center; justify-content:center; gap:8px; min-height:42px; }
+.settings-center .settings-connection-tabs:not(.is-custom) > button { min-height:44px; }
+

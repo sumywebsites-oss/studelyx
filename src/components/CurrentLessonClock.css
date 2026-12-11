@@ -1,0 +1,34 @@
+/* Without a join link the timer owns a full row, including in a narrow saved layout. */
+.current-card.current-card--timer-focus { container-type:inline-size; }
+.current-card.current-card--timer-focus .current-body { flex-direction:column; align-items:stretch; gap:20px; }
+.current-card.current-card--timer-focus .current-body > .lesson-clock { width:100%; flex:none; }
+.current-card.current-card--timer-focus .lesson-clock-digits { display:flex; flex-wrap:wrap; gap:12px; }
+.current-card.current-card--timer-focus .current-body .lesson-countdown { flex:1 1 180px; width:100%; min-width:0; padding:18px 20px; align-self:stretch; column-gap:12px; }
+.current-card.current-card--timer-focus .current-body .lesson-countdown strong { font-size:clamp(1.8rem,10cqi,3rem); line-height:1.15; }
+.current-card.current-card--timer-focus .lesson-countdown > svg { width:23px; height:23px; }
+.current-card.current-card--timer-focus .lesson-countdown .countdown-caption { font-size:.76rem; margin-top:3px; }
+.current-card.current-card--timer-focus .lesson-clock-progress { height:8px; margin-top:12px; border-radius:99px; }
+.current-card.current-card--timer-focus.compact .current-body .lesson-countdown { padding:12px; }
+.current-card .current-card-controls .current-lesson-bell { width:34px; height:34px; flex:none; }
+.current-lesson-bell svg { transform-origin:50% 10%; }
+.current-lesson-bell.is-signalling { color:var(--accent-2); background:var(--accent-soft); border-color:var(--accent); }
+.current-lesson-bell[data-bell-motion=true]:is(:hover,:focus-visible) svg:not(.lesson-bell-ringing) { animation:lesson-bell .7s ease-in-out; }
+@media (max-width:480px) {
+  .current-card.current-card--timer-focus .current-body { gap:16px; }
+  .current-card.current-card--timer-focus .current-body .lesson-countdown { padding:15px 12px; }
+  .current-card.current-card--timer-focus .current-body .lesson-countdown strong { font-size:2.2rem; }
+}
+@media (prefers-reduced-motion:reduce) { .current-lesson-bell svg { animation:none!important; } }
+html[data-reduce-motion=true] .current-lesson-bell svg { animation:none!important; }
+
+/* Portalled panels never inherit the saved tile's size or clipped overflow. */
+.current-lesson-dialog { width:min(760px,calc(100vw - 28px)); }
+.current-lesson-dialog > .current-inline-details,
+.current-lesson-dialog > .current-timing-dialog-body { padding:20px; margin:0; border:0; min-width:0; }
+.current-lesson-dialog .current-dialog-overview { margin-bottom:18px; }
+.current-dialog-overview h3 { font-size:1.2rem; margin:0 0 8px; overflow-wrap:anywhere; }
+.current-dialog-overview p { font-size:.85rem; color:var(--text-2); margin:0 0 10px; }
+.current-dialog-overview .current-lesson-meta { display:flex; flex-wrap:wrap; gap:8px 16px; }
+.current-dialog-overview .inline-meta { overflow-wrap:anywhere; }
+.current-dialog-overview svg { flex:none; }
+.current-lesson-dialog .lesson-actual-timing { margin-top:0; }

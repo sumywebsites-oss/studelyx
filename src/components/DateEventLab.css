@@ -1,0 +1,16 @@
+.date-event-lab { padding: 24px; margin-block: 20px; }
+.date-event-lab > header { display: flex; gap: 14px; align-items: flex-start; }
+.date-event-lab > header > svg { flex-shrink: 0; color: var(--accent-2); }
+.date-event-lab h2 { margin: 0; font-size: 1.15rem; }
+.date-event-lab p { color: var(--text-2); line-height: 1.6; }
+.date-event-lab small { color: var(--text-3); }
+.date-lab-fields, .date-lab-results { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin-block: 20px; }
+.date-lab-fields label { display: grid; gap: 8px; min-width: 0; }
+.date-lab-fields input { min-width: 0; width: 100%; }
+.date-lab-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 16px; }
+.date-lab-check { display: flex; gap: 10px; align-items: center; margin-block: 14px; }
+.date-lab-check input { width: 18px; height: 18px; accent-color: var(--accent); flex-shrink: 0; }
+.date-lab-results article { padding: 18px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--bg-elevated); min-width: 0; }
+.date-lab-results h3 { font-size: .92rem; margin: 0 0 12px; }
+.date-lab-results p { font-size: .8rem; }
+@media(max-width:600px) { .date-event-lab { padding: 16px; } .date-lab-fields, .date-lab-results { grid-template-columns: 1fr; } }

@@ -1,0 +1,53 @@
+.illustrated-book.illustrated-book { --book-depth:14px; --book-half-depth:calc(var(--book-depth) / 2); --book-copy-size:.64rem; background:transparent; padding:0; overflow:visible; border-radius:0; position:relative; isolation:isolate; }
+.illustrated-book.illustrated-book::before { display:none; }
+.illustrated-book .book-cover-volume { position:relative; width:100%; height:100%; }
+.illustrated-book .book-volume-front { position:absolute; inset:0; width:100%; height:100%; border-radius:5px 9px 9px 5px; overflow:hidden; padding:0; box-sizing:border-box; }
+.illustrated-book.has-image .book-volume-front { padding:0; }
+.illustrated-book .book-volume-front > .book-cover-image { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; }
+.illustrated-book.has-image .book-volume-front > .book-cover-image { opacity:1; }
+.illustrated-book .book-cover-fallback { position:absolute; inset:0; display:flex; flex-direction:column; gap:8px; padding:12% 10%; color:#fff; text-align:left; overflow:hidden; font-size:var(--book-copy-size); line-height:1.35; }
+.illustrated-book .book-fallback-heading { display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:auto; }
+.illustrated-book .book-fallback-heading svg { flex:none; opacity:.85; }
+.illustrated-book .cover-grade { color:#fff; font-size:1.7em; line-height:1; font-weight:700; }
+.illustrated-book .book-cover-fallback > strong { font-size:1.2em; line-height:1.3; }
+.illustrated-book .book-cover-fallback > small { font-size:.85em; opacity:.85; }
+.illustrated-book :is(.book-cover-fallback > strong,.book-fallback-author,.book-back-title,.book-back-author,.book-back-subject) { overflow:hidden; overflow-wrap:anywhere; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; }
+.illustrated-book :is(.book-fallback-author,.book-back-author,.book-back-subject) { -webkit-line-clamp:2; }
+.illustrated-book .book-volume-pages,.illustrated-book .book-volume-back,.illustrated-book .book-volume-spine,.illustrated-book .book-volume-top,.illustrated-book .book-volume-bottom { display:none; }
+.illustrated-book[data-book-style="3d"] { perspective:650px; }
+.illustrated-book[data-book-style="3d"] .book-cover-volume { transform-style:preserve-3d; transform:rotateX(var(--book-tilt,0deg)) rotateY(var(--book-angle,-22deg)) rotateZ(-1deg) scale(.91); transform-origin:center; }
+.illustrated-book[data-book-style="3d"] .book-volume-front { transform:translateZ(var(--book-half-depth)); box-shadow:inset 2px 0 4px #ffffff25; border-radius:0; backface-visibility:hidden; }
+.illustrated-book[data-book-style="3d"] .book-volume-front::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg,#0004,transparent 4%,#ffffff25 6%,#0002 8%,transparent 11%); border:1px solid #ffffff15; border-radius:inherit; }
+/* All six faces use the same depth and share exact edge coordinates. Outward
+   normals keep the spine readable instead of showing its mirrored reverse. */
+.illustrated-book[data-book-style="3d"] .book-volume-pages { display:block; position:absolute; top:0; bottom:0; right:0; width:var(--book-depth); transform-origin:right center; transform:translateZ(calc(0px - var(--book-half-depth))) rotateY(90deg); background:repeating-linear-gradient(90deg,#eee9d9 0 2px,#c9c4b8 2px 3px); backface-visibility:hidden; }
+.illustrated-book[data-book-style="3d"] .book-volume-back { display:block; position:absolute; inset:0; transform:translateZ(calc(0px - var(--book-half-depth))) rotateY(180deg); background:linear-gradient(150deg,var(--book-back,#293344),#181525); backface-visibility:hidden; }
+.illustrated-book[data-book-style="3d"] .book-volume-spine { display:grid; place-items:center; position:absolute; inset:0 auto 0 0; width:var(--book-depth); transform-origin:left center; transform:translateZ(calc(0px - var(--book-half-depth))) rotateY(-90deg); background:linear-gradient(90deg,#181525,var(--book-back,#293344),#181525); backface-visibility:hidden; overflow:hidden; }
+.illustrated-book .book-volume-spine > span { writing-mode:vertical-rl; max-height:calc(100% - 18px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:9px; line-height:1; color:#fff; font-weight:650; }
+.illustrated-book[data-book-style="3d"] :is(.book-volume-top,.book-volume-bottom) { display:block; position:absolute; left:0; right:0; height:var(--book-depth); background:repeating-linear-gradient(#eee9d9 0 2px,#c9c4b8 2px 3px); backface-visibility:hidden; }
+.illustrated-book[data-book-style="3d"] .book-volume-top { top:0; transform-origin:top center; transform:translateZ(calc(0px - var(--book-half-depth))) rotateX(90deg); }
+.illustrated-book[data-book-style="3d"] .book-volume-bottom { bottom:0; transform-origin:bottom center; transform:translateZ(calc(0px - var(--book-half-depth))) rotateX(-90deg); }
+.illustrated-book .book-back-content { display:flex; flex-direction:column; align-items:flex-start; gap:7px; position:absolute; inset:0; padding:12% 11%; overflow:hidden; color:#fff; font-size:var(--book-copy-size); line-height:1.35; text-align:left; }
+.illustrated-book .book-back-content > svg { flex:none; opacity:.8; margin-bottom:3px; }
+.illustrated-book .book-back-title { font-size:1.15em; line-height:1.3; }
+.illustrated-book :is(.book-back-subject,.book-back-facts,.book-back-brand) { color:#fff; opacity:.8; font-size:.85em; }
+.illustrated-book .book-back-rule { align-self:stretch; border-top:1px solid #ffffff50; margin-top:auto; }
+.illustrated-book .book-back-brand { letter-spacing:.03em; font-weight:700; }
+.illustrated-book.is-rotatable { cursor:grab; touch-action:none; user-select:none; }
+.illustrated-book.is-rotatable:active { cursor:grabbing; }
+.illustrated-book.is-rotatable:focus-visible { outline:2px solid var(--accent); outline-offset:10px; }
+.book-rotation-hint { display:block; margin-top:18px; color:var(--text-3)!important; font-size:.75rem; line-height:1.5; }
+.book-detail-cover { width:150px; height:210px; flex:none; }
+.illustrated-book.book-detail-cover { --book-copy-size:.7rem; }
+.illustrated-book.mini-cover { --book-copy-size:.45rem; --book-depth:10px; }
+.illustrated-book.mini-cover :is(.book-cover-fallback,.book-back-content) { gap:4px; }
+.illustrated-book.mini-cover .book-fallback-heading svg { width:14px; height:14px; }
+.illustrated-book.mini-cover .book-back-content > svg { display:none; }
+.illustrated-book.mini-cover .book-volume-spine > span { font-size:7px; }
+.dashboard-section-size-small .mini-cover .book-fallback-author { display:none; }
+@media (max-width:540px) { .book-details-overview .book-detail-cover { width:120px; height:168px; --book-copy-size:.6rem; } }
+@media (forced-colors:active) {
+ .illustrated-book[data-book-style="3d"] .book-cover-volume { transform:none; }
+ .illustrated-book .book-volume-front { border:1px solid CanvasText; }
+ .illustrated-book .book-volume-front::after,.illustrated-book .book-volume-pages,.illustrated-book .book-volume-back,.illustrated-book .book-volume-spine,.illustrated-book .book-volume-top,.illustrated-book .book-volume-bottom { display:none!important; }
+}

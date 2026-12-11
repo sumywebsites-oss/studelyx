@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict');
+const {taskbarRoute,taskbarCategories,installTaskbarActions}=require('../electron/taskbar-actions.cjs');
+for(const [key,route] of Object.entries({focus:'/homework/focus',automation:'/settings?section=schedule&scheduleSection=auto-open',statistics:'/statistics',home:'/',schedule:'/schedule',homework:'/homework',books:'/books',settings:'/settings'}))assert.equal(taskbarRoute(['app.exe',`--studelyx-page=${key}`]),route);
+for(const input of ['__proto__','https://evil.test','../settings','settings --exec=x','quit'])assert.equal(taskbarRoute([`--studelyx-page=${input}`]),undefined);
+assert.equal(taskbarRoute([]),undefined);assert.equal(taskbarRoute(null),undefined);
+const categories=taskbarCategories('C:\\Program Files\\Studelyx\\Studelyx.exe','ru');
+assert.equal(categories[0].items.length,8);assert.equal(categories[0].items[0].title,'Фокус-режим');
+assert.deepEqual(categories[0].items.slice(0,4).map(i=>i.title),['Фокус-режим','Автоматизация уроков','Статистика','Настройки']);
+assert.equal(taskbarCategories('app.exe','en')[0].items[0].title,'Focus mode');
+assert.ok(categories[0].items.every(i=>i.program==='C:\\Program Files\\Studelyx\\Studelyx.exe' && taskbarRoute([i.args])));
+assert.equal(installTaskbarActions({getLocale:()=> 'uk',setJumpList:v=>v[0].items.length===8?'ok':'error'},'app.exe'),'ok');
+assert.equal(installTaskbarActions({getLocale:()=> 'uk',setJumpList:()=>{throw Error('denied')}},'app.exe'),'error');
+console.log('PASS taskbar allowlist, labels, exact executable, denied-registration fallback. Native Windows menu still requires installed-build acceptance.');

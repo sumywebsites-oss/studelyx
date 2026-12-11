@@ -1,0 +1,7 @@
+.activity-bars > .activity-bar { position:relative; display:flex; flex:1; height:100%; min-width:8px; flex-direction:column; justify-content:flex-end; align-items:center; gap:8px; padding:0; border:0; background:transparent; cursor:pointer; }
+.activity-bar:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:8px; }
+.activity-bar:hover i,.activity-bar:focus i { filter:brightness(1.2); }
+.activity-bars .activity-tooltip { position:absolute; bottom:calc(100% + 8px); z-index:5; left:50%; transform:translateX(-50%); display:grid; gap:5px; padding:10px 13px; min-width:150px; color:var(--text); background:var(--surface); border:1px solid var(--accent); border-radius:12px; box-shadow:0 8px 25px #0004; white-space:nowrap; pointer-events:none; text-align:center; font-size:.75rem; }
+.activity-tooltip b { color:var(--accent-2); }
+.activity-bar:first-child .activity-tooltip { left:0; transform:none; }
+.activity-bar:last-child .activity-tooltip { left:auto; right:0; transform:none; }

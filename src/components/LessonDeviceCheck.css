@@ -1,0 +1,22 @@
+.lesson-device-dialog { display:flex; flex-direction:column; overflow:hidden; }
+.lesson-device-dialog > .modal-header,.lesson-device-footer { flex:none; }
+.lesson-device-body { padding:24px; display:grid; gap:20px; min-height:0; overflow-y:auto; }
+.lesson-device-subject { margin:0; font-size:1rem; font-weight:600; }
+.lesson-device-privacy { display:flex; gap:10px; align-items:flex-start; padding:14px; border:1px solid var(--line); border-radius:12px; background:var(--surface-2); margin:0; font-size:.8rem; line-height:1.6; color:var(--text-2); }
+.lesson-device-privacy svg { flex:none; margin-top:3px; color:var(--accent-2); }
+.lesson-device-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.lesson-device-grid > section { display:flex; flex-direction:column; gap:14px; min-width:0; border:1px solid var(--line); padding:18px; border-radius:14px; }
+.lesson-device-grid h3 { display:flex; gap:9px; align-items:center; margin:0; font-size:1rem; }
+.lesson-device-grid label { display:grid; gap:8px; font-size:.8rem; }
+.lesson-device-grid select { width:100%; min-width:0; }
+.lesson-camera-preview { position:relative; aspect-ratio:16/10; flex:1; min-height:160px; overflow:hidden; border-radius:10px; background:var(--bg); }
+.lesson-camera-preview video { width:100%; height:100%; object-fit:contain; display:block; transform:scaleX(-1); }
+.lesson-camera-preview[data-active=false] video { visibility:hidden; }
+.lesson-camera-preview > span { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; color:var(--text-3); font-size:.85rem; }
+.lesson-mic-preview { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; text-align:center; background:var(--bg); border-radius:10px; padding:18px; min-height:160px; color:var(--text-2); }
+.lesson-mic-preview > p { margin:0; font-size:.85rem; line-height:1.5; }
+.lesson-mic-preview > meter { width:100%; height:18px; accent-color:var(--accent); }
+.lesson-mic-preview > small,.lesson-device-hint { color:var(--text-3); font-size:.75rem; line-height:1.6; margin:0; }
+.lesson-device-grid .form-error { margin:0; font-size:.8rem; overflow-wrap:anywhere; }
+.lesson-device-footer { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:10px; padding:18px 24px; border-top:1px solid var(--line); background:var(--surface); }
+@media(max-width:700px){.lesson-device-body,.lesson-device-footer{padding:18px}.lesson-device-grid{grid-template-columns:minmax(0,1fr)}.lesson-device-footer > *{flex:1;justify-content:center}}

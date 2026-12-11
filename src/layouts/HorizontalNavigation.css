@@ -1,0 +1,19 @@
+/* Fixed edge navigation and the sticky search header occupy distinct rows. */
+@media(min-width:821px) {
+ .app-shell:is(.sidebar-position-top,.sidebar-position-bottom) > .sidebar { height:auto; min-height:72px; max-height:130px; gap:8px; padding:10px 12px; }
+ .app-shell.sidebar-position-top > .app-main { padding-top:var(--edge-nav-height,72px); }
+ .app-shell.sidebar-position-top .topbar { top:var(--edge-nav-height,72px); }
+ .app-shell.sidebar-position-bottom > .app-main { padding-bottom:var(--edge-nav-height,72px); }
+ .app-shell:is(.sidebar-position-top,.sidebar-position-bottom) .sidebar-head { flex:0 0 auto; }
+ .app-shell:is(.sidebar-position-top,.sidebar-position-bottom) .side-nav:not(.sidebar-system) { flex:1 1 0; min-width:60px; gap:12px; scrollbar-width:thin; scroll-padding:8px; }
+ .app-shell:is(.sidebar-position-top,.sidebar-position-bottom) .nav-group { flex:0 0 auto; border:0; margin:0; padding:0; }
+ .app-shell:is(.sidebar-position-top,.sidebar-position-bottom) .sidebar-system { border:0; margin:0; padding:0; flex:none; }
+ .app-shell:is(.sidebar-position-top,.sidebar-position-bottom) .nav-system-icons { display:flex; gap:4px; padding:0; }
+ .app-shell:is(.sidebar-position-top,.sidebar-position-bottom) .nav-system-icons > a { width:34px; min-width:34px; padding:0; }
+ .app-shell:is(.sidebar-position-top,.sidebar-position-bottom) .sidebar-bottom { flex:none; min-width:44px; display:block; }
+ .app-shell:is(.sidebar-position-top,.sidebar-position-bottom) .sidebar-bottom > :not(.profile-chip-row) { display:none; }
+ .app-shell:is(.sidebar-position-top,.sidebar-position-bottom) .profile-chip > .avatar { display:grid; width:34px; height:34px; }
+ .edge-nav-scroll { display:grid; place-items:center; flex:none; width:26px; height:40px; border:1px solid var(--line); border-radius:8px; color:var(--text-2); background:var(--surface); }
+}
+.app-shell:not(.sidebar-position-top):not(.sidebar-position-bottom) .edge-nav-scroll { display:none; }
+@media(max-width:820px){.edge-nav-scroll{display:none}}

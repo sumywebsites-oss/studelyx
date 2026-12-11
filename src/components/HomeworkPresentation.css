@@ -1,0 +1,44 @@
+.homework-groups { container:homework / inline-size; }
+.homework-presentation-picker { display:grid; gap:6px; margin-left:auto; min-width:190px; max-width:100%; }
+.homework-presentation-picker label { display:grid; gap:6px; font-size:.75rem; color:var(--text-2); }
+.homework-presentation-picker label > span { display:flex; gap:6px; align-items:center; }
+.homework-presentation-picker select { width:100%; min-width:0; font-size:.8rem; }
+.homework-presentation-picker small { color:var(--text-3); font-size:.65rem; }
+.homework-presentation-picker .hw-error { max-width:320px; margin:0; }
+.homework-page[data-homework-view=cards] .homework-list { grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); align-items:stretch; }
+.homework-page[data-homework-view=cards] .homework-list > article.hw-list-card { grid-template-columns:32px minmax(0,1fr) 32px; grid-template-rows:34px minmax(0,1fr); gap:10px; padding:16px; }
+.homework-page[data-homework-view=cards] .hw-open { grid-column:1 / -1; grid-row:2; align-self:stretch; display:flex; flex-direction:column; align-items:stretch; }
+.homework-page[data-homework-view=cards] .hw-edit { grid-column:3; grid-row:1; }
+.homework-page[data-homework-view=cards] .status-check { grid-column:1; grid-row:1; }
+.homework-page[data-homework-view=cards] .hw-open h3 { -webkit-line-clamp:3; }
+.homework-page[data-homework-view=cards] .hw-card-meta { margin-top:auto; padding-top:8px; border-top:1px solid var(--line); }
+.homework-page[data-homework-view=compact] .homework-list { gap:7px; }
+.homework-page[data-homework-view=compact] .homework-list > article.hw-list-card { min-height:64px; padding:12px 14px; align-items:center; }
+.homework-page[data-homework-view=compact] .hw-open { grid-template-columns:minmax(100px,.8fr) minmax(150px,2fr) minmax(120px,1fr); align-items:center; gap:14px; }
+.homework-page[data-homework-view=compact] .hw-open h3 { font-size:.83rem; }
+.homework-page[data-homework-view=compact] .hw-card-meta { display:grid; gap:5px; }
+.homework-page[data-homework-view=compact] .status-check { margin:0; }
+.homework-page[data-homework-view=expanded] .hw-excerpt { -webkit-line-clamp:6; white-space:pre-wrap; }
+.homework-page[data-homework-view=expanded] .hw-open h3 { -webkit-line-clamp:4; }
+.hw-expanded-content { grid-column:2 / 3; min-width:0; display:grid; gap:14px; border-top:1px solid var(--line); padding-top:14px; }
+.hw-expanded-resources { display:flex; flex-wrap:wrap; gap:8px; min-width:0; }
+.hw-expanded-resources > :is(a,button) { display:inline-flex; align-items:center; gap:8px; padding:9px 11px; color:var(--accent-2); border:1px solid var(--line); border-radius:10px; font-size:.75rem; min-width:0; max-width:100%; }
+.hw-expanded-resources svg { flex:none; }.hw-expanded-resources span { overflow-wrap:anywhere; }
+.hw-expanded-note { padding:12px; background:var(--surface-2); border:1px solid var(--line); border-radius:10px; min-width:0; }
+.hw-expanded-note small { color:var(--accent-2); font-size:.7rem; }
+.hw-expanded-note p { font-size:.78rem; line-height:1.6; color:var(--text-2); margin:6px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; }
+.hw-expanded-content footer { display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap; }
+.hw-expanded-content footer button { font-size:.75rem; }
+.hw-list-card .subject-pill { white-space:normal; overflow-wrap:anywhere; min-width:0; max-width:100%; }
+.homework-page .homework-list > .hw-list-card.completed { opacity:1; }
+.homework-page .hw-list-card.completed .hw-open { opacity:.8; }
+.homework-filter-result .text-link { margin-left:10px; }
+@container homework (min-width:65rem) { .homework-page[data-homework-view=cards] .homework-list { grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); } }
+@container homework (max-width:42rem) {
+ .homework-page[data-homework-view=cards] .homework-list { grid-template-columns:1fr; }
+ .homework-page[data-homework-view=compact] .hw-open { grid-template-columns:minmax(0,1fr); gap:7px; }
+ .homework-page[data-homework-view=compact] .hw-card-meta { display:flex; flex-wrap:wrap; gap:7px; }
+ .hw-expanded-content { grid-column:1 / -1; }
+ .hw-expanded-content footer > button { flex:1 1 160px; }
+}
+@media(max-width:600px) { .homework-presentation-picker { width:100%; margin-left:0; } }

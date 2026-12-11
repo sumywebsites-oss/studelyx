@@ -1,0 +1,25 @@
+.command-search-dialog { width:min(880px,calc(100vw - 32px)); }
+.command-search-dialog .smart-search-overlay { padding:20px 24px 12px; min-width:0; }
+.command-search-dialog .search-page-form { margin:0; display:flex; align-items:center; gap:12px; }
+.command-search-dialog .search-page-form input { flex:1; min-width:0; width:100%; }
+.command-search-dialog .search-page-form .primary-button { width:auto; flex-shrink:0; font-size:.8rem; padding:10px 14px; }
+.command-search-dialog .search-page-form .primary-button::after { content:none; }
+.command-search-dialog .search-page-form > svg { flex-shrink:0; }
+.command-search-dialog .search-filter-row { display:flex; flex-wrap:wrap; gap:7px; margin:16px 0; }
+.command-search-dialog .search-filter-row button { padding:8px 11px; font-size:.75rem; }
+.command-search-dialog .search-history-panel { padding:0; margin:20px 0 0; border:0; background:transparent; }
+.command-search-dialog .search-history-panel header { flex-wrap:wrap; }
+.command-search-dialog .search-history-panel h2 { margin:0; }
+.command-search-dialog .search-history-panel li > button:first-child { padding:12px 0; }
+.command-search-dialog .search-groups { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; margin-top:18px; }
+.command-search-dialog .search-group { padding:16px; border-radius:12px; }
+.command-search-dialog .search-group > div { display:grid; grid-template-columns:minmax(0,1fr); }
+.command-search-dialog .search-group a { min-width:0; padding:10px; }
+.command-search-dialog .search-group a:hover { background:var(--accent-soft); }
+.command-search-hint { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:14px 24px; border-top:1px solid var(--line); color:var(--text-3); font-size:.72rem; }
+.command-search-hint kbd { padding:2px 5px; border:1px solid var(--line-strong); border-radius:4px; }
+@media(max-width:520px) {
+  .command-search-dialog .smart-search-overlay { padding:16px; }
+  .command-search-dialog .search-page-form { gap:8px; padding:0 8px; }
+  .command-search-hint { padding:14px 16px; }
+}

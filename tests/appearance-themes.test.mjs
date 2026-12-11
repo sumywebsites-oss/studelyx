@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { captureAppearance, logoSource, safeLogo, PIXEL_APPEARANCE } from '../src/services/appearanceThemesModel.ts';
+import { normalizeSoundSet, soundFileIds, isInterfaceTone } from '../src/services/soundSets.ts';
+const value=captureAppearance({theme:'evil',accentColor:'url(x)',surfaceColor:'url(x)',uiScale:400,cornerRadius:-2,fontFamily:'Roboto',customLogoData:'https://evil.test/logo',interfaceSoundVolume:0,interfaceSoundSet:{preset:'evil',clips:{click:{fileId:'a',name:'a.wav',duration:1},success:{fileId:'b',name:'b.wav',duration:6}}},userId:'do-not-copy',dashboardCanvas:{mode:'free'},lessonNotifications:true});
+assert.equal(value.theme,'dark');assert.equal(value.accentColor,'#6f98dc');assert.equal(value.uiScale,120);assert.equal(value.cornerRadius,4);assert.equal(value.surfaceColor,'');assert.equal(value.interfaceSoundVolume,0);assert.equal(value.customLogoData,undefined);assert.equal(value.userId,undefined);assert.equal(value.dashboardCanvas,undefined);assert.equal(value.lessonNotifications,undefined);
+assert.deepEqual(value.interfaceSoundSet,{preset:'system',clips:{click:{fileId:'a',name:'a.wav',duration:1}}});
+assert.equal(safeLogo('data:image/svg+xml;base64,AAAA'),false);assert.equal(safeLogo('data:image/png;base64,AAAA'),true);assert.equal(logoSource({appIconVariant:'../evil'}),'/studelyx-logo.png');assert.equal(logoSource(PIXEL_APPEARANCE),'/studelyx-logo.png');
+assert.deepEqual(normalizeSoundSet(null),{preset:'system',clips:{}});assert.equal(isInterfaceTone('achievement'),true);assert.equal(isInterfaceTone('__proto__'),false);
+assert.deepEqual(soundFileIds({interfaceSoundSet:value.interfaceSoundSet,savedSoundSets:[{value:{preset:'pixel',clips:{open:{fileId:'b',name:'b',duration:1}}}}],appearanceThemes:[{appearance:{interfaceSoundSet:value.interfaceSoundSet}}]}),['a','b']);
+assert.deepEqual(captureAppearance(value),value);console.log('PASS theme whitelist, normalization, safe logos, zero volume and deduplicated asset references');

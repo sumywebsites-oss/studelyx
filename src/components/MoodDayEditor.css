@@ -1,0 +1,14 @@
+.calendar-mood-control { margin:0 18px 14px; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
+.calendar-mood-control > summary { padding:11px 14px; cursor:pointer; font-size:.82rem; color:var(--text-2); }
+.calendar-mood-control[open] > summary { border-bottom:1px solid var(--line); color:var(--accent-2); }
+.mood-day-editor { padding:16px; display:grid; gap:12px; max-width:650px; }
+.mood-day-editor header { display:grid; gap:5px; }.mood-day-editor header small { color:var(--text-3); }
+.mood-day-editor fieldset { border:0; padding:0; display:grid; gap:12px; }
+.mood-day-editor legend { padding-bottom:8px; font-size:.8rem; }
+.mood-day-options { display:flex; gap:6px; flex-wrap:wrap; }
+.mood-day-options button { display:grid; justify-items:center; gap:5px; flex:1 1 65px; padding:8px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--text-2); }
+.mood-day-options button span { font-size:1.4rem; }.mood-day-options button small { font-size:.65rem; }
+.mood-day-options [aria-pressed="true"] { border-color:var(--accent); background:var(--accent-soft); color:var(--accent-2); }
+.mood-day-editor label { display:grid; gap:6px; font-size:.8rem; }.mood-day-editor textarea { width:100%; resize:vertical; }
+.mood-day-editor p { font-size:.8rem; display:flex; gap:6px; align-items:center; }
+.calendar-mood-mark { font-style:normal; font-size:.85rem; }

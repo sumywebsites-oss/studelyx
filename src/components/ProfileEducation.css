@@ -1,0 +1,27 @@
+.profile-age-fields { min-width: 0; display: grid; gap: 10px; grid-column: 1 / -1; }
+.profile-age-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.profile-age-inputs label { display: grid; gap: 8px; min-width: 0; }
+.profile-settings-form .profile-age-inputs > label { grid-column: auto !important; }
+.profile-age-inputs label > span { display: flex; align-items: center; gap: 7px; }
+.profile-age-inputs input, .profile-age-inputs select { width: 100%; min-width: 0; }
+.profile-age-fields p { display: flex; align-items: flex-start; gap: 7px; margin: 0; font-size: .84rem; color: var(--text-2); }
+.profile-age-fields p svg { flex-shrink: 0; margin-top: 3px; }
+.profile-age-fields > small { color: var(--text-3); font-size: .76rem; line-height: 1.5; }
+.profile-school-year { display: grid; gap: 12px; margin-top: 18px; padding: 16px; border: 1px solid var(--line-strong); border-radius: 16px; min-width: 0; }
+.profile-school-year > header { display: flex; align-items: center; gap: 10px; }
+.profile-school-year p { margin: 0; color: var(--text-2); font-size: .86rem; line-height: 1.5; }
+.profile-school-year button { justify-self: start; }
+.profile-school-year ol { padding-left: 22px; display: grid; gap: 8px; }
+.profile-school-year li small { display: block; color: var(--text-3); }
+.academic-mode-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 22px 0; text-align: left; }
+.academic-mode-options button { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; padding: 18px; border-radius: 16px; border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--text); cursor: pointer; text-align: left; }
+.academic-mode-options button[aria-pressed=true] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--surface-2)); }
+.academic-mode-options button:disabled { opacity: .5; cursor: not-allowed; }
+.academic-mode-options small { color: var(--text-2); line-height: 1.5; }
+.academic-repeat-note { display: flex; gap: 12px; align-items: flex-start; padding: 18px; margin: 18px 0; border: 1px solid var(--line-strong); border-radius: 14px; line-height: 1.65; }
+.academic-repeat-note svg { flex-shrink: 0; margin-top: 3px; color: var(--accent); }
+.academic-error, .academic-clear-warning { margin: 12px 0; color: var(--danger, #e78a8a); line-height: 1.6; }
+@media (max-width: 620px) {
+  .profile-age-inputs, .academic-mode-options { grid-template-columns: 1fr; }
+  .academic-mode-options button { padding: 14px; }
+}

@@ -1,0 +1,139 @@
+/* Keep the hit target stationary. Only the glyph or one of its strokes moves. */
+.schedule-picker-trigger[aria-expanded="true"] > .lucide-chevron-down,
+.bookmark-list button[aria-expanded="true"] > .lucide-chevron-down {
+  rotate: 180deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-reduce-motion="true"]) {
+    :where(button:enabled, a[href], summary):not([aria-disabled="true"], [aria-busy="true"]) {
+      --icon-emphasis: 0;
+      --icon-scale: 1;
+
+      &:focus-visible {
+        --icon-emphasis: 1;
+        --icon-scale: 1.08;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          --icon-emphasis: 1;
+          --icon-scale: 1.08;
+        }
+      }
+      &:active {
+        --icon-emphasis: 1;
+        --icon-scale: .91;
+      }
+      > svg.lucide:not(.spin, [class*="lucide-loader"]) {
+        scale: var(--icon-scale);
+        transition: scale var(--motion-fast) var(--motion-out),
+          rotate var(--motion-normal) var(--motion-out),
+          translate var(--motion-fast) var(--motion-out),
+          transform var(--motion-normal) var(--motion-out);
+      }
+      > :is(.lucide-settings, .lucide-sun) {
+        rotate: calc(var(--icon-emphasis) * 26deg);
+      }
+      > .lucide-search {
+        translate: calc(var(--icon-emphasis) * -1px) calc(var(--icon-emphasis) * -1px);
+      }
+      > .lucide-chevron-right:last-child {
+        translate: calc(var(--icon-emphasis) * 2px) 0;
+      }
+      > .lucide-library-big > path:last-child {
+        transform-origin: 18px 20px;
+        rotate: calc(var(--icon-emphasis) * 9deg);
+        transition: rotate 200ms ease-out;
+      }
+      /* Move the download arrow independently of its tray. */
+      > .lucide-download > :is(path:first-child, path:last-child) {
+        translate: 0 calc(var(--icon-emphasis) * 2px);
+        transition: translate 170ms ease-out;
+      }
+      > .lucide-chart-column > path:not(:first-child) {
+        transform-box: fill-box;
+        transform-origin: bottom;
+        scale: 1 calc(1 + var(--icon-emphasis) * .18);
+        transition: scale 200ms ease-out;
+      }
+    }
+
+    .notification-center-trigger[aria-expanded="true"] > .lucide-bell {
+      transform-origin: 50% 15%;
+      animation: studelyx-bell 360ms ease-out;
+    }
+    :is(.appearance-fold, .bell-help, .bell-day-overview) > summary > .lucide-chevron-down:last-child {
+      transition: transform 180ms var(--motion-out);
+    }
+    @supports selector(details::details-content) and (interpolate-size: allow-keywords) {
+      :is(.appearance-fold, .bell-help, .bell-day-overview)::details-content {
+        interpolate-size: allow-keywords;
+        block-size: 0;
+        opacity: 0;
+        overflow: clip;
+        transition: block-size 190ms var(--motion-out), opacity 140ms ease-out,
+          content-visibility 190ms allow-discrete;
+      }
+      :is(.appearance-fold, .bell-help, .bell-day-overview)[open]::details-content {
+        block-size: auto;
+        opacity: 1;
+      }
+    }
+    /* Show the new day as a unit. Individual lesson rows remain stable during edits. */
+    .schedule-workspace.view-day .schedule-day-sheet,
+    .schedule-picker-menu {
+      animation: studelyx-panel-in 160ms var(--motion-out);
+    }
+    .hw-list-card.hw-just-saved .status-done .lucide-check path,
+    .hw-save-feedback[data-status="done"] .lucide-check path {
+      stroke-dasharray: 28;
+      animation: studelyx-check-stroke 230ms ease-out;
+    }
+    :is(.flipbook-edge, .pdf-reader-toolbar button, .calendar-period button):enabled > .lucide-chevron-left,
+    :is(.home-studio-history, .notebook-ink-toolbar) button:enabled > .lucide-undo-2 {
+      translate: calc(-2px * var(--icon-emphasis)) 0;
+    }
+    :is(.flipbook-edge, .pdf-reader-toolbar button, .calendar-period button):enabled > .lucide-chevron-right,
+    :is(.home-studio-history, .notebook-ink-toolbar) button:enabled > .lucide-redo-2 {
+      translate: calc(2px * var(--icon-emphasis)) 0;
+    }
+    .home-studio-snap[aria-pressed="true"] > .lucide-magnet {
+      rotate: -14deg;
+    }
+    :is(.home-studio-mobile-elements, .notebook-ink-toolbar button) > .lucide-layers path {
+      transition: translate var(--motion-fast) var(--motion-out);
+    }
+    :is(.home-studio-mobile-elements[aria-pressed="true"], .notebook-ink-toolbar button[aria-expanded="true"]) > .lucide-layers {
+      & path:first-child { translate: 0 -2px; }
+      & path:last-child { translate: 0 2px; }
+    }
+    :is(.side-nav, .mobile-nav, .mobile-more-panel) a[aria-current="page"] > svg.lucide {
+      animation: studelyx-section-arrival 240ms ease-out;
+    }
+  }
+}
+
+:root[data-reduce-motion="true"] .appearance-compact-panel .appearance-fold > summary > svg:last-child {
+  transition: none;
+}
+
+@keyframes studelyx-panel-in {
+  from { opacity: .65; translate: 0 3px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes studelyx-check-stroke {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes studelyx-bell {
+  22% { rotate: 14deg; }
+  52% { rotate: -10deg; }
+  78% { rotate: 4deg; }
+  100% { rotate: 0deg; }
+}
+@keyframes studelyx-section-arrival {
+  0% { translate: 0 1px; }
+  45% { translate: 0 -2px; }
+  100% { translate: 0 0; }
+}

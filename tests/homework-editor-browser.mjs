@@ -1,0 +1,85 @@
+import assert from 'node:assert/strict'
+import {mkdir} from 'node:fs/promises'
+import {waitForData} from './browserWait.mjs'
+const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright')
+const browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH})
+const context=await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'reduce'})
+await context.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort())
+const page=await context.newPage(),errors=[],origin=process.env.STUDY_TEST_URL
+page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(25000);page.setDefaultNavigationTimeout(90000)
+await mkdir('tests/artifacts',{recursive:true})
+try{
+ await page.goto(origin,{waitUntil:'domcontentloaded'});await page.clock.setFixedTime(new Date(2026,8,9,10,0,0))
+ const fixture=await page.evaluate(async()=>{
+  const {db}=await import('/src/database/db.ts'),{createUserProfile}=await import('/src/services/setup.ts'),{useAppStore}=await import('/src/store/useAppStore.ts')
+  const uid=await createUserProfile({name:'Homework QA',grade:8,language:'uk',theme:'dark',includeBooks:true,includeSources:false})
+  await useAppStore.getState().selectUser(uid);useAppStore.getState().setDefaultUserId(uid)
+  const book=await db.books.where('userId').equals(uid).first()
+  await db.files.add({id:'hw-old-file',userId:uid,name:'old.txt',type:'text/plain',size:4,data:new Blob(['keep']),createdAt:new Date().toISOString()})
+  await db.homework.add({id:'hw-legacy',userId:uid,subjectId:book.subjectId,bookId:book.id,page:12,assignedDate:'2026-09-01',dueDate:'2026-09-05',description:'Стара класна робота. '+ 'Повний опис завдання. '.repeat(100),status:'pending',kind:'classwork',personalNote:'Не втратити цю нотатку',attachments:['hw-old-file']})
+  return {uid,bookId:book.id,subjectId:book.subjectId}
+ })
+ await page.goto(origin+'/#/homework');await page.locator('[data-homework-id=hw-legacy]').waitFor()
+ assert.equal(await page.locator('.hw-excerpt').evaluate(n=>getComputedStyle(n).webkitLineClamp),'2')
+ await page.locator('.hw-open').click();let dialog=page.getByRole('dialog')
+ assert.ok((await dialog.locator('.hw-full-text').first().innerText()).length>1000)
+ assert.ok((await dialog.getByRole('link').first().getAttribute('href')).endsWith('?page=12'))
+ await dialog.getByLabel('Облік боргу',{exact:true}).selectOption('hidden')
+ await waitForData(page,async()=>{const{db}=await import('/src/database/db.ts');return(await db.homework.get('hw-legacy')).debtDisposition==='hidden'})
+ await page.waitForFunction(()=>document.querySelector('.homework-overview [data-filter=overdue] strong')?.textContent==='0')
+ assert.equal(await page.locator('.homework-overview [data-filter=overdue] strong').innerText(),'0')
+ assert.equal(await page.locator('.homework-overview [data-filter=active] strong').innerText(),'1')
+ await dialog.getByLabel('Облік боргу',{exact:true}).selectOption('cancelled')
+ await page.waitForFunction(()=>document.querySelector('.homework-overview [data-filter=active] strong')?.textContent==='0')
+ await dialog.getByLabel('Облік боргу',{exact:true}).selectOption('')
+ await page.waitForFunction(()=>document.querySelector('.homework-overview [data-filter=overdue] strong')?.textContent==='1')
+ await dialog.getByRole('button',{name:'Редагувати',exact:true}).click()
+ let form=page.getByRole('dialog').locator('form')
+ assert.equal(await form.locator('[name=pages]').inputValue(),'12')
+ await form.locator('[name=title]').fill('Клітина — будова й функції');await form.locator('[name=pages]').fill('32–38, 42, 47–50');await form.locator('[name=paragraphs]').fill('§4–6, §9')
+ await form.locator('[name=dueDate]').fill('2026-09-10');await form.locator('[name=dueTime]').fill('08:30')
+ await form.getByRole('button',{name:'Посилання',exact:true}).click();await form.getByLabel('Назва посилання 1').fill('Відеоурок');await form.getByLabel('URL 1',{exact:true}).fill('javascript:alert(1)')
+ await form.getByRole('button',{name:'Зберегти',exact:true}).click();await form.getByRole('alert').waitFor()
+ assert.equal(await page.evaluate(async()=>{const{db}=await import('/src/database/db.ts');return(await db.homework.get('hw-legacy')).page}),12)
+ await form.getByLabel('URL 1',{exact:true}).fill('https://example.org/lesson')
+ await form.locator('input[type=file]').setInputFiles({name:'notes.txt',mimeType:'text/plain',buffer:Buffer.from('new notes')})
+ await form.getByRole('button',{name:'Зберегти',exact:true}).click()
+ await waitForData(page,async()=>{const{db}=await import('/src/database/db.ts');const h=await db.homework.get('hw-legacy');return h.pages==='32–38, 42, 47–50'&&h.attachments.length===2})
+ const updated=await page.evaluate(async()=>{const{db}=await import('/src/database/db.ts');return await db.homework.get('hw-legacy')})
+ assert.equal(updated.personalNote,'Не втратити цю нотатку');assert.equal(updated.page,32);assert.equal(updated.paragraphs,'4–6, 9');assert.equal(updated.bookId,fixture.bookId)
+ assert.ok(updated.attachments.includes('hw-old-file'))
+ await page.reload();dialog=page.getByRole('dialog');await dialog.getByRole('heading',{name:'Клітина — будова й функції',exact:true}).waitFor()
+ assert.equal(await dialog.getByRole('link',{name:/Відеоурок/}).getAttribute('href'),'https://example.org/lesson')
+ await page.screenshot({path:'tests/artifacts/homework-details-v2.png',fullPage:true})
+ await page.setViewportSize({width:390,height:844});assert.ok(await dialog.evaluate(n=>n.scrollWidth<=n.clientWidth+1))
+ await page.screenshot({path:'tests/artifacts/homework-details-mobile.png',fullPage:true})
+ await dialog.getByRole('button',{name:'Редагувати',exact:true}).click();form=page.getByRole('dialog').locator('form')
+ await form.locator('[name=title]').fill('Чернетка залишається')
+ await page.evaluate(async()=>{const{db}=await import('/src/database/db.ts');await db.homework.update('hw-legacy',{personalNote:'Змінено в іншому вікні'})})
+ await form.getByRole('button',{name:'Зберегти',exact:true}).click();await form.getByRole('alert').waitFor();assert.equal(await form.locator('[name=title]').inputValue(),'Чернетка залишається')
+ assert.equal(await page.evaluate(async()=>{const{db}=await import('/src/database/db.ts');return(await db.homework.get('hw-legacy')).personalNote}),'Змінено в іншому вікні')
+ // A failed attachment write rolls back the entire edit without leaving an orphan.
+ const atomic=await page.evaluate(async({uid})=>{
+  const{db}=await import('/src/database/db.ts'),{saveHomeworkDraft}=await import('/src/services/homeworkEditing.ts')
+  const current=await db.homework.get('hw-legacy'),before=await db.files.count(),originalAdd=db.files.add
+  let writes=0;db.files.add=async function(...args){if(++writes===2)throw new Error('quota simulated');return originalAdd.apply(this,args)}
+  let rejected=false;try{await saveHomeworkDraft(uid,{...current,title:'Should not persist',bookId:current.bookId||'',pages:current.pages||'',paragraphs:current.paragraphs||'',exercise:current.exercise||'',dueTime:current.dueTime||'',links:current.links||[]},[new File(['x'],'file.txt'),new File(['y'],'second.txt')],current)}catch{rejected=true}finally{db.files.add=originalAdd}
+  return {rejected,same:JSON.stringify(current)===JSON.stringify(await db.homework.get(current.id)),filesSame:before===await db.files.count()}
+ },fixture)
+ assert.deepEqual(atomic,{rejected:true,same:true,filesSame:true})
+ page.once('dialog',d=>d.accept());await form.getByRole('button',{name:'Скасувати',exact:true}).click()
+ await page.getByRole('dialog').getByRole('button',{name:'Закрити',exact:true}).click()
+ await page.setViewportSize({width:1440,height:1000});await page.locator('.homework-page .page-header .primary-button').click()
+ form=page.getByRole('dialog').locator('form');await form.locator('[name=description]').fill('Нове ДЗ');await form.getByRole('button',{name:'Зберегти',exact:true}).click()
+ await waitForData(page,async({uid})=>{const{db}=await import('/src/database/db.ts');return(await db.homework.where('userId').equals(uid).count())===2},fixture)
+ const roundtrip=await page.evaluate(async()=>{
+   const {db}=await import('/src/database/db.ts'),{exportFullBackup,importFullBackup}=await import('/src/services/backup.ts')
+   const before=await db.homework.get('hw-legacy'),backup=await exportFullBackup()
+   await importFullBackup(new File([JSON.stringify(backup)],'qa-backup.json',{type:'application/json'}))
+   const after=await db.homework.get('hw-legacy'),attachment=await db.files.get('hw-old-file')
+   return {same:JSON.stringify(before)===JSON.stringify(after),text:await attachment.data.text()}
+ })
+ assert.deepEqual(roundtrip,{same:true,text:'keep'})
+ assert.deepEqual(errors,[])
+ console.log('PASS Homework v2: legacy details, ranges, links, edit/reload, attachment preservation, debt exceptions, conflict draft, atomic failure and mobile')
+}catch(error){await page.screenshot({path:'tests/artifacts/homework-v2-failure.png',fullPage:true});throw error}finally{await browser.close()}

@@ -1,0 +1,41 @@
+.desktop-background-card { margin-top: 18px; padding: 18px; border: 1px solid var(--line-strong); border-radius: 15px; background: var(--bg-elevated); }
+.desktop-background-card > header, .live-activity-card > header { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; }
+.desktop-background-card h3, .live-activity-card h2 { margin: 0 0 4px; font-size: 1rem; }
+.desktop-background-card header p, .live-activity-card header p { margin: 0; color: var(--text-3); font-size: .75rem; line-height: 1.5; }
+.desktop-background-card header > svg, .live-activity-card header > svg { color: var(--accent-2); flex-shrink: 0; }
+.desktop-background-note { color: var(--text-2); font-size: .76rem; line-height: 1.7; margin: 12px 0; }
+.desktop-background-options { display: grid; }
+.desktop-background-option { position: relative; display: flex; gap: 18px; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.desktop-background-option > span { display: grid; gap: 5px; min-width: 0; }
+.desktop-background-option strong { font-size: .8rem; }
+.desktop-background-option small { font-size: .7rem; line-height: 1.6; color: var(--text-3); }
+.desktop-background-option:has(input:disabled) { opacity: .6; cursor: not-allowed; }
+.desktop-background-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.desktop-background-error { color: var(--danger); font-size: .78rem; overflow-wrap: anywhere; }
+.desktop-runtime-status { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: .74rem; }
+.desktop-runtime-status > span { display: inline-flex; align-items: center; gap: 6px; }
+.desktop-runtime-status p { flex-basis: 100%; margin: 0; color: var(--text-2); overflow-wrap: anywhere; }
+.desktop-preview-button { margin-top: 12px; }
+.tray-sandbox { padding: 20px; }
+.tray-sandbox-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.tray-window-preview { min-height: 235px; padding: 18px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; text-align: center; border: 1px dashed var(--line-strong); border-radius: 12px; }
+.tray-window-preview strong { font-size: .9rem; }
+.tray-window-preview small { color: var(--text-3); font-size: .75rem; }
+.tray-menu-preview { padding: 7px; border: 1px solid var(--line-strong); border-radius: 13px; background: var(--surface-2); }
+.tray-menu-preview header { display: flex; align-items: center; gap: 8px; padding: 10px; border-bottom: 1px solid var(--line); font-size: .8rem; }
+.tray-menu-preview header small { margin-left: auto; color: var(--warning); font-size: .6rem; }
+.tray-menu-preview button { display: flex; gap: 9px; align-items: center; width: 100%; padding: 10px; text-align: left; background: transparent; border: 0; border-radius: 7px; font: inherit; font-size: .75rem; color: var(--text); cursor: pointer; }
+.tray-menu-preview button > svg { flex-shrink: 0; }
+.tray-menu-preview button:hover { background: var(--surface-hover); }
+.tray-menu-preview button:disabled { opacity: .4; cursor: default; }
+.tray-sandbox-log { display: block; margin-top: 14px; font-size: .76rem; color: var(--text-2); line-height: 1.6; }
+.live-activity-card { padding: 20px; margin-bottom: 18px; }
+.live-activity-value { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; }
+.live-activity-value > strong { font-size: 2.8rem; font-variant-numeric: tabular-nums; line-height: 1.3; }
+.live-activity-status { display: inline-flex; align-items: center; gap: 7px; color: var(--text-3); font-size: .76rem; }
+.live-activity-status.is-live { color: var(--success); }
+.live-activity-card > p { font-size: .74rem; color: var(--text-2); line-height: 1.7; margin: 12px 0; }
+.live-activity-card > small { font-size: .7rem; color: var(--text-3); }
+@media (max-width: 620px) { .tray-sandbox-layout { grid-template-columns: minmax(0, 1fr); } .tray-sandbox { padding: 14px; } .desktop-background-card { padding: 13px; } .tray-window-preview { min-height: 165px; } }
+.tray-menu-preview button:first-of-type { margin-block: 8px; min-height: 42px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.tray-menu-preview button:last-of-type { border-top: 1px solid var(--line-strong); border-radius: 0 0 8px 8px; margin-top: 6px; }

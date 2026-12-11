@@ -1,0 +1,60 @@
+.reference-explorer { min-width: 0; color: var(--text); }
+.reference-explorer p { line-height: 1.65; overflow-wrap: anywhere; }
+.reference-note { color: var(--text-2); font-size: .79rem; margin: 14px 0; }
+.reference-panel { min-width: 0; padding: 20px; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--surface); }
+.reference-panel h3 { margin: 10px 0 16px; font-size: 1.4rem; }
+.reference-panel h4 { margin: 20px 0 6px; font-size: .92rem; }
+.reference-panel p { margin: 8px 0 16px; font-size: .87rem; color: var(--text-2); }
+.reference-eyebrow { display: block; font-size: .73rem; font-weight: 650; color: var(--accent-2); letter-spacing: .02em; }
+.reference-explorer a { display: inline-flex; align-items: center; gap: 6px; color: var(--accent-2); font-size: .8rem; }
+.reference-explorer label { display: grid; gap: 8px; min-width: 0; font-size: .78rem; color: var(--text-2); }
+.reference-explorer select, .reference-explorer input { width: 100%; min-width: 0; padding: 11px 12px; border: 1px solid var(--line-strong); border-radius: 10px; color: var(--text); background: var(--bg-elevated); font: inherit; }
+.reference-explorer :is(button, input, select, summary, a):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.reference-switch { display: flex; gap: 6px; flex-wrap: wrap; }
+.reference-switch button { min-height: 40px; padding: 9px 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--bg-elevated); color: var(--text-2); font: inherit; font-size: .78rem; cursor: pointer; }
+.reference-switch button:hover { border-color: var(--accent); }
+.reference-switch button[aria-pressed="true"] { background: var(--accent-soft); color: var(--text); border-color: var(--accent); }
+.number-inputs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; }
+.number-inputs input { font-variant-numeric: tabular-nums; font-family: ui-monospace, monospace; }
+.reference-error { color: var(--danger, #db6575); }
+.number-results { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+.number-results output { display: block; font-size: clamp(1rem, 2.2vw, 1.6rem); font-family: ui-monospace, monospace; overflow-wrap: anywhere; line-height: 1.6; margin-top: 9px; }
+.number-explanation { grid-column: 1 / -1; }
+.number-explanation summary { cursor: pointer; font-weight: 650; font-size: .9rem; }
+.number-place-values { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; max-height: 230px; overflow-y: auto; padding: 6px 2px; }
+.number-place-values > span { display: block; padding: 8px 11px; background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 8px; font: .8rem/1.7 ui-monospace, monospace; overflow-wrap: anywhere; max-width: 100%; }
+.number-total { overflow-wrap: anywhere; font-family: ui-monospace, monospace; }
+.currency-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 15px; }
+.currency-toolbar label { flex: 1; max-width: 370px; }
+.currency-heading { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin: 25px 0 15px; }
+.currency-heading h3 { margin: 7px 0; font-size: 1.8rem; }
+.currency-heading p { color: var(--text-2); margin: 0; font-size: .78rem; }
+.banknote-figure { margin: 0; display: grid; place-items: center; min-height: 200px; padding: clamp(12px, 3vw, 32px); border: 1px solid var(--line-strong); border-radius: 18px; background: var(--bg-elevated); }
+.banknote-figure img { display: block; max-width: 100%; width: 820px; height: auto; object-fit: contain; border-radius: 2px; }
+.banknote-figure figcaption { font-size: .7rem; color: var(--text-2); margin-top: 16px; text-align: center; }
+.banknote-figure > p { font-size: .8rem; color: var(--text-2); }
+.banknote-unavailable { display: grid; justify-items: center; gap: 12px; text-align: center; max-width: 420px; padding: 18px 0; color: var(--text-2); }
+.banknote-unavailable p { margin: 0; font-size: .8rem; }
+.currency-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+.currency-facts h4 { margin: 8px 0 0; overflow-wrap: anywhere; }
+.atlas-capital-time { display: grid; gap: 14px; margin: 16px 0; padding: 17px 20px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--surface); overflow-wrap: anywhere; }
+.atlas-clock-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap: 12px 24px; }
+.atlas-clock-title { display: flex; align-items: center; gap: 6px; font-size: .8rem; }
+.atlas-clock-title svg { color: var(--accent-2); flex-shrink: 0; }
+.atlas-capital-time small, .atlas-capital-time span { display: block; color: var(--text-2); font-size: .72rem; }
+.atlas-capital-time strong, .atlas-device-clock time { display: block; margin: 5px 0; font-size: 1.7rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.atlas-capital-time .atlas-clock-difference { color: var(--accent-2); margin-top: 4px; }
+.atlas-capital-time p { color: var(--text-2); font-size: .76rem; margin: 0; }
+.atlas-cities > p { font-weight: 650; color: var(--text); }
+.atlas-cities ul { list-style: none; margin: 4px 0 0; padding: 0; }
+.atlas-cities li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; padding: 8px 0; border-top: 1px solid var(--line-strong); }
+.atlas-cities b { font-size: .84rem; }
+.atlas-city-clock { text-align: end; }
+.atlas-city-clock time { font-weight: 650; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  .reference-panel { padding: 15px; }
+  .number-inputs, .currency-facts, .number-results { grid-template-columns: 1fr; }
+  .currency-toolbar label { flex-basis: 100%; max-width: none; }
+  .banknote-figure { min-height: 145px; }
+}
+@media print { .banknote-figure { display: none; } }

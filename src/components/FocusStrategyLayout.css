@@ -1,0 +1,7 @@
+@container strategy (max-width:800px) {
+ .strategy-workspace { grid-template-columns:minmax(0,1fr); }
+ .strategy-province-panel { contain:none; max-height:430px; border-top:1px solid var(--line); }
+ .strategy-province-panel ol { grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); }
+ .strategy-heading { padding:18px; align-items:start; }
+ .strategy-heading h2 { font-size:1.2rem; }
+}

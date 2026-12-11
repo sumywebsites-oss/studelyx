@@ -1,0 +1,80 @@
+.web-admin { max-width: 1240px; margin: auto; padding: clamp(16px, 4vw, 48px); min-height: 100dvh; }
+body:has(.web-admin), #root:has(.web-admin) { overflow: auto; height: auto; }
+.web-admin > header, .web-admin > header strong { display: flex; align-items: center; gap: 10px; }
+.web-admin > header { justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+.admin-access { max-width: 420px; margin: 10vh auto; padding: clamp(20px, 4vw, 36px); }
+.admin-access h1 { margin: 0 0 20px; font-size: 1.45rem; }
+.admin-access form, .admin-access label { display: grid; gap: 8px; }
+.admin-access form { gap: 16px; }
+
+body:has(.admin-workspace), #root:has(.admin-workspace) { height: auto; overflow: auto; }
+.admin-workspace {
+  --bg: #1c1e23; --surface: #24272d; --surface-solid: #24272d; --surface-2: #2a2d34;
+  --surface-3: #343840; --text: #f0f1f4; --text-2: #c2c6cd; --text-3: #a4a9b2;
+  --line: #383c44; --accent: #8cadde; --accent-2: #acc9f4;
+  display: grid; grid-template-columns: clamp(214px, 19vw, 274px) minmax(0, 1fr);
+  min-height: 100dvh; background: var(--bg); color: var(--text);
+}
+.aw-rail { position: sticky; top: 0; align-self: start; height: 100dvh; display: flex; flex-direction: column; background: #17191d; border-right: 1px solid var(--line); }
+.aw-brand { min-height: 76px; padding: 16px 21px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); font-size: 1.12rem; }
+.aw-brand > span:last-child { color: var(--text-3); font-weight: 400; }
+.aw-brand-icon, .aw-record-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; color: var(--accent-2); background: #2a3547; flex: none; }
+.aw-navigation { min-height: 0; flex: 1; display: flex; flex-direction: column; }
+.aw-navigation nav { overflow: auto; padding: 8px 10px 20px; flex: 1; }
+.aw-group h2 { color: var(--text-3); margin: 21px 10px 8px; font-size: .76rem; font-weight: 550; }
+.aw-group a, .aw-exit, .aw-menu { display: flex; align-items: center; gap: 10px; padding: 10px 12px; font-size: .9rem; line-height: 1.2; color: var(--text-2); }
+.aw-group a { border-radius: 8px; text-decoration: none; margin: 2px 0; }
+.aw-group a:hover, .aw-exit:hover { background: #272a31; color: var(--text); }
+.aw-group a[aria-current=page] { background: #303a4a; color: #e4edfc; }
+.aw-exit { background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 18px 22px; cursor: pointer; }
+.aw-menu { display: none; }
+.aw-main { min-width: 0; }
+.aw-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 19px clamp(16px,3vw,45px); border-bottom: 1px solid var(--line); }
+.aw-context { font-size: .77rem; color: var(--text-3); }
+.aw-header h1 { margin: 3px 0 0; font-size: clamp(1.4rem,2.2vw,2rem); line-height: 1.15; }
+.aw-header h1:focus { outline: none; }
+.aw-body { display: grid; align-content: start; gap: 16px; padding: 20px clamp(14px,3vw,45px) 48px; min-width: 0; }
+.aw-body > * { min-width: 0; }
+.aw-list { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.aw-tools, .aw-filters, .aw-list footer { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 14px 16px; }
+.aw-tools select { width: auto; }
+.aw-search { display: flex; align-items: center; gap: 8px; padding: 0 10px; width: min(100%,340px); border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text-3); }
+.aw-search:focus-within { border-color: var(--accent); }
+.aw-search input { padding: 8px 0; min-width: 0; width: 100%; border: 0; border-radius: 0; background: transparent; color: var(--text); outline: none; box-shadow: none; }
+.aw-filters { padding-block: 0; gap: 6px 16px; }
+.aw-filters button { padding: 9px 0; background: none; color: var(--text-3); border: 0; border-bottom: 2px solid transparent; border-radius: 0; font-size: .85rem; cursor: pointer; }
+.aw-filters button[aria-pressed=true] { color: var(--text); border-color: var(--accent); }
+.aw-filters button span { padding-inline: 5px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.aw-table-wrap { overflow-x: auto; }
+.aw-list table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.aw-list th, .aw-list td { text-align: start; border-top: 1px solid var(--line); padding: 12px 16px; }
+.aw-list th { color: var(--text-3); background: #202227; font-size: .78rem; font-weight: 500; }
+.aw-list tbody tr:hover { background: var(--surface-2); }
+.aw-list td strong, .aw-list td small { display: block; overflow-wrap: anywhere; }
+.aw-list td small, .aw-list footer { font-size: .78rem; color: var(--text-3); }
+.aw-list td:first-child { min-width: 165px; }
+.aw-title, .aw-actions { display: flex; align-items: center; gap: 8px; }
+.aw-record-icon img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.aw-actions { gap: 3px; }
+.aw-icon { border: 1px solid transparent; border-radius: 6px; width: 32px; height: 32px; display: grid; place-items: center; color: var(--text-2); background: transparent; cursor: pointer; }
+.aw-icon:hover { background: var(--surface-3); border-color: var(--line); }
+.aw-status { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: .82rem; }
+.aw-status:before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #9299a5; }
+.aw-published:before { background: #69c8a0; }
+.aw-draft:before { background: #e7b56f; }
+.aw-list > p { margin: 0; padding: 25px 16px; color: var(--text-2); }
+.aw-list footer { border-top: 1px solid var(--line); }
+@media (max-width: 790px) {
+  .admin-workspace { display: block; }
+  .aw-rail { height: auto; position: static; border-right: 0; border-bottom: 1px solid var(--line); }
+  .aw-brand { min-height: 0; border: 0; padding-block: 10px; }
+  .aw-menu { display: flex; align-self: stretch; background: transparent; border: 0; border-top: 1px solid var(--line); padding: 12px 20px; }
+  .aw-menu svg:last-child { margin-inline-start: auto; }
+  .aw-navigation { display: none; }
+  .aw-navigation.is-open { display: flex; }
+  .aw-group h2 { margin-top: 12px; }
+  .aw-header { flex-wrap: wrap; }
+  .aw-group a { padding: 11px 12px; }
+  .aw-tools,.aw-filters { padding-inline: 10px; }
+  .aw-list td,.aw-list th { padding-inline: 10px; }
+}

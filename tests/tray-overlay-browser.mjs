@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict'
+import {readFile,mkdir} from 'node:fs/promises'
+const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright'),browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH}),context=await browser.newContext({viewport:{width:348,height:660}}),page=await context.newPage()
+const items=JSON.parse(await readFile('electron/tray-menu.json','utf8')),assets=Object.fromEntries(await Promise.all(['tray.html','tray.css','tray.js'].map(async name=>[name,await readFile('electron/'+name,'utf8')])))
+await context.route('**/*',route=>{const name=new URL(route.request().url()).pathname.slice(1);return assets[name]?route.fulfill({body:assets[name],contentType:name.endsWith('.css')?'text/css':name.endsWith('.js')?'text/javascript':'text/html'}):route.abort()})
+try{
+ await page.addInitScript(items=>{const now=Date.now();window.qa={state:{items,language:'ru',profileReady:true,canSync:false,syncStatus:{phase:'idle'},paused:false,startupSupported:false,startAtLogin:false,palette:{bg:'#101921',surface:'#263443',text:'#ffffff',muted:'#aabbcc',accent:'#22dd55',line:'#445566'},lesson:{phase:'lesson',title:'Алгебра',start:now-600000,end:now+1800000,updatedAt:now}},calls:[]};window.tray={state:async()=>qa.state,onState:cb=>qa.update=cb,action:async id=>qa.calls.push(id),search:async query=>qa.calls.push({query})}},items)
+ await page.goto('http://qa.local/tray.html');await page.locator('#countdown').waitFor();assert.match(await page.locator('#countdown').innerText(),/^(29:5\d|30:00)$/);assert.equal(await page.locator('#lesson-title').innerText(),'Алгебра');assert.equal(await page.locator('#overlay-tools').isVisible(),false)
+ await page.getByRole('button',{name:'Оверлей · отсчёт и поиск'}).click();assert.deepEqual(await page.evaluate(()=>qa.calls),['overlay'])
+ await page.evaluate(()=>qa.update({...qa.state,overlay:true}));await page.setViewportSize({width:380,height:550});await page.getByLabel('Поиск в Google').fill('формула площади круга');await page.getByRole('button',{name:'Найти',exact:true}).click();assert.deepEqual((await page.evaluate(()=>qa.calls)).at(-1),{query:'формула площади круга'})
+ assert.equal(await page.locator('#actions button').count(),3);assert.match(await page.locator('#lens-status').innerText(),/Windows/);assert.equal(await page.locator('#lens-open').isEnabled(),false)
+ await page.evaluate(()=>qa.update({...qa.state,overlay:true,lensSupported:true}));await page.getByRole('button',{name:'Открыть Lens',exact:true}).click();assert.equal((await page.evaluate(()=>qa.calls)).at(-1),'lens');assert.match(await page.locator('#lens-status').innerText(),/Lens Beta/)
+ await mkdir('tests/artifacts',{recursive:true});await page.screenshot({path:'tests/artifacts/tray-overlay-preview.png'})
+ await page.evaluate(()=>qa.update({...qa.state,overlay:true,profileReady:false}));assert.equal(await page.locator('#lesson-card').isVisible(),false);assert.equal(await page.locator('#countdown').innerText(),'');assert.equal(await page.getByLabel('Поиск в Google').inputValue(),'');assert.equal(await page.getByRole('button',{name:'Найти',exact:true}).isEnabled(),false)
+ console.log('PASS tray countdown, overlay view, explicit text search, no automatic search, lock clears content')
+}finally{await browser.close()}

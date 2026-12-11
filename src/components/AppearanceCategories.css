@@ -1,0 +1,10 @@
+.study-color-popover .appearance-popover-tabs.appearance-category-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0;margin-bottom:18px;border:0;background:transparent}
+.appearance-popover-tabs.appearance-category-cards>button{min-width:0;min-height:72px;display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:14px;text-align:left;white-space:normal;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--text)}
+.appearance-popover-tabs.appearance-category-cards>button.active{border-color:var(--accent);background:var(--accent-soft)}
+.appearance-category-cards button>svg{flex-shrink:0;width:21px;height:21px;color:var(--accent)}
+.appearance-category-cards button>span{display:grid;gap:5px;min-width:0}
+.appearance-category-cards strong{font-size:.85rem}
+.appearance-category-cards small{font-size:.72rem;line-height:1.4;color:var(--text-2);font-weight:400}
+.appearance-navigation-block>summary{cursor:pointer;font-size:.9rem;font-weight:650;padding:12px 0}
+.appearance-navigation-block[open]>summary{margin-bottom:12px;border-bottom:1px solid var(--line)}
+@media(max-width:580px){.study-color-popover .appearance-popover-tabs.appearance-category-cards{grid-template-columns:1fr}.appearance-popover-tabs.appearance-category-cards>button{min-height:60px;padding:10px 12px}}

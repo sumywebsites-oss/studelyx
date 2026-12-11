@@ -1,0 +1,12 @@
+[
+  { "id": "open", "uk": "Відкрити Studelyx", "ru": "Открыть Studelyx", "en": "Open Studelyx" },
+  { "id": "overlay", "uk": "Оверлей Studelyx", "ru": "Оверлей Studelyx", "en": "Studelyx overlay" },
+  { "id": "schedule", "path": "/schedule", "uk": "Розклад", "ru": "Расписание", "en": "Schedule" },
+  { "id": "homework", "path": "/homework", "uk": "Домашні завдання", "ru": "Домашние задания", "en": "Homework" },
+  { "id": "sync", "uk": "Синхронізувати зараз", "ru": "Синхронизировать сейчас", "en": "Sync now" },
+  { "id": "mute", "uk": "Не турбувати 30 хвилин", "ru": "Не беспокоить 30 минут", "en": "Pause notifications for 30 minutes", "resumeUk": "Відновити сповіщення", "resumeRu": "Возобновить уведомления", "resumeEn": "Resume notifications" },
+  { "id": "updates", "uk": "Перевірити оновлення", "ru": "Проверить обновления", "en": "Check for updates" },
+  { "id": "startup", "uk": "Запускати разом із Windows", "ru": "Запускать вместе с Windows", "en": "Start with Windows" },
+  { "id": "settings", "path": "/settings?section=about", "uk": "Налаштування фонового режиму", "ru": "Настройки фонового режима", "en": "Background settings" },
+  { "id": "quit", "uk": "Повністю вийти", "ru": "Полностью выйти", "en": "Quit completely" }
+]

@@ -1,0 +1,204 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function socialService() { return request.auth != null && request.auth.uid == '__studelyx_social_v1' && request.auth.token.get('email', '') == 'social-service-v1@studelyx.invalid' && request.auth.token.firebase.sign_in_provider == 'password'; }
+    // Strict source of truth. The rollout tool temporarily changes only this
+    // helper so installed 1.0.4_1 clients keep publishing during migration.
+    function legacySocialClient() { return false; }
+    function signedIn() { return request.auth != null && !socialService() && request.auth.token.firebase.sign_in_provider != 'anonymous'; }
+    function activeSpace(spaceId) { return exists(/databases/$(database)/documents/spaces/$(spaceId)) && get(/databases/$(database)/documents/spaces/$(spaceId)).data.get('deletedAt', null) == null; }
+    function member(spaceId) { return signedIn() && activeSpace(spaceId) && exists(/databases/$(database)/documents/spaces/$(spaceId)/members/$(request.auth.uid)); }
+    function owner(spaceId) { return member(spaceId) && get(/databases/$(database)/documents/spaces/$(spaceId)).data.ownerId == request.auth.uid; }
+    function teacher(spaceId) { return member(spaceId) && get(/databases/$(database)/documents/spaces/$(spaceId)/members/$(request.auth.uid)).data.role in ['owner', 'teacher']; }
+    function ownerAccount() { return signedIn() && request.auth.token.email_verified == true && request.auth.token.email == 'sumywebsites@gmail.com'; }
+    function restricted(uid, kind) {
+      return exists(/databases/$(database)/documents/moderationStates/$(uid))
+        && kind in get(/databases/$(database)/documents/moderationStates/$(uid)).data
+        && get(/databases/$(database)/documents/moderationStates/$(uid)).data[kind].until > request.time;
+    }
+    function socialAllowed() { return signedIn() && !restricted(request.auth.uid, 'social'); }
+    function postingAllowed() { return socialAllowed() && !restricted(request.auth.uid, 'posting'); }
+    function blockedBy(a, b) {
+      return exists(/databases/$(database)/documents/socialBlocks/$(a))
+        && b in get(/databases/$(database)/documents/socialBlocks/$(a)).data.uids;
+    }
+    function interact(uid) { return socialAllowed() && !restricted(uid, 'social') && !blockedBy(uid, request.auth.uid) && !blockedBy(request.auth.uid, uid); }
+    function registeredUsername(uid) {
+      return request.resource.data.username == '' || (
+        request.resource.data.username is string
+        && exists(/databases/$(database)/documents/usernames/$(request.resource.data.username))
+        && get(/databases/$(database)/documents/usernames/$(request.resource.data.username)).data.uid == uid
+      );
+    }
+    function appAdmin() {
+      return ownerAccount() || (signedIn()
+        && exists(/databases/$(database)/documents/publicProfiles/$(request.auth.uid))
+        && get(/databases/$(database)/documents/publicProfiles/$(request.auth.uid)).data.role in ['owner', 'admin']);
+    }
+    function canViewPublicProfile(uid) {
+      let profile = get(/databases/$(database)/documents/publicProfiles/$(uid)).data;
+      return signedIn() && (
+        request.auth.uid == uid
+        || appAdmin()
+        || (!restricted(uid, 'social') && !restricted(uid, 'profile')
+          && !blockedBy(uid, request.auth.uid) && !blockedBy(request.auth.uid, uid)
+          && ((profile.publicProfile == true && profile.get('profileVisibility', 'everyone') == 'everyone')
+            || (profile.get('profileVisibility', 'nobody') == 'friends' && request.auth.uid in profile.get('confirmedFriendIds', []))))
+      );
+    }
+
+    match /publicProfiles/{uid} {
+      // Public reads use a callable projection. Firestore cannot hide individual
+      // statistics/presence fields within a readable document.
+      allow read: if socialService() || (signedIn() && (request.auth.uid == uid || appAdmin()));
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.uid == uid && registeredUsername(uid)
+        && request.resource.data.get('confirmedFriendIds', []).size() == 0
+        && (request.resource.data.role == 'user' || (ownerAccount() && request.resource.data.role == 'owner'));
+      allow update: if (socialService() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['username', 'confirmedFriendIds'])) || signedIn() && (
+        (request.auth.uid == uid
+          && request.resource.data.uid == resource.data.uid
+          && request.resource.data.role == resource.data.role
+          && request.resource.data.get('confirmedFriendIds', []) == resource.data.get('confirmedFriendIds', [])
+          && (request.resource.data.username == resource.data.username || registeredUsername(uid)))
+        || (ownerAccount() && request.resource.data.role in ['user', 'admin', 'owner'] && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'updatedAt']))
+      );
+      allow delete: if signedIn() && (request.auth.uid == uid || ownerAccount());
+
+      match /comments/{commentId} {
+        allow read: if socialService() || canViewPublicProfile(uid);
+        // Creation goes through the free Worker so restrictions, privacy and
+        // the 90-day social audit entry are committed atomically.
+        allow create: if socialService() || (legacySocialClient()
+          && postingAllowed() && interact(uid) && canViewPublicProfile(uid)
+          && request.resource.data.authorUid == request.auth.uid
+          && request.resource.data.profileUid == uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 500
+          && (
+            !('commentVisibility' in get(/databases/$(database)/documents/publicProfiles/$(uid)).data)
+            || get(/databases/$(database)/documents/publicProfiles/$(uid)).data.commentVisibility == 'everyone'
+            || (get(/databases/$(database)/documents/publicProfiles/$(uid)).data.commentVisibility == 'friends'
+              && request.auth.uid in get(/databases/$(database)/documents/publicProfiles/$(uid)).data.get('confirmedFriendIds', []))
+          ));
+        allow update: if false;
+        allow delete: if socialService() || (signedIn() && (resource.data.authorUid == request.auth.uid || request.auth.uid == uid || appAdmin()));
+      }
+
+      match /posts/{postId} {
+        allow read: if socialService() || canViewPublicProfile(uid);
+        allow create: if socialService() || (legacySocialClient() && postingAllowed()
+          && request.auth.uid == uid
+          && request.resource.data.profileUid == uid
+          && request.resource.data.authorUid == uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() <= 2000);
+        allow update: if false;
+        allow delete: if socialService() || (signedIn() && (request.auth.uid == uid || appAdmin()));
+      }
+
+      match /reputation/{giverUid} {
+        allow read: if canViewPublicProfile(uid);
+        allow create: if interact(uid) && canViewPublicProfile(uid)
+          && request.auth.uid == giverUid
+          && request.auth.uid != uid
+          && request.resource.data.giverUid == giverUid
+          && (
+            !('reputationVisibility' in get(/databases/$(database)/documents/publicProfiles/$(uid)).data)
+            || get(/databases/$(database)/documents/publicProfiles/$(uid)).data.reputationVisibility == 'everyone'
+            || (get(/databases/$(database)/documents/publicProfiles/$(uid)).data.reputationVisibility == 'friends'
+              && request.auth.uid in get(/databases/$(database)/documents/publicProfiles/$(uid)).data.get('confirmedFriendIds', []))
+          );
+        allow update: if false;
+        allow delete: if signedIn() && (request.auth.uid == giverUid || request.auth.uid == uid || appAdmin());
+      }
+    }
+
+
+    // The Worker uses a dedicated Firebase ID token, never an IAM admin token.
+    // Its credential is restricted by these rules; no users/learning access.
+    match /usernames/{id} { allow read, write: if socialService(); }
+    match /usernameClaims/{id} { allow read, write: if socialService(); }
+    match /friendRequests/{id} { allow read, write: if socialService(); }
+    match /socialBlocks/{id} { allow read, write: if socialService(); }
+    match /moderationStates/{id} { allow read, write: if socialService(); }
+    match /moderationEvents/{id} { allow read, write: if socialService(); }
+    match /socialAudit/{id} { allow read, write: if socialService(); }
+    match /socialTrash/{id} { allow read, write: if socialService(); }
+    match /socialReports/{id} { allow read, write: if socialService(); }
+    match /appContent/{contentId} {
+      allow read: if socialService() || resource.data.status == 'published' || appAdmin();
+      allow create, update, delete: if socialService() || appAdmin();
+
+      match /reactions/{uid} {
+        allow read: if socialService() || get(/databases/$(database)/documents/appContent/$(contentId)).data.status == 'published' || appAdmin();
+        allow create, update, delete: if socialService() || (signedIn()
+          && request.auth.uid == uid
+          && get(/databases/$(database)/documents/appContent/$(contentId)).data.status == 'published');
+      }
+
+      match /comments/{commentId} {
+        allow read: if socialService() || get(/databases/$(database)/documents/appContent/$(contentId)).data.status == 'published' || appAdmin();
+        allow create: if socialService() || (legacySocialClient() && signedIn()
+          && request.resource.data.userId == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 500
+          && get(/databases/$(database)/documents/appContent/$(contentId)).data.status == 'published');
+        allow update: if false;
+        allow delete: if socialService() || (signedIn() && (resource.data.userId == request.auth.uid || appAdmin()));
+      }
+    }
+
+    match /supportReports/{reportId} {
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.title is string
+        && request.resource.data.description is string;
+      allow read, delete: if socialService() || appAdmin();
+      allow update: if socialService();
+    }
+
+    match /users/{uid}/{document=**} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
+    match /spaceInvites/{code} {
+      allow read: if socialService() || signedIn();
+      allow create: if socialService() || (signedIn() && request.resource.data.ownerId == request.auth.uid);
+      allow update, delete: if socialService() || (signedIn() && resource.data.ownerId == request.auth.uid);
+    }
+
+    match /spaces/{spaceId} {
+      allow get: if socialService() || signedIn();
+      allow list: if socialService() || (signedIn() && request.auth.uid in resource.data.memberIds);
+      allow create: if socialService() || (signedIn() && request.resource.data.ownerId == request.auth.uid && request.resource.data.memberIds == [request.auth.uid]);
+      allow update: if socialService() || owner(spaceId) || (signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberIds', 'memberCount'])
+        && (
+          (!(request.auth.uid in resource.data.memberIds)
+            && request.auth.uid in request.resource.data.memberIds
+            && request.resource.data.memberIds.size() == resource.data.memberIds.size() + 1)
+          ||
+          (request.auth.uid in resource.data.memberIds
+            && !(request.auth.uid in request.resource.data.memberIds)
+            && request.resource.data.memberIds.size() == resource.data.memberIds.size() - 1)
+        ));
+      allow delete: if socialService() || owner(spaceId);
+
+      match /members/{uid} {
+        allow read: if socialService() || member(spaceId);
+        allow create: if socialService() || (signedIn() && request.auth.uid == uid && request.auth.uid in get(/databases/$(database)/documents/spaces/$(spaceId)).data.memberIds);
+        allow update: if socialService() || owner(spaceId) || (request.auth.uid == uid && request.resource.data.role == resource.data.role);
+        allow delete: if socialService() || owner(spaceId) || request.auth.uid == uid;
+      }
+
+      match /news/{newsId} {
+        allow read: if socialService() || member(spaceId);
+        allow create: if socialService() || teacher(spaceId);
+        allow update, delete: if socialService() || teacher(spaceId);
+      }
+    }
+  }
+}

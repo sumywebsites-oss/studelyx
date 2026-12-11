@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli'
 
 const config: CapacitorConfig = {
   appId: 'ua.study8.app',
-  appName: 'StudyFlow',
+  appName: 'Studelyx',
   webDir: 'dist',
   backgroundColor: '#172134',
   loggingBehavior: 'debug',

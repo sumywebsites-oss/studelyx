@@ -1,17 +1,16 @@
 @echo off
-title StudyFlow Android Builder
-set "JAVA_HOME=C:\Program Files\Android\Android Studio\jbr"
-set "ANDROID_HOME=C:\Users\danyk\AppData\Local\Android\Sdk"
+setlocal
+title Studelyx Android Builder
 cd /d "%~dp0"
-call npm run build:android
+if not defined JAVA_HOME if exist "%ProgramFiles%\Android\Android Studio\jbr" set "JAVA_HOME=%ProgramFiles%\Android\Android Studio\jbr"
+if not defined ANDROID_HOME if exist "%LOCALAPPDATA%\Android\Sdk" set "ANDROID_HOME=%LOCALAPPDATA%\Android\Sdk"
+call npm run android:apk
 if errorlevel 1 goto failed
-cd android
-call gradlew.bat assembleDebug
+set "APK_NAME=Studelyx-1.0-Beta-debug.apk"
+copy /Y "android\app\build\outputs\apk\debug\app-debug.apk" "%APK_NAME%" >nul
 if errorlevel 1 goto failed
-cd ..
-copy /Y "android\app\build\outputs\apk\debug\app-debug.apk" "StudyFlow-1.4-full-with-books.apk" >nul
 echo.
-echo APK ready: %CD%\StudyFlow-1.4-full-with-books.apk
+echo APK ready: "%CD%\%APK_NAME%"
 pause
 exit /b 0
 :failed

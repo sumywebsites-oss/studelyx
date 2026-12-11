@@ -1,0 +1,1 @@
+.lens-launcher{position:relative;display:inline-flex;flex:none}.lens-launcher-error{position:absolute;right:0;top:calc(100% + 8px);z-index:80;width:min(270px,80vw);padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg-elevated);color:var(--text);box-shadow:0 8px 24px #0003;font-size:13px;line-height:1.5}.lens-launcher button[aria-busy=true]{opacity:.55}

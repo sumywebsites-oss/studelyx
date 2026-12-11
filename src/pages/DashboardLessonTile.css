@@ -1,0 +1,75 @@
+/* Height containment belongs to the saved-size wrapper; the card itself may
+   still grow in the standard dashboard and in the mobile, single-column view. */
+.dashboard-page .dashboard-freeform-item .current-card--bounded {
+  height:100%; min-height:0; scrollbar-width:thin;
+}
+.current-card--bounded .current-topline { flex-wrap:nowrap; }
+.current-card--bounded .live-dot { flex:none; }
+.current-card--bounded .current-status-text { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.current-card--bounded .current-card-controls { flex:none; }
+
+@container lesson-tile (max-height:440px) or (max-width:420px) {
+  .dashboard-page .dashboard-freeform-item .current-card--bounded { display:flex; flex-direction:column; padding:14px; }
+  .dashboard-page .dashboard-freeform-item .current-card--bounded .current-topline { min-height:30px; gap:7px; font-size:.63rem; letter-spacing:.02em; }
+  .current-card--bounded .current-card-controls .secondary-button > span { display:none; }
+  .dashboard-page .current-card--bounded .current-card-controls > button { width:30px; height:30px; min-height:30px; padding:0; justify-content:center; }
+  .dashboard-page .dashboard-freeform-item .current-card--bounded .current-body {
+    display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto auto 1fr; align-items:center;
+    flex:1; gap:8px; margin-top:10px;
+  }
+  .dashboard-page .dashboard-freeform-item .current-card--bounded .current-body > div:first-child { display:contents; }
+  .dashboard-page .dashboard-freeform-item .current-card--bounded .current-body h2 { grid-column:1 / -1; margin:0; font-size:clamp(1rem,7cqi,1.4rem); line-height:1.2; }
+  .current-card--bounded .current-lesson-title-button { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; max-width:100%; }
+  .dashboard-page .dashboard-freeform-item .current-card--bounded .current-body p { grid-column:1; grid-row:2; margin:0; font-size:.72rem; line-height:1.3; }
+  .dashboard-page .dashboard-freeform-item .current-card--bounded .current-lesson-meta { display:none; }
+  .dashboard-page .current-card--bounded .current-join-actions { grid-row:2; grid-column:2; margin:0; }
+  .dashboard-page .current-card--bounded .current-lesson-join { padding:7px 9px; min-height:30px; font-size:.7rem; gap:5px; }
+  .dashboard-page .dashboard-freeform-item .current-card--bounded .current-body > :is(.lesson-clock,.lesson-countdown) { grid-column:1 / -1; grid-row:3; width:100%; align-self:end; }
+  .dashboard-page .dashboard-freeform-item .current-card--bounded .lesson-clock-digits { display:flex; flex-wrap:nowrap; gap:6px; }
+  .dashboard-page .dashboard-freeform-item .current-card--bounded .current-body .lesson-countdown { flex:1 1 0; width:auto; min-width:0; padding:8px 10px; gap:3px 8px; }
+  .dashboard-page .dashboard-freeform-item .current-card--bounded .lesson-countdown strong { font-size:clamp(1.2rem,9cqi,2rem); line-height:1.1; }
+  .dashboard-page .dashboard-freeform-item .current-card--bounded .lesson-countdown > svg { width:18px; height:18px; }
+  .dashboard-page .dashboard-freeform-item .current-card--bounded .lesson-countdown .countdown-caption { margin:0; font-size:.64rem; line-height:1.2; }
+  .dashboard-page .dashboard-freeform-item .current-card--bounded .lesson-clock-digits:has(> :nth-child(2)) .lesson-countdown { grid-template-columns:1fr; text-align:center; padding:8px 4px; }
+  .dashboard-page .dashboard-freeform-item .current-card--bounded .lesson-clock-digits:has(> :nth-child(2)) .lesson-countdown > svg { display:none; }
+  .dashboard-page .dashboard-freeform-item .current-card--bounded .lesson-clock-digits:has(> :nth-child(2)) .lesson-countdown strong { font-size:clamp(.95rem,7cqi,1.5rem); }
+  .dashboard-page .dashboard-freeform-item .current-card--bounded .lesson-clock-progress { height:6px; margin-top:8px; }
+  .dashboard-page .dashboard-freeform-item .current-card--bounded .next-lesson { flex-wrap:nowrap; gap:6px; margin-top:10px; padding-top:8px; font-size:.65rem; }
+  .current-card--bounded .next-lesson strong { min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  .current-card--bounded .next-lesson :is(span,small,svg) { flex:none; }
+  .dashboard-page .dashboard-freeform-item .current-card--bounded > :is(.current-meal,.lesson-overtime) { display:none; }
+  /* The signal stays accessible, while its visible text uses the status row.
+     No extra row appears/disappears when the animated bell rings. */
+  .current-card--bounded > .lesson-bell-message { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); border:0; }
+  .dashboard-page .current-card--bounded .weekend-rest { margin-top:10px; }
+  .dashboard-page .current-card--bounded .weekend-rest h2 { margin:0 0 8px; font-size:1rem; }
+  .dashboard-page .current-card--bounded .weekend-rest > p { display:none; }
+  .dashboard-page .current-card--bounded .weekend-countdown { margin:8px 0; }
+  .dashboard-page .current-card--bounded .weekend-countdown strong { font-size:clamp(1rem,7cqi,1.8rem); }
+  .dashboard-page .current-card--bounded .weekend-countdown small { display:none; }
+  .dashboard-page .current-card--bounded .weekend-rest > a { font-size:.7rem; }
+}
+@container lesson-tile (max-height:280px) {
+  .dashboard-page .dashboard-freeform-item .current-card--bounded { padding:12px; }
+  .current-card--bounded:has(.current-lesson-join) .current-lesson-title-button { -webkit-line-clamp:1; }
+  .dashboard-page .dashboard-freeform-item .current-card--bounded .current-body { gap:6px; margin-top:8px; }
+}
+@container lesson-tile (max-height:245px) {
+  .current-card--bounded .current-lesson-title-button { -webkit-line-clamp:1; }
+  .dashboard-page .dashboard-freeform-item .current-card--bounded .next-lesson { display:none; }
+}
+@container lesson-tile (max-width:320px) {
+  .current-card--bounded .current-lesson-join > span { display:none; }
+  .dashboard-page .current-card--bounded .current-lesson-join { padding:7px; }
+}
+@container lesson-tile (max-width:220px) {
+  .dashboard-page .dashboard-freeform-item .current-card--bounded { padding:10px; }
+  .dashboard-page .dashboard-freeform-item .current-card--bounded .lesson-countdown > svg { display:none; }
+  .dashboard-page .dashboard-freeform-item .current-card--bounded .lesson-countdown { grid-template-columns:1fr; text-align:center; }
+  .dashboard-page .dashboard-freeform-item .current-card--bounded .current-body p { font-size:.62rem; }
+  .current-card--bounded .next-lesson { display:none!important; }
+}
+@media (max-width:720px) {
+  .dashboard-page:not(.dashboard-embedded-preview) .dashboard-freeform-item .dashboard-section-lesson { container-type:inline-size; height:auto; }
+  .dashboard-page:not(.dashboard-embedded-preview) .dashboard-freeform-item .current-card--bounded { height:auto; min-height:230px; }
+}

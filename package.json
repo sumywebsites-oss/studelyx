@@ -1,14 +1,22 @@
 {
-  "name": "studyflow",
+  "name": "studelyx",
   "private": true,
-  "version": "0.7.2",
-  "author": "StudyFlow Team",
-  "description": "StudyFlow educational app",
+  "version": "1.5.0-rc.1",
+  "studelyxDisplayVersion": "1.0.5 RC1",
+  "author": "Studelyx Team",
+  "description": "Studelyx school planner for Windows, Android and the web",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sumywebsites-oss/studelyx.git"
+  },
   "type": "module",
   "main": "electron/main.cjs",
   "scripts": {
     "dev": "node server/dev.mjs",
     "dev:web": "vite",
+    "admin:dev": "vite --config admin/vite.config.ts",
+    "admin:build": "tsc -b && vite build --config admin/vite.config.ts",
+    "admin:serve": "vite preview --config admin/vite.config.ts",
     "server": "node server/index.mjs",
     "build": "tsc -b && vite build",
     "build:cloud": "tsc -b && vite build --mode cloud",
@@ -17,8 +25,17 @@
     "android:open": "cap open android",
     "android:apk": "npm run build:android && cd android && gradlew.bat assembleDebug",
     "android:aab:play": "npm run build:android:play && cd android && gradlew.bat bundleDebug",
+    "windows:helper": "node scripts/build-teams-helper.cjs && node scripts/build-notification-helper.cjs",
+    "prewindows:dev": "npm run windows:helper",
+    "prewindows:build": "npm run windows:helper",
+    "prewindows:build:legacy": "npm run windows:helper",
+    "prewindows:preview": "npm run windows:helper",
+    "prerelease:win": "npm run windows:helper",
     "windows:dev": "tsc -b && vite build --mode windows --base ./ && electron .",
-    "windows:build": "tsc -b && vite build --mode windows --base ./ && electron-builder --win squirrel",
+    "windows:build": "tsc -b && vite build --mode windows --base ./ && electron-builder --win nsis",
+    "windows:build:legacy": "tsc -b && vite build --mode windows --base ./ && electron-builder --config electron-builder.legacy.cjs --win nsis",
+    "windows:preview": "tsc -b && vite build --mode windows --base ./ && electron-builder --config electron-builder.preview.cjs --win dir --publish never",
+    "release:win": "tsc -b && vite build --mode windows --base ./ && electron-builder --win nsis --publish always",
     "lint": "oxlint",
     "preview": "vite preview"
   },
@@ -29,24 +46,42 @@
     "@capacitor/core": "8.4.2",
     "@capacitor/inappbrowser": "4.0.1",
     "@capacitor/local-notifications": "8.2.1",
-    "@google-cloud/storage": "^7.21.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/montserrat": "^5.3.0",
+    "@fontsource-variable/roboto": "^5.3.0",
+    "@giphy/js-fetch-api": "^5.8.0",
+    "@google-cloud/storage": "^8.0.1",
     "dexie": "^4.4.4",
     "dexie-react-hooks": "^4.4.0",
+    "electron-updater": "^6.8.9",
     "firebase": "^12.4.0",
+    "flag-icons": "7.5.0",
     "framer-motion": "^12.42.2",
     "google-auth-library": "^10.9.1",
+    "i18n-iso-countries": "^7.14.0",
     "jszip": "^3.10.1",
     "katex": "^0.18.1",
     "lucide-react": "^1.27.0",
+    "maplibre-gl": "6.6.0",
+    "morphicons": "2.0.2",
     "node-unrar-js": "^2.0.2",
-    "pdfjs-dist": "^6.1.200",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.2.108",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-easy-crop": "^6.2.3",
     "react-pageflip": "^2.0.3",
-    "react-router-dom": "7.18.1",
+    "react-router-dom": "^7.18.2",
+    "suncalc": "2.1.1",
+    "three": "0.186.0",
+    "topojson-client": "^3.1.0",
     "web-push": "^3.6.7",
+    "world-atlas": "^2.0.2",
     "zustand": "^5.0.14"
+  },
+  "overrides": {
+    "gaxios": "^7.3.0",
+    "uuid": "^11.1.1"
   },
   "devDependencies": {
     "@capacitor/cli": "8.4.2",
@@ -55,6 +90,9 @@
     "@types/node": "^24.13.2",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
+    "@types/three": "0.185.4",
+    "@types/topojson-client": "^3.1.5",
+    "@types/topojson-specification": "^1.0.5",
     "@vitejs/plugin-react": "^6.0.3",
     "electron": "^43.2.0",
     "electron-builder": "^26.15.3",
@@ -66,8 +104,8 @@
   },
   "build": {
     "appId": "ua.studyflow.app",
-    "productName": "StudyFlow",
-    "executableName": "StudyFlow",
+    "productName": "Studelyx",
+    "executableName": "Studelyx",
     "directories": {
       "output": "release-windows"
     },
@@ -81,15 +119,21 @@
     "asarUnpack": [
       "electron/**/*"
     ],
+    "extraResources": [
+      {
+        "from": "native/calculator-engine/bin",
+        "to": "calculator-engine",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
     "win": {
-      "icon": "public/studyflow-logo.png",
+      "icon": "public/studelyx-logo.png",
       "target": [
-        "squirrel"
+        "nsis"
       ],
-      "artifactName": "StudyFlow-Setup-${version}-${arch}.${ext}"
-    },
-    "squirrelWindows": {
-      "iconUrl": "https://raw.githubusercontent.com/electron/electron/main/default_app/icon.ico"
+      "artifactName": "Studelyx-Setup-1.0.5-RC1-${arch}.${ext}"
     },
     "nsis": {
       "oneClick": true,
@@ -97,10 +141,18 @@
       "allowToChangeInstallationDirectory": false,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "StudyFlow",
-      "uninstallDisplayName": "StudyFlow",
+      "shortcutName": "Studelyx",
+      "uninstallDisplayName": "Studelyx",
       "deleteAppDataOnUninstall": false,
       "differentialPackage": false
-    }
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "sumywebsites-oss",
+        "repo": "studelyx",
+        "releaseType": "release"
+      }
+    ]
   }
 }

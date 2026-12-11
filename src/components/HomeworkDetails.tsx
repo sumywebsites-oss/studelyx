@@ -1,0 +1,35 @@
+import { SoftValue } from './SoftValue'
+import { HomeworkUrgencyPill } from './HomeworkUrgencyPill'
+import { HomeworkGdzResources } from './HomeworkGdzResources'
+import { HomeworkDeadlineNotice } from './HomeworkDeadlineNotice'
+import type { ReactNode } from 'react'
+import { Play, BookOpen, Check, Clock3, ExternalLink, FileText, Pencil, Archive, Trash2 } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Modal } from './Modal'
+import { HomeworkAttachmentGallery } from './HomeworkAttachments'
+import { useTranslation, subjectName } from '../i18n'
+import { homeworkDeadline, homeworkRemaining } from '../services/homeworkOverview'
+import { homeworkPages, homeworkTitle, homeworkSafeUrl, homeworkTimeLabel, homeworkStatusText } from '../services/homeworkModel'
+import { useNow } from '../hooks/useNow'
+import type { Book, Homework, Subject } from '../types'
+import './HomeworkWorkspace.css'
+
+export function HomeworkDetails({item,subject,book,onStart,onClose,onEdit,onStatus,onDisposition,onArchive,onDelete,onDeleteAttachment,busy,error,teamsActions,feedback}:{feedback?:ReactNode;item:Homework;onStart?:()=>void;subject?:Subject;book?:Book;onClose:()=>void;onEdit:()=>void;onStatus:(status:Homework['status'])=>void;onDisposition:(value:Homework['debtDisposition'])=>void;onArchive:()=>void;onDelete:()=>void;onDeleteAttachment:(id:string)=>Promise<void>;busy:boolean;error:string;teamsActions?:ReactNode}) {
+  const {language,t}=useTranslation(),ru=language==='ru',now=useNow(),deadline=homeworkDeadline(item),pages=homeworkPages(item)
+  const sourceLinks=(item.links||[]).filter(link=>homeworkSafeUrl(link.url))
+  return <Modal open title={homeworkTitle(item,language)} onClose={()=>{if(!busy)onClose()}} wide className="homework-dialog"><div className="hw-details">
+    {error&&<p className="hw-error" role="alert">{error}</p>}
+    {feedback}
+    <div className="hw-detail-top"><span className="subject-pill">{subjectName(subject,language)}</span><span className="homework-kind-pill">{item.kind==='classwork'?(ru?'Классная работа':'Класна робота'):(ru?'Домашнее задание':'Домашнє завдання')}</span><span className="hw-status">{homeworkStatusText(item,language)}</span><button className="secondary-button" onClick={onEdit} disabled={busy}><Pencil size={15}/>{ru?'Редактировать':'Редагувати'}</button></div>
+    <div className="hw-deadline-panel"><Clock3 size={20}/><div><small>{t('homework.due')}</small><strong>{Number.isFinite(deadline)?new Date(deadline).toLocaleString(ru?'ru-RU':'uk-UA',{day:'numeric',month:'long',year:'numeric',...(item.dueTime||item.externalDueDateTime?{hour:'2-digit',minute:'2-digit'}:{})}):(ru?'Без срока':'Без терміну')}</strong></div><span className="hw-time-left" role="timer" aria-live="off"><SoftValue value={homeworkTimeLabel(item,now,language)}/></span></div>
+    <HomeworkUrgencyPill item={item} now={now} language={language}/><HomeworkDeadlineNotice key={item.id} item={item}/>
+    <section><h3>{ru?'Что нужно сделать':'Що потрібно зробити'}</h3><p className="hw-full-text">{ru?item.descriptionRu||item.description:item.description}</p>{item.externalInstructions&&<p className="hw-full-text hw-notice">{item.externalInstructions}</p>}</section>
+    {(pages||item.paragraphs||item.exercise)&&<div className="hw-reference-grid">{item.paragraphs&&<div><small>{ru?'Параграфы':'Параграфи'}</small><strong>§ {item.paragraphs}</strong></div>}{pages&&<div><small>{ru?'Страницы':'Сторінки'}</small><strong>{pages}</strong></div>}{item.exercise&&<div><small>{t('homework.exercise')}</small><strong>{item.exercise}</strong></div>}</div>}
+    {(book||sourceLinks.length>0)&&<section className="hw-resources"><h3><BookOpen size={17}/>{ru?'Материалы':'Матеріали'}</h3>{book&&<Link to={'/books/'+encodeURIComponent(book.id)+(item.page?'?page='+item.page:'')} onClick={onClose}><BookOpen size={18}/><span><strong>{ru?book.titleRu:book.titleUk}</strong><small>{pages?(ru?'Страницы: ':'Сторінки: ')+pages:(ru?'Открыть учебник':'Відкрити підручник')}</small></span><ExternalLink size={15}/></Link>}{sourceLinks.map(link=><a key={link.id} href={homeworkSafeUrl(link.url)} target="_blank" rel="noopener noreferrer"><ExternalLink size={17}/><span><strong>{link.title||new URL(link.url).hostname}</strong><small>{new URL(link.url).hostname}</small></span></a>)}</section>}
+    <HomeworkGdzResources item={item} language={language} onOpen={onClose}/>
+    {!!item.attachments?.length&&<section><h3><FileText size={17}/>{ru?'Вложения':'Вкладення'} · {item.attachments.length}</h3><HomeworkAttachmentGallery attachmentIds={item.attachments} language={language} onDelete={async id=>{if(!busy&&confirm(ru?'Перенести вложение в корзину?':'Перенести вкладення до кошика?'))await onDeleteAttachment(id)}}/></section>}
+    {item.personalNote&&<section><h3>{t('homework.personalNote')}</h3><p className="hw-full-text hw-notice">{item.personalNote}</p></section>}
+    <section className="hw-debt-control"><h3>{ru?'Статус и учёт долгов':'Статус та облік боргів'}</h3><div className="hw-fields"><label>{t('homework.status')}<select aria-label={t("homework.status")} value={item.status} disabled={busy} onChange={e=>onStatus(e.currentTarget.value as Homework['status'])}>{(['pending','progress','done','none'] as const).map(s=><option key={s} value={s}>{t('homework.'+s)}</option>)}<option value="archived">{ru?'Архив':'Архів'}</option></select></label><label>{ru?'Учёт долга':'Облік боргу'}<select aria-label={ru?"Учёт долга":"Облік боргу"} value={item.debtDisposition||''} disabled={busy} onChange={e=>onDisposition((e.currentTarget.value||undefined) as Homework['debtDisposition'])}><option value="">{ru?'По сроку задания':'За терміном завдання'}</option><option value="hidden">{ru?'Скрыть только из долгов':'Приховати лише з боргів'}</option><option value="not-required">{ru?'Не нужно выполнять':'Не потрібно виконувати'}</option><option value="cancelled">{ru?'Отменено учителем':'Скасовано вчителем'}</option><option value="submitted">{ru?'Уже сдано':'Уже здано'}</option></select></label></div><small>{ru?'Скрытое задание остаётся в списке невыполненных. Отменённое или сданное не считается долгом. Эти отметки не отправляются учителю.':'Приховане завдання залишається в невиконаних. Скасоване або здане не вважається боргом. Ці позначки не надсилаються вчителю.'}</small></section>
+    <footer className="hw-dialog-footer"><button className="icon-button" disabled={busy} onClick={onArchive} aria-label={ru?'Архив / восстановить':'Архів / відновити'}><Archive size={17}/></button><button className="icon-button" disabled={busy} onClick={onDelete} aria-label={t('common.delete')}><Trash2 size={17}/></button>{teamsActions}{onStart&&homeworkRemaining(item)&&<button className="primary-button" disabled={busy} onClick={onStart}><Play size={16}/>{ru?'Начать выполнение':'Почати виконання'}</button>}{homeworkRemaining(item)&&<button className="primary-button" disabled={busy} onClick={()=>onStatus('done')}><Check size={16}/>{ru?'Отметить выполненным':'Позначити виконаним'}</button>}</footer>
+  </div></Modal>
+}

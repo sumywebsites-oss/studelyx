@@ -1,0 +1,86 @@
+.modal-card.schedule-dialog { width: min(680px,100%); }
+.modal-card.schedule-dialog.modal-wide { width: min(960px,100%); }
+.schedule-dialog > .form-grid { padding: 24px; gap: 18px; }
+.schedule-dialog > .form-grid label { font-size: .82rem; color: var(--text-2); }
+.schedule-dialog .check-field input { width: auto; height: auto; }
+.schedule-dialog .check-field { display: flex; align-items: center; gap: 9px; }
+.schedule-bulk-field { display: grid; align-content: start; gap: 9px; min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+.schedule-bulk-field:has(input:checked) { border-color: var(--accent); }
+.schedule-bulk-field .check-field input { width: 18px; height: 18px; min-height: 18px; flex: none; margin: 0; padding: 0; }
+.schedule-bulk-field > input:disabled,.schedule-bulk-field > select:disabled { opacity: .5; }
+.schedule-bulk-preview { overflow-x: auto; }
+.schedule-bulk-preview table { width: 100%; border-collapse: collapse; }
+.schedule-bulk-preview th,.schedule-bulk-preview td { padding: 10px; text-align: left; border: 1px solid var(--line); }
+.schedule-bulk-preview thead { background: var(--surface-2); }
+.schedule-bulk-preview caption { text-align: left; padding: 0 0 12px; color: var(--text-2); }
+.schedule-share-dialog > fieldset { border: 0; margin: 0; padding: 24px; min-width: 0; display: grid; gap: 18px; }
+.schedule-share-workspace [hidden] { display:none !important; }
+.schedule-transfer-tabs { display:flex; flex-wrap:wrap; gap:8px; padding:6px; border:1px solid var(--line); border-radius:14px; }
+.schedule-transfer-tabs button { display:flex; align-items:center; justify-content:center; flex:1; gap:8px; padding:12px; border-radius:9px; border:1px solid transparent; font-size:.8rem; }
+.schedule-transfer-tabs button[aria-current=page] { background:var(--accent-soft); color:var(--accent-2); border-color:var(--accent); }
+.schedule-transfer-intro h3 { margin:8px 0; }.schedule-local-import { display:grid; gap:16px; justify-items:start; border:1px dashed var(--line-strong); border-radius:16px; background:var(--surface-2); padding:28px; }.schedule-local-import > svg { color:var(--accent); }
+.settings-center .schedule-share-workspace > fieldset { padding:0; }
+.schedule-share-dialog p { margin: 0; font-size: .83rem; line-height: 1.6; color: var(--text-2); }
+.schedule-share-dialog fieldset > .card { padding: 18px; display: grid; gap: 16px; min-width: 0; }
+.schedule-share-dialog label { gap: 8px; font-size: .8rem; }
+.schedule-share-dialog .card > label:not(.check-field) { display: grid; }
+.schedule-share-dialog .check-field { align-items: flex-start; }
+.schedule-share-dialog input[type=checkbox] { width: 18px; height: 18px; min-height: 18px; flex: none; padding: 0; margin: 0; }
+.schedule-share-dialog .schedule-share-preview { overflow-x: auto; }
+.schedule-share-dialog .schedule-share-preview table { width: 100%; border-collapse: collapse; }
+.schedule-share-dialog .schedule-share-preview th,.schedule-share-dialog .schedule-share-preview td { border: 1px solid var(--line); padding: 10px; text-align: left; font-size: .8rem; overflow-wrap: anywhere; }
+.schedule-share-dialog .schedule-share-preview thead { background: var(--surface-2); }
+@media(max-width:640px) { .schedule-share-dialog > fieldset { padding: 14px; }.schedule-share-dialog fieldset > .card { padding: 12px; } }
+.schedule-dialog .form-actions { display: flex; justify-content: flex-end; gap: 9px; border-top: 1px solid var(--line); padding-top: 16px; }
+.schedule-materials-today { display: grid; gap: 12px; }
+.schedule-materials-summary { margin: 0; color: var(--text-3); font-size: .78rem; }
+.lesson-details-body { display: grid; gap: 22px; padding: 24px; }
+.lesson-details-overview { display: grid; gap: 13px; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); }
+.lesson-detail-time { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }.lesson-detail-time > svg { color: var(--accent-2); flex: none; }.lesson-detail-time > strong { font-size: 1.08rem; }.lesson-detail-time > span { margin-left: auto; color: var(--text-3); font-size: .74rem; }
+.lesson-detail-person { display: flex; gap: 10px; align-items: flex-start; font-size: .83rem; color: var(--text-2); }.lesson-detail-person > svg { flex: none; color: var(--text-3); margin-top: 2px; }
+.lesson-details-overview > small { color: var(--text-3); }.lesson-details-overview .primary-button { margin-top: 5px; }
+.lesson-detail-note { margin: 0; padding: 12px 15px; border-left: 3px solid var(--accent); background: var(--accent-soft); white-space: pre-wrap; overflow-wrap: anywhere; font-size: .83rem; }
+.lesson-details-section { display: grid; gap: 10px; }.lesson-details-section h3 { margin: 0 0 3px; display: flex; align-items: center; gap: 9px; font-size: .88rem; }.lesson-details-section h3 > svg { color: var(--accent-2); }.lesson-details-section h3 > span { color: var(--text-3); font-size: .7rem; margin-left: auto; }
+.lesson-material-card { display: flex; align-items: center; gap: 13px; border: 1px solid var(--line); border-radius: 11px; padding: 13px; background: var(--surface-2); color: var(--text-2); text-decoration: none; }.lesson-material-card > svg { flex: none; color: var(--accent-2); }.lesson-material-card > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }.lesson-material-card strong { font-size: .83rem; }.lesson-material-card small { display: block; margin-top: 4px; color: var(--text-3); font-size: .7rem; }.lesson-material-card:hover { border-color: var(--accent); }
+.lesson-section-empty { display: flex; gap: 13px; align-items: center; border: 1px dashed var(--line-strong); padding: 16px; border-radius: 11px; color: var(--text-3); }.lesson-section-empty > svg { flex: none; }.lesson-section-empty p { margin: 0; font-size: .81rem; }.lesson-section-empty small { display: block; margin-top: 5px; line-height: 1.5; font-size: .72rem; }
+.lesson-homework-card { border: 1px solid var(--line); border-radius: 11px; padding: 12px; }.lesson-homework-card summary { cursor: pointer; font-size: .8rem; }.lesson-homework-card summary > strong { color: var(--accent-2); }.lesson-homework-card summary > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 7px; color: var(--text-2); overflow-wrap: anywhere; }.lesson-homework-card[open] summary > span { display: none; }.lesson-homework-card p { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; font-size: .85rem; }.lesson-homework-card a { color: var(--accent-2); }.lesson-homework-link { justify-self: end; font-size: .8rem; }
+.modal-card.schedule-settings-dialog { width: min(920px,100%); overflow: hidden; display: flex; flex-direction: column; }
+.schedule-settings-dialog > .modal-header { flex: none; }.schedule-settings-dialog > form { min-height: 0; display: flex; flex-direction: column; }
+.schedule-settings-layout { display: grid; grid-template-columns: 185px minmax(0,1fr); min-height: 0; overflow: auto; }
+.schedule-settings-nav { padding: 16px 10px; display: flex; flex-direction: column; gap: 5px; border-right: 1px solid var(--line); background: var(--surface-2); }
+.schedule-settings-nav > button { display: flex; align-items: center; gap: 10px; padding: 12px; border: 0; border-radius: 9px; color: var(--text-3); background: transparent; text-align: left; font-size: .8rem; }.schedule-settings-nav > button > svg { flex: none; }.schedule-settings-nav > button[aria-current="page"] { color: var(--accent-2); background: var(--accent-soft); }.schedule-settings-nav > button:hover { color: var(--text); }
+.schedule-settings-content { padding: 24px; display: flex; flex-direction: column; gap: 20px; min-width: 0; min-height: 390px; }.schedule-settings-content h3 { margin: 0 0 8px; font-size: 1rem; }.schedule-settings-content header p { margin: 0; color: var(--text-3); font-size: .78rem; line-height: 1.6; }
+.schedule-fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }.schedule-fieldset legend { font-size: .78rem; color: var(--text-2); margin-bottom: 10px; }
+.schedule-day-toggles { display: flex; gap: 5px; flex-wrap: wrap; }.schedule-day-toggles > button { min-width: 38px; min-height: 36px; border: 1px solid var(--line-strong); border-radius: 9px; padding: 6px; background: var(--surface-2); color: var(--text-3); font-size: .76rem; }.schedule-day-toggles > button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-2); }
+.schedule-settings-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }.schedule-settings-fields label,.schedule-density-field,.schedule-meal-heading label { display: grid; gap: 8px; color: var(--text-2); font-size: .77rem; }.schedule-settings-fields input,.schedule-settings-fields select { min-width: 0; }.schedule-density-field { max-width: 280px; }
+.schedule-switch-list { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }.schedule-setting-switch { display: flex; align-items: center; gap: 16px; position: relative; padding: 13px 15px; cursor: pointer; background: var(--surface-2); }.schedule-setting-switch + .schedule-setting-switch { border-top: 1px solid var(--line); }.schedule-setting-switch > span:first-child { flex: 1; }.schedule-setting-switch strong { display: block; font-size: .8rem; font-weight: 600; }.schedule-setting-switch small { display: block; color: var(--text-3); font-size: .7rem; margin-top: 4px; line-height: 1.45; }
+.schedule-inline-note { display: flex; align-items: flex-start; gap: 12px; background: var(--accent-soft); padding: 15px; border-radius: 11px; font-size: .75rem; line-height: 1.6; color: var(--text-2); margin: 0; }.schedule-inline-note svg { flex: none; margin-top: 3px; }
+.schedule-settings-footer { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; flex: none; border-top: 1px solid var(--line); padding: 14px 20px; background: var(--surface-solid); }.schedule-settings-footer > span { flex: 1; color: var(--text-3); font-size: .7rem; }.schedule-settings-footer .schedule-error { flex-basis: 100%; margin: 0; font-size: .8rem; }.schedule-settings-footer button { font-size: .8rem; }
+.schedule-meal-editor { border: 1px solid var(--line); border-radius: 13px; padding: 15px; display: grid; gap: 13px; background: var(--surface-2); }.schedule-meal-heading { display: flex; align-items: flex-end; gap: 12px; }.schedule-meal-heading label { flex: 1; min-width: 0; }
+.schedule-dialog-empty { display: grid; justify-items: center; gap: 10px; text-align: center; color: var(--text-3); padding: 30px 14px; border: 1px dashed var(--line-strong); border-radius: 13px; }.schedule-dialog-empty strong { font-size: .85rem; color: var(--text-2); }.schedule-dialog-empty p { margin: 0; font-size: .78rem; }
+.schedule-auxiliary-body { padding: 22px; }.schedule-auxiliary-body > .card { border: 0; padding: 0; background: transparent; box-shadow: none; }.schedule-change-list { display: grid; gap: 9px; }.schedule-change-list > article { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 12px; padding: 14px; }.schedule-change-list > article > div { flex: 1; min-width: 120px; }.schedule-change-list strong { font-size: .83rem; }.schedule-change-list small { display: block; font-size: .73rem; color: var(--text-3); margin-top: 5px; }.schedule-change-date { color: var(--accent-2); font-size: .77rem; }.schedule-change-list button { font-size: .72rem; }
+@media(max-width:640px) { .lesson-details-body,.schedule-dialog > .form-grid,.schedule-auxiliary-body { padding: 16px; }.schedule-settings-layout { display: flex; flex-direction: column; }.schedule-settings-nav { flex-direction: row; border-right: 0; border-bottom: 1px solid var(--line); padding: 8px; flex-wrap: wrap; }.schedule-settings-nav > button { padding: 9px; font-size: .72rem; }.schedule-settings-content { padding: 16px; min-height: 300px; }.schedule-settings-footer { padding: 12px; }.schedule-settings-footer > span { flex-basis: 100%; }.lesson-detail-time > span { margin-left: 0; }.schedule-settings-fields { gap: 10px; } }
+.schedule-import-impact { margin:16px 0; padding:16px; border:1px solid var(--line); border-radius:14px; background:var(--surface-2); display:grid; gap:12px; }
+.schedule-import-impact h4,.schedule-import-impact p { margin:0; }
+.schedule-import-impact label { display:grid; gap:8px; }
+.schedule-import-impact details { border:1px solid var(--line); border-radius:10px; padding:10px; }
+.schedule-import-impact summary { cursor:pointer; }
+.schedule-import-impact ul { max-height:160px; overflow:auto; font-size:.8rem; }
+.lesson-sound-settings { margin:20px 0; padding:16px; border:1px solid var(--line); border-radius:16px; min-width:0; display:grid; gap:14px; }
+.lesson-sound-settings legend { padding:0 7px; font-size:.85rem; font-weight:600; }
+.lesson-sound-settings legend svg { vertical-align:middle; margin-right:6px; }
+.lesson-sound-choices { display:grid; gap:12px; }
+.lesson-sound-choices > div { display:flex; align-items:end; gap:8px; }
+.lesson-sound-choices label { display:grid; flex:1; gap:7px; min-width:0; font-size:.8rem; }
+.lesson-sound-choices select { width:100%; }
+.lesson-volume { display:grid; gap:8px; font-size:.85rem; }
+.lesson-volume input { width:100%; accent-color:var(--accent); }
+.lesson-custom-sound { display:flex; align-items:center; flex-wrap:wrap; gap:8px; min-width:0; }
+.lesson-custom-sound label { position:relative; cursor:pointer; font-size:.8rem; }
+.lesson-custom-sound input { position:absolute; inset:0; opacity:0; width:100%; cursor:pointer; }
+.lesson-custom-sound span { font-size:.8rem; overflow-wrap:anywhere; }
+.lesson-sound-settings small { color:var(--text-2); font-size:.75rem; line-height:1.6; }
+.lesson-quiet-check { display:flex; gap:10px; align-items:start; font-size:.8rem; line-height:1.5; }
+.lesson-quiet-check input { flex:none; width:18px; height:18px; accent-color:var(--accent); }
+.schedule-settings-content { align-self:start; }
+.schedule-settings-content > * { flex-shrink:0; }

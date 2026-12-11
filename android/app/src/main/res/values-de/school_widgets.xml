@@ -1,0 +1,9 @@
+<resources>
+    <string name="widget_countdown_name">Unterrichts-Countdown</string>
+    <string name="widget_schedule_name">Stundenplan</string>
+    <string name="widget_lesson_ends">Bis zum Stundenende</string>
+    <string name="widget_break_ends">Bis zum Pausenende</string>
+    <string name="widget_lesson_starts">Bis zum Unterrichtsbeginn</string>
+    <string name="widget_empty">Keine anstehenden Stunden</string>
+    <string name="widget_open">Studelyx öffnen und ein Profil wählen</string>
+</resources>

@@ -1,0 +1,42 @@
+.ghost-mode-fields { grid-column: 1 / -1; margin: 0 0 16px; padding: 16px; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--bg-elevated); min-width: 0; }
+.ghost-mode-fields legend { display: inline-flex; align-items: center; gap: 8px; padding: 0 6px; color: var(--text); font-weight: 700; }
+.ghost-mode-fields > p { color: var(--text-3); font-size: .76rem; line-height: 1.65; }
+.ghost-mode-fields > label { display: flex; flex-direction: row; align-items: center; gap: 10px; padding: 10px 0; background: none; border: 0; }
+.ghost-mode-fields > label > span { flex: 1; min-width: 0; font-size: .82rem; }
+.ghost-mode-fields svg { color: var(--accent-2); flex-shrink: 0; }
+.ghost-mode-fields input[type="checkbox"]:not(.switch) { width: 18px; height: 18px; flex: 0 0 18px; accent-color: var(--accent); }
+.ghost-mode-heading { display: flex; align-items: center; gap: 12px; }
+.ghost-mode-heading > button { display: flex; flex: 1; align-items: center; gap: 9px; min-width: 0; padding: 4px 0; border: 0; background: none; color: var(--text); text-align: left; cursor: pointer; }
+.ghost-mode-heading > button > span { color: var(--text-3); font-size: .8rem; white-space: nowrap; }
+.ghost-mode-heading > label { border-left: 1px solid var(--line-strong); padding-left: 16px; }
+.ghost-mode-heading .expanded { transform: rotate(180deg); }
+.ghost-mode-options[hidden] { display: none; }
+.ghost-mode-options > p { margin: 14px 0; color: var(--text-3); font-size: .76rem; line-height: 1.6; }
+.ghost-mode-options > label { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-top: 1px solid var(--line); }
+.ghost-mode-options > label > span { flex: 1; font-size: .82rem; line-height: 1.4; }
+.community-privacy-form > label > span { display: flex; align-items: center; gap: 8px; }
+.community-privacy-form > label > span svg { color: var(--accent-2); flex-shrink: 0; }
+.community-guest-profile-main .guest-name-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.guest-name-row .community-guest-badge { position: static; margin: 0; align-self: center; }
+.social-user-id { display: flex; align-items: center; gap: 6px; font: inherit; font-size: .68rem; color: var(--text-3); background: var(--bg-elevated); border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; width: fit-content; max-width: 100%; overflow-wrap: anywhere; margin: 8px 0; cursor: copy; }
+.social-moderation, .friend-requests { padding: 24px; margin-block: 20px; }
+.social-moderation > header, .friend-requests > header, .social-moderation h3 { display: flex; align-items: center; gap: 12px; }
+.social-moderation h2, .friend-requests h2 { margin: 0; font-size: 1.15rem; }
+.social-moderation p, .friend-requests p { color: var(--text-2); line-height: 1.6; }
+.moderation-search { display: flex; gap: 10px; margin-block: 20px; }
+.moderation-search input { flex: 1; min-width: 0; }
+.moderation-identity { display: grid; gap: 10px; }
+.moderation-action { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-block: 20px; }
+.moderation-action label { display: grid; gap: 8px; }
+.moderation-action .span-2 { grid-column: 1 / -1; }
+.social-audit { list-style: none; padding: 0; display: grid; gap: 12px; }
+.social-audit li { border: 1px solid var(--line-strong); border-radius: 12px; padding: 16px; overflow-wrap: anywhere; }
+.social-audit header { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; }
+.social-audit time, .social-audit small, .friend-requests small { color: var(--text-3); font-size: .75rem; }
+.social-audit p { white-space: pre-wrap; }
+.friend-request-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-block: 14px; border-bottom: 1px solid var(--line-strong); }
+.friend-request-row > span { display: grid; gap: 5px; flex: 1; }
+.friend-requests details { margin-top: 18px; }
+.friend-requests summary { cursor: pointer; }
+.moderation-confirm { padding: 24px; }
+@media(max-width:600px) { .moderation-action { grid-template-columns: 1fr; } .social-moderation, .friend-requests { padding: 16px; } }

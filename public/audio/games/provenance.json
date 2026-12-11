@@ -1,0 +1,215 @@
+{
+  "source": "User-provided archives; no redistribution license supplied. Review rights before public release.",
+  "files": [
+    {
+      "pack": "minecraft",
+      "archive": "Minecraft Sound Pack 1.17 - Sound Effects.zip",
+      "entry": "Minecraft Sound Pack 1.17 - Sound Effects/random/click.ogg",
+      "file": "minecraft/click.ogg",
+      "bytes": 9138
+    },
+    {
+      "pack": "minecraft",
+      "archive": "Minecraft Sound Pack 1.17 - Sound Effects.zip",
+      "entry": "Minecraft Sound Pack 1.17 - Sound Effects/random/wood_click.ogg",
+      "file": "minecraft/wood_click.ogg",
+      "bytes": 4385
+    },
+    {
+      "pack": "minecraft",
+      "archive": "Minecraft Sound Pack 1.17 - Sound Effects.zip",
+      "entry": "Minecraft Sound Pack 1.17 - Sound Effects/random/pop.ogg",
+      "file": "minecraft/pop.ogg",
+      "bytes": 4193
+    },
+    {
+      "pack": "minecraft",
+      "archive": "Minecraft Sound Pack 1.17 - Sound Effects.zip",
+      "entry": "Minecraft Sound Pack 1.17 - Sound Effects/random/orb.ogg",
+      "file": "minecraft/orb.ogg",
+      "bytes": 7139
+    },
+    {
+      "pack": "minecraft",
+      "archive": "Minecraft Sound Pack 1.17 - Sound Effects.zip",
+      "entry": "Minecraft Sound Pack 1.17 - Sound Effects/random/levelup.ogg",
+      "file": "minecraft/levelup.ogg",
+      "bytes": 15799
+    },
+    {
+      "pack": "minecraft",
+      "archive": "Minecraft Sound Pack 1.17 - Sound Effects.zip",
+      "entry": "Minecraft Sound Pack 1.17 - Sound Effects/random/chestopen.ogg",
+      "file": "minecraft/chestopen.ogg",
+      "bytes": 8703
+    },
+    {
+      "pack": "minecraft",
+      "archive": "Minecraft Sound Pack 1.17 - Sound Effects.zip",
+      "entry": "Minecraft Sound Pack 1.17 - Sound Effects/random/chestclosed.ogg",
+      "file": "minecraft/chestclosed.ogg",
+      "bytes": 7779
+    },
+    {
+      "pack": "minecraft",
+      "archive": "Minecraft Sound Pack 1.17 - Sound Effects.zip",
+      "entry": "Minecraft Sound Pack 1.17 - Sound Effects/note/bass.ogg",
+      "file": "minecraft/bass.ogg",
+      "bytes": 5479
+    },
+    {
+      "pack": "minecraft",
+      "archive": "Minecraft Sound Pack 1.17 - Sound Effects.zip",
+      "entry": "Minecraft Sound Pack 1.17 - Sound Effects/note/pling.ogg",
+      "file": "minecraft/pling.ogg",
+      "bytes": 6274
+    },
+    {
+      "pack": "minecraft",
+      "archive": "Minecraft Sound Pack 1.17 - Sound Effects.zip",
+      "entry": "Minecraft Sound Pack 1.17 - Sound Effects/ambient/weather/rain1.ogg",
+      "file": "minecraft/rain1.ogg",
+      "bytes": 22230
+    },
+    {
+      "pack": "half-life",
+      "archive": "PC _ Computer - Half-Life - Miscellaneous - Buttons.zip",
+      "entry": "button3.wav",
+      "file": "half-life/button3.wav",
+      "bytes": 2776
+    },
+    {
+      "pack": "half-life",
+      "archive": "PC _ Computer - Half-Life - Miscellaneous - Buttons.zip",
+      "entry": "button9.wav",
+      "file": "half-life/button9.wav",
+      "bytes": 4414
+    },
+    {
+      "pack": "half-life",
+      "archive": "PC _ Computer - Half-Life - Miscellaneous - Buttons.zip",
+      "entry": "button10.wav",
+      "file": "half-life/button10.wav",
+      "bytes": 3948
+    },
+    {
+      "pack": "half-life",
+      "archive": "PC _ Computer - Half-Life - Miscellaneous - Buttons.zip",
+      "entry": "button11.wav",
+      "file": "half-life/button11.wav",
+      "bytes": 5780
+    },
+    {
+      "pack": "half-life",
+      "archive": "PC _ Computer - Half-Life - Miscellaneous - Buttons.zip",
+      "entry": "blip1.wav",
+      "file": "half-life/blip1.wav",
+      "bytes": 1334
+    },
+    {
+      "pack": "half-life",
+      "archive": "PC _ Computer - Half-Life - Miscellaneous - Buttons.zip",
+      "entry": "blip2.wav",
+      "file": "half-life/blip2.wav",
+      "bytes": 3376
+    },
+    {
+      "pack": "half-life",
+      "archive": "PC _ Computer - Half-Life - Miscellaneous - Buttons.zip",
+      "entry": "bell1.wav",
+      "file": "half-life/bell1.wav",
+      "bytes": 7754
+    },
+    {
+      "pack": "half-life",
+      "archive": "PC _ Computer - Half-Life - Miscellaneous - Buttons.zip",
+      "entry": "lightswitch2.wav",
+      "file": "half-life/lightswitch2.wav",
+      "bytes": 1788
+    },
+    {
+      "pack": "half-life",
+      "archive": "PC _ Computer - Half-Life - Black Mesa - HEV Assistant.zip",
+      "entry": "fvox/acquired.wav",
+      "file": "half-life/acquired.wav",
+      "bytes": 9010
+    },
+    {
+      "pack": "half-life",
+      "archive": "PC _ Computer - Half-Life - Miscellaneous - Ambience.zip",
+      "entry": "ambience/labdrone1.wav",
+      "file": "half-life/labdrone1.wav",
+      "bytes": 59356
+    },
+    {
+      "pack": "half-life",
+      "archive": "PC _ Computer - Half-Life - Miscellaneous - Ambience.zip",
+      "entry": "ambience/crickets.wav",
+      "file": "half-life/crickets.wav",
+      "bytes": 39696
+    },
+    {
+      "pack": "cs",
+      "archive": "soundcsgo.rar",
+      "entry": "sound/buttons/button14.wav",
+      "file": "cs/button14.wav",
+      "bytes": 17970
+    },
+    {
+      "pack": "cs",
+      "archive": "soundcsgo.rar",
+      "entry": "sound/buttons/button15.wav",
+      "file": "cs/button15.wav",
+      "bytes": 1968
+    },
+    {
+      "pack": "cs",
+      "archive": "soundcsgo.rar",
+      "entry": "sound/buttons/button16.wav",
+      "file": "cs/button16.wav",
+      "bytes": 4946
+    },
+    {
+      "pack": "cs",
+      "archive": "soundcsgo.rar",
+      "entry": "sound/buttons/button17.wav",
+      "file": "cs/button17.wav",
+      "bytes": 7216
+    },
+    {
+      "pack": "cs",
+      "archive": "soundcsgo.rar",
+      "entry": "sound/buttons/button18.wav",
+      "file": "cs/button18.wav",
+      "bytes": 16862
+    },
+    {
+      "pack": "cs",
+      "archive": "soundcsgo.rar",
+      "entry": "sound/buttons/button19.wav",
+      "file": "cs/button19.wav",
+      "bytes": 60276
+    },
+    {
+      "pack": "cs",
+      "archive": "soundcsgo.rar",
+      "entry": "sound/buttons/bell1.wav",
+      "file": "cs/bell1.wav",
+      "bytes": 15406
+    },
+    {
+      "pack": "cs",
+      "archive": "soundcsgo.rar",
+      "entry": "sound/buttons/weapon_confirm.wav",
+      "file": "cs/weapon_confirm.wav",
+      "bytes": 46588
+    },
+    {
+      "pack": "cs",
+      "archive": "soundcsgo.rar",
+      "entry": "sound/ambient/nature/water_gently_lapping.wav",
+      "file": "cs/water_gently_lapping.wav",
+      "bytes": 262930
+    }
+  ]
+}

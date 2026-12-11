@@ -1,0 +1,6 @@
+<resources>
+    <string name="google_reauth_title">Підтвердь обліковий запис Google</string>
+    <string name="google_reauth_hint">Відкрий обліковий запис Google у налаштуваннях Android, підтвердь вхід і повернися до Studelyx. Можна також обрати інший обліковий запис.</string>
+    <string name="google_accounts">Облікові записи</string>
+    <string name="google_choose_account">Обрати запис</string>
+</resources>

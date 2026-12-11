@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {normalizeHomeAudio} from '../src/services/homeAudio.ts';
+import {soundFileIds} from '../src/services/soundSets.ts';
+import {GAME_APPEARANCES,captureAppearance} from '../src/services/appearanceThemesModel.ts';
+import {gameSoundPath} from '../src/services/gameAudio.ts';
+assert.equal(normalizeHomeAudio().enabled,false);assert.equal(normalizeHomeAudio({volume:0}).volume,0);
+assert.equal(normalizeHomeAudio({source:'https://evil.test',volume:Infinity}).source,'minecraft-rain');
+assert.equal(normalizeHomeAudio({clip:{fileId:'a',name:'a',duration:1801}}).clip,undefined);
+const music={enabled:true,volume:17,source:'custom',clip:{fileId:'a',name:'test.mp3',duration:80}};
+assert.deepEqual(captureAppearance({homeAudio:music}).homeAudio,music);
+assert.deepEqual(soundFileIds({homeAudio:music,appearanceThemes:[{appearance:{interfaceSoundSet:{preset:'system',clips:{}},homeAudio:music}}]}),['a']);
+assert.equal(gameSoundPath('__proto__','click'),undefined);assert.equal(gameSoundPath('minecraft','__proto__'),undefined);
+assert.ok(GAME_APPEARANCES.every(t=>!t.appearance.homeAudio.enabled));
+assert.deepEqual(GAME_APPEARANCES.map(t=>t.appearance.interfaceSoundSet.preset),['minecraft','half-life','cs']);
+console.log('PASS home music defaults, bounds, safe source, retained theme assets, theme roundtrip and game mapping allowlist');

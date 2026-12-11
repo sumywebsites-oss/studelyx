@@ -1,0 +1,22 @@
+/* Reader chrome follows the profile, including custom and light themes.
+   Never filter/recolour PDF canvases, paper, highlights or exported content. */
+.pdf-reader-shell.reader-smooth-zoom { color:var(--text); background:var(--bg); }
+:root .reader-layout > .pdf-stage.custom-pdf-stage { background:var(--bg); }
+.pdf-reader-shell .pdf-reader-topbar,.pdf-reader-shell .pdf-reader-toolbar { background:var(--surface); border-color:var(--line); }
+.pdf-reader-shell .pdf-reader-viewport { background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 60%),var(--bg); }
+.pdf-reader-shell .reader-mode-switch { border-color:var(--line); background:var(--surface-2); }
+.pdf-reader-shell :is(.reader-mode-switch,.reader-quick-actions,.pdf-reader-toolbar) button { color:var(--text-2); }
+.pdf-reader-shell :is(.reader-mode-switch,.reader-quick-actions,.pdf-reader-toolbar) button:hover { color:var(--text); background:var(--surface-3); }
+.pdf-reader-shell .reader-mode-switch button.active,.pdf-reader-shell .pdf-reader-toolbar button.reader-speech-primary { color:var(--text); background:var(--accent-soft); box-shadow:inset 0 0 0 1px var(--accent); }
+.pdf-reader-shell .reader-quick-actions button.active { color:var(--accent-2); background:var(--accent-soft); }
+.pdf-reader-shell .pdf-reader-toolbar :is(input,select) { color:var(--text); background:var(--surface-2); border-color:var(--line); }
+.pdf-reader-shell .pdf-reader-toolbar input.reader-zoom-slider { accent-color:var(--accent); background:transparent; }
+.pdf-reader-shell .pdf-reader-toolbar > i { background:var(--line); }
+.pdf-reader-shell :is(.pdf-reader-toolbar label,.pdf-reader-toolbar small,.reader-pdf-loading small,.interactive-reader-error) { color:var(--text-3); }
+.pdf-reader-shell :is(.reader-zoom-value,.reader-pdf-loading,.interactive-reader-error h3) { color:var(--text); }
+.pdf-reader-shell .flipbook-edge { color:var(--text-2); background:var(--surface); border-color:var(--line); }
+.pdf-reader-shell .flipbook-edge:hover { color:var(--accent-2); background:var(--surface-2); border-color:var(--accent); }
+.pdf-reader-shell :is(.text-selection-hint,.text-selection-actions) { color:var(--text); background:var(--surface); border-color:var(--line); }
+.pdf-reader-shell .text-selection-actions > span { color:var(--text-2); }
+.pdf-reader-shell .pdf-text-editor { color:var(--text); background:var(--surface); border-color:var(--accent); }
+.pdf-reader-shell .pdf-text-editor textarea,.pdf-reader-shell .pdf-text-editor button { color:var(--text); background:var(--surface-2); border-color:var(--line); }

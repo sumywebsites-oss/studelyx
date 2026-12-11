@@ -1,0 +1,27 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os');
+const {createDownloadLocation}=require('../electron/download-location.cjs');
+const root=fs.mkdtempSync(path.join(os.tmpdir(),'studelyx-download-location-'));
+const folders={userData:path.join(root,'settings'),downloads:path.join(root,'downloads'),custom:path.join(root,'custom')};
+Object.values(folders).forEach(p=>fs.mkdirSync(p));
+const handlers=new Map(),contents={mainFrame:{}},window={webContents:contents,isDestroyed:()=>false};
+const event={sender:contents,senderFrame:contents.mainFrame};
+let choice={canceled:false,filePaths:[folders.custom]},shown=0;
+const options={app:{getPath:name=>folders[name]},getWindow:()=>window,ipcMain:{handle:(name,fn)=>handlers.set(name,fn)},dialog:{showOpenDialog:async(win,options)=>{assert.equal(win,window);assert.deepEqual(options.properties,['openDirectory','createDirectory']);shown++;return choice}}};
+const call=(method,...args)=>handlers.get('studyflow:downloads:'+method)(...args);
+(async()=>{
+ let manager=createDownloadLocation(options);
+ assert.deepEqual(call('location',event),{directory:folders.downloads,custom:false,available:true});
+ assert.throws(()=>call('location',{sender:{},senderFrame:{}}),/Untrusted/);
+ assert.throws(()=>call('location',{sender:contents,senderFrame:{}}),/Untrusted/);
+ await call('choose-location',event);assert.equal(shown,1);assert.equal(manager.state().directory,folders.custom);
+ const one=manager.reserve('notes.pdf'),two=manager.reserve('notes.pdf');assert.notEqual(one,two);assert.equal(path.dirname(one),folders.custom);manager.release(one);assert.equal(manager.reserve('notes.pdf'),one);
+ fs.writeFileSync(two,'existing');manager.release(two);assert.notEqual(manager.reserve('notes.pdf'),two);
+ assert.equal(path.dirname(manager.reserve('../../escape.txt')),folders.custom);assert.equal(path.basename(manager.reserve('CON.txt')),'_CON.txt');
+ manager=createDownloadLocation(options);assert.equal(manager.state().directory,folders.custom);
+ choice={canceled:true,filePaths:[]};await call('choose-location',event);assert.equal(manager.state().directory,folders.custom);
+ choice={canceled:false,filePaths:[path.join(root,'missing')]};await assert.rejects(call('choose-location',event));assert.equal(manager.state().directory,folders.custom);
+ fs.renameSync(folders.custom,folders.custom+'-moved');assert.equal(manager.state().available,false);assert.throws(()=>manager.reserve('new.pdf'));
+ assert.equal(call('reset-location',event).directory,folders.downloads);assert.equal(manager.state().custom,false);
+ assert.equal(createDownloadLocation(options).state().custom,false);
+ console.log('PASS: native download folder selection, persistence/cancel/reset, inaccessible path rejection, existing-file protection, concurrent names, filename safety, main-frame authorization');
+})().catch(error=>{console.error(error);process.exitCode=1});

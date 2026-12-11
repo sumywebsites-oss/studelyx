@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Studelyx</string>
+    <string name="title_activity_main">Studelyx</string>
+    <string name="package_name">ua.study8.app</string>
+    <string name="custom_url_scheme">ua.study8.app</string>
+</resources>

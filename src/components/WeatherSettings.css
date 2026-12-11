@@ -1,0 +1,14 @@
+.weather-settings { padding:24px; display:grid; gap:18px; min-width:0; }
+.weather-settings > h3 { display:flex; align-items:center; gap:10px; margin:0; }
+.weather-settings > h3 > svg { flex:none; color:var(--accent-2); }
+.weather-settings > label:not(.setting-row) { display:grid; gap:8px; }
+.weather-settings > small { color:var(--text-3); line-height:1.6; font-size:.8rem; }
+.weather-settings > small a { color:var(--accent-2); }
+.weather-dialog-body { padding:24px; display:grid; gap:20px; }
+.weather-dialog-body > .weather-settings { padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; }
+.weather-dialog-body > .weather-settings > h3 { display:none; }
+.weather-dialog-body .setting-row { margin:0; padding-top:0; border-top:0; gap:18px; }
+.weather-dialog-body .setting-row strong{font-size:.88rem;line-height:1.5}
+.weather-dialog-body .setting-row small{font-size:.74rem;line-height:1.55}
+.weather-dialog-body > footer { display:flex; justify-content:flex-end; padding-top:18px; border-top:1px solid var(--line); }
+@media(max-width:600px){.weather-dialog-body{padding:18px}.weather-dialog-body > footer > button{width:100%;justify-content:center}}

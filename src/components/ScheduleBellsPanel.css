@@ -1,0 +1,57 @@
+.schedule-bells-v2 { container-type: inline-size; min-width: 0; display: grid; gap: 16px; }
+.bell-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.bell-toolbar > label { display: grid; gap: 7px; font-size: .74rem; color: var(--text-2); flex: 0 1 220px; min-width: 0; }
+.bell-toolbar select,.bell-toolbar .bell-preset-button { height: 42px; min-height: 42px; font-size: .8rem; margin: 0; }
+.bell-toolbar select { width: 100%; }
+.bell-toolbar .bell-preset-button { gap: 6px; padding: 8px 12px; flex: none; }
+.bell-active-summary { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; margin: 0 0 11px auto; color: var(--text-2); font-size: .74rem; }
+.bell-active-summary small { color: var(--text-3); }.bell-active-summary svg { flex: none; color: var(--accent-2); }
+.bell-preset-form { padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); gap: 16px; }
+.bell-preset-form label { font-size: .76rem; min-width: 0; }.bell-preset-form input,.bell-preset-form select { min-width: 0; width: 100%; }
+.bell-preset-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }.bell-preset-footer small { color: var(--text-3); font-size: .72rem; }
+.bell-help { font-size: .73rem; color: var(--text-3); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.bell-help summary { display: flex; align-items: center; gap: 7px; cursor: pointer; list-style: none; }.bell-help summary::-webkit-details-marker { display: none; }.bell-help summary svg:last-child { margin-left: auto; }
+.bell-help[open] summary { color: var(--accent-2); }.bell-help[open] summary svg:last-child { transform: rotate(180deg); }
+.bell-help p { margin: 10px 0 0; line-height: 1.6; overflow-wrap: anywhere; }
+.schedule-bells-v2 .bell-v2-rows { gap: 8px; min-width: 0; }
+.bell-row-shell { min-width: 0; }
+.schedule-bells-v2 .bell-v2-row { display: grid; grid-template-columns: 45px minmax(105px,1fr) minmax(105px,1fr) 65px minmax(80px,.8fr) auto; align-items: end; gap: 12px; padding: 14px; min-width: 0; }
+.schedule-bells-v2 .bell-v2-row label { font-size: .68rem; min-width: 0; gap: 7px; }
+.schedule-bells-v2 .bell-v2-row input { width: 100%; min-width: 0; height: 38px; min-height: 38px; padding: 6px 10px; font-size: .76rem; font-variant-numeric: tabular-nums; }
+.bell-number { align-self: center; font-size: .8rem; color: var(--text-2); white-space: nowrap; }
+.bell-duration { font-size: .79rem; color: var(--text); align-self: center; text-align: center; white-space: nowrap; }.bell-duration small { display: block; color: var(--text-3); font-size: .62rem; margin-top: 3px; }
+.bell-final { font-size: .67rem; color: var(--text-3); align-self: center; }
+.bell-row-actions { display: flex; gap: 6px; align-items: center; }.bell-row-actions button { min-height: 38px; height: 38px; font-size: .7rem; padding: 6px 10px; }.bell-row-actions .icon-button { width: 34px; padding: 6px; }.bell-row-actions svg { flex: none; }
+.schedule-bells-v2 .bell-view-cards { grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)); }
+.schedule-bells-v2 .bell-view-cards .bell-v2-row { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; height: 100%; }
+.bell-view-cards .bell-number { grid-column: 1; grid-row: 1; }.bell-view-cards .bell-duration { grid-column: 2; grid-row: 1; text-align: right; }.bell-view-cards .bell-duration small { display: inline; margin-left: 6px; }.bell-view-cards .bell-row-actions { grid-column: 1 / -1; justify-content: flex-end; }
+.bell-summary-row { display: grid; grid-template-columns: 45px minmax(115px,1fr) 70px minmax(100px,1fr) 18px; width: 100%; align-items: center; gap: 12px; padding: 12px 14px; min-width: 0; border: 1px solid var(--line); border-radius: 10px; color: var(--text-2); background: var(--surface); text-align: left; font-size: .76rem; }
+.bell-summary-row > span { white-space: nowrap; font-variant-numeric: tabular-nums; }.bell-summary-row small { font-size: .68rem; color: var(--text-3); }.bell-summary-row:hover,.bell-summary-row[aria-expanded=true] { border-color: var(--accent); background: var(--accent-soft); }.bell-row-shell:has(.bell-summary-row[aria-expanded=true]) .bell-v2-row { margin-top: 6px; }
+.bell-timeline-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+.schedule-bells-v2 .bell-time-track { display: flex; min-width: 750px; margin: 0; border: 0; min-height: 90px; overflow: visible; }
+.schedule-bells-v2 .bell-time-track > div { flex-basis: 0 !important; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 10px 4px; text-align: center; font-size: .74rem; }
+.schedule-bells-v2 .bell-time-track > span { flex-basis: 0 !important; min-width: 0; display: grid; place-items: center; background: var(--surface-2); color: var(--text-3); padding: 0; }
+.bell-time-track > span small { writing-mode: vertical-rl; font-size: .61rem; white-space: nowrap; }.bell-time-track > div small { font-size: .6rem; margin-top: 6px; }
+.bell-add { justify-self: start; font-size: .76rem; }
+@container (max-width: 850px) {
+  .schedule-bells-v2 .bell-view-table .bell-v2-row,.schedule-bells-v2 .bell-view-compact .bell-v2-row,.schedule-bells-v2 .bell-view-timeline .bell-v2-row { grid-template-columns: 45px repeat(2,minmax(0,1fr)); }
+  .bell-row-actions { justify-content: flex-end; grid-column: 2 / -1; }.bell-active-summary { margin-left: 0; }
+}
+@container (max-width: 460px) {
+  .bell-toolbar > label { flex: 1 1 160px; }.bell-toolbar > label:nth-of-type(2) { flex-basis: 100%; }.bell-active-summary { width: 100%; margin: 0; }
+  .bell-summary-row { grid-template-columns: 36px minmax(95px,1fr) 18px; gap: 6px 10px; }.bell-summary-row > svg { grid-column: 3; grid-row: 1; }.bell-summary-row small { grid-row: 2; }.bell-summary-row small:nth-of-type(2) { grid-column: 2 / -1; }
+  .bell-preset-form { grid-template-columns: 1fr; }.bell-preset-form .span-2 { grid-column: 1; }
+}
+.schedule-bells-v2 .bell-view-cards .bell-summary-row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;min-height:126px;padding:18px;border-radius:14px}
+.bell-view-cards .bell-summary-row > strong{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-2)}
+.bell-view-cards .bell-summary-row > span{font-size:1rem;color:var(--text);font-weight:600}.bell-view-cards .bell-summary-row small{grid-row:2}.bell-view-cards .bell-summary-row small:nth-of-type(2){grid-column:2 / -1}.bell-view-cards .bell-summary-row > svg{grid-column:3;grid-row:1}
+.bell-editor-modal{max-width:580px!important}.bell-editor-modal .bell-v2-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:18px;padding:22px;min-height:0}.bell-editor-modal .bell-v2-row label{display:grid;gap:8px;min-width:0;font-size:.85rem}.bell-editor-modal input{width:100%;min-width:0;font-size:.9rem}.bell-editor-modal .bell-number{grid-column:1;grid-row:1}.bell-editor-modal .bell-duration{grid-column:2;grid-row:1;text-align:right}.bell-editor-modal .bell-row-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}.bell-edit-impact,.bell-edit-error{grid-column:1/-1;margin:0;font-size:.8rem;line-height:1.6;overflow-wrap:anywhere}.bell-edit-impact{color:var(--text-3)}
+@media(max-width:500px){.bell-editor-modal .bell-v2-row{padding:18px;gap:16px}.bell-editor-modal .bell-row-actions{padding-top:4px}.bell-editor-modal .bell-row-actions button{height:auto;min-height:40px}}
+.bell-day-overview{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.bell-day-overview>summary{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px;list-style:none;cursor:pointer;font-size:.8rem;color:var(--text-2)}
+.bell-day-overview>summary>span{margin-left:auto;font-size:.74rem;color:var(--text-3)}.bell-day-overview>summary::-webkit-details-marker{display:none}.bell-day-overview[open]>summary>svg:last-child{transform:rotate(180deg)}
+.bell-day-overview>p{font-size:.73rem;color:var(--text-3);line-height:1.6;margin:12px 14px}.bell-day-overview .bell-timeline-scroll{margin:0 14px}.bell-day-overview .bell-time-track>div{background:var(--accent-soft);color:var(--accent-2)}
+.schedule-bells-v2 .bell-view-cards .bell-summary-row{min-height:108px;gap:8px 12px;padding:16px}
+.bell-view-cards .bell-summary-row>.bell-duration-meter{height:4px;grid-column:1/-1;grid-row:3;padding:0;background:var(--surface-2);border-radius:4px;overflow:hidden}
+.bell-duration-meter>i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.bell-editor-modal .bell-v2-row{border:0;border-radius:0;background:transparent}

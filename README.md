@@ -1,10 +1,16 @@
 ![Studelyx — расписание, задания и учебные материалы](docs/github/studelyx.png)
 
+<p align="center">
+  <a href="https://github.com/sumywebsites-oss/studelyx/releases/download/v1.4.1/Studelyx-Setup-1.0.4_1-x64.exe" title="Скачать Studelyx 1.0.4_1 для Windows x64"><img src="docs/github/nav/windows.png" width="213" height="46" alt="Скачать для Windows"></a>
+  <a href="https://github.com/sumywebsites-oss/studelyx/releases" title="Все опубликованные версии"><img src="docs/github/nav/releases.png" width="118" height="46" alt="Releases"></a>
+  <a href="CHANGELOG.md" title="История изменений"><img src="docs/github/nav/changelog.png" width="140" height="46" alt="Что нового"></a>
+  <a href="#локальный-запуск" title="Запустить Studelyx из исходников"><img src="docs/github/nav/start.png" width="108" height="46" alt="Запуск"></a>
+  <a href="https://github.com/sumywebsites-oss/studelyx/issues" title="Посмотреть задачи или сообщить об ошибке"><img src="docs/github/nav/issues.png" width="101" height="46" alt="Issues"></a>
+</p>
+
 # Studelyx
 
 Studelyx помогает школьнику спланировать день. В расписании видно, какой урок идёт и сколько осталось до звонка. Из карточки предмета можно открыть учебник, посмотреть задание и отметить его выполненным.
-
-[Скачать опубликованную версию](https://github.com/sumywebsites-oss/studelyx/releases) · [Запустить из исходников](#локальный-запуск) · [Сообщить об ошибке](https://github.com/sumywebsites-oss/studelyx/issues)
 
 ## На компьютере и телефоне
 
@@ -34,9 +40,7 @@ Studelyx помогает школьнику спланировать день. 
 - **Windows 1.0.5 RC1.** Проверены запуск и перезапуск, локальная диктовка и открытие оверлея поверх игр. В эксклюзивном полноэкранном режиме игра может вернуться в окно после закрытия оверлея.
 - **Android 1.0 Beta, сборка 9.** Обновление с беты 8 и оба виджета проверены на эмуляторе Android 15. Ещё проверяем вход Google на физическом телефоне и доставку уведомлений с урока Teams.
 
-Готовые публичные сборки и изменения по версиям публикуются в [GitHub Releases](https://github.com/sumywebsites-oss/studelyx/releases).
-
-Подробнее о прошлых версиях — в [истории изменений](CHANGELOG.md).
+Кнопка «Скачать для Windows» вверху страницы загружает установщик Studelyx 1.0.4_1 для Windows x64.
 
 ## Локальный запуск
 

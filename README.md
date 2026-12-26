@@ -12,9 +12,9 @@
 
 Утром открой расписание и подключись к уроку. После занятия добавь фотографию задания, открой нужную страницу учебника и запусти таймер фокуса. Можно начать с локального профиля и подключить синхронизацию позже.
 
-**[Скачать Studelyx 1.0.5 RC3 UI11 для Windows x64](https://github.com/sumywebsites-oss/studelyx/releases/download/windows-rust/Studelyx-Install-v3-1.0.5-RC3-UI11-x64.exe)** · [Контрольная сумма](https://github.com/sumywebsites-oss/studelyx/releases/download/windows-rust/Studelyx-Install-v3-1.0.5-RC3-UI11-x64.exe.sha256)
+**[Скачать Studelyx 1.0.5 RC3 UI12 для Windows x64](https://github.com/sumywebsites-oss/studelyx/releases/download/windows-rust/Studelyx-Install-v3-1.0.5-RC3-UI12-x64.exe)** · [Контрольная сумма](https://github.com/sumywebsites-oss/studelyx/releases/download/windows-rust/Studelyx-Install-v3-1.0.5-RC3-UI12-x64.exe.sha256)
 
-Это предварительный выпуск для Windows 10 и 11. На Android открой [доступные сборки](https://github.com/sumywebsites-oss/studelyx/releases). Сведения о новых версиях и ссылки для загрузки есть на [сайте](https://studelyx.web.app/#download-app).
+Это предварительный выпуск для Windows 10 и 11. Для Android 8 и новее доступна [сборка 16 (APK)](https://github.com/sumywebsites-oss/studelyx/releases/download/windows-rust/Studelyx-1.0.5-RC3-UI12-build16.apk) · [Контрольная сумма](https://github.com/sumywebsites-oss/studelyx/releases/download/windows-rust/Studelyx-1.0.5-RC3-UI12-build16.apk.sha256). Сведения о новых версиях и ссылки для загрузки есть на [сайте](https://studelyx.web.app/#download-app).
 
 ![Расписание и учебники на главной странице Studelyx](docs/github/home.jpg)
 
@@ -37,7 +37,7 @@
 | --- | --- | --- | --- |
 | Первые эксперименты | Проверка функций | Кандидаты на выпуск | Подготовленные выпуски |
 
-Ветки созданы от общей базы исходников. Установщики и их версии опубликованы в [GitHub Releases](https://github.com/sumywebsites-oss/studelyx/releases). В этой части репозитория доступна ранняя сборка с Electron. Ветка пока не содержит исходников оболочки Windows на Rust из UI11.
+Ветки созданы от общей базы исходников. Установщики и их версии опубликованы в [GitHub Releases](https://github.com/sumywebsites-oss/studelyx/releases). В этой части репозитория доступна ранняя сборка с Electron. Ветка пока не содержит исходников оболочки Windows на Rust из UI12.
 
 ## Локальный запуск
 

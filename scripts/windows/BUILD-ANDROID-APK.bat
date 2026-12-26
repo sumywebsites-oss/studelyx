@@ -1,7 +1,7 @@
 @echo off
 setlocal
 title Studelyx Android Builder
-cd /d "%~dp0"
+cd /d "%~dp0..\.."
 if not defined JAVA_HOME if exist "%ProgramFiles%\Android\Android Studio\jbr" set "JAVA_HOME=%ProgramFiles%\Android\Android Studio\jbr"
 if not defined ANDROID_HOME if exist "%LOCALAPPDATA%\Android\Sdk" set "ANDROID_HOME=%LOCALAPPDATA%\Android\Sdk"
 call npm run android:apk

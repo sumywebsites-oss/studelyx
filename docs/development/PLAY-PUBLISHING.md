@@ -16,7 +16,7 @@
 1. Включить двухэтапную аутентификацию Google-аккаунта.
 2. Зарегистрировать аккаунт разработчика Google Play. Оплату и подтверждение личности выполняет только владелец аккаунта.
 3. В Google Cloud открыть существующий проект Studelyx и настроить Google Auth Platform.
-4. Создать Web OAuth Client ID. Его значение записать одной строкой в `GOOGLE-CLIENT-ID.txt` рядом с `START-STUDY8-SERVER.bat`.
+4. Создать Web OAuth Client ID. Его значение записать одной строкой в `GOOGLE-CLIENT-ID.txt` рядом с `START-STUDELYX-SERVER.bat`.
 5. Создать Android OAuth Client для пакета `ua.study8.app` и SHA-1 сертификата устанавливаемой сборки.
 
 ## Загрузка по закрытой ссылке
@@ -33,13 +33,13 @@
 
 ## Повторная сборка
 
-Запустить `BUILD-PLAY-AAB.bat` либо выполнить:
+Запустить `scripts\windows\BUILD-PLAY-AAB.bat` либо выполнить:
 
 ```powershell
 npm run android:aab:play
 ```
 
-Полная локальная APK по-прежнему собирается через `BUILD-ANDROID-APK.bat`.
+Полная локальная APK по-прежнему собирается через `scripts\windows\BUILD-ANDROID-APK.bat`.
 
 Официальные справки:
 

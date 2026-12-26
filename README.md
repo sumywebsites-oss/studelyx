@@ -1,46 +1,43 @@
-![Studelyx — расписание, задания и учебные материалы](docs/github/studelyx.png)
+[![Studelyx · Расписание, задания и учебники](docs/github/cover.svg)](https://studelyx.web.app/)
 
 <p align="center">
-  <a href="https://github.com/sumywebsites-oss/studelyx/releases/download/v1.4.1/Studelyx-Setup-1.0.4_1-x64.exe" title="Скачать Studelyx 1.0.4_1 для Windows x64"><img src="docs/github/nav/windows.png" width="213" height="46" alt="Скачать для Windows"></a>
-  <a href="https://github.com/sumywebsites-oss/studelyx/releases" title="Все опубликованные версии"><img src="docs/github/nav/releases.png" width="118" height="46" alt="Releases"></a>
-  <a href="CHANGELOG.md" title="История изменений"><img src="docs/github/nav/changelog.png" width="140" height="46" alt="Что нового"></a>
-  <a href="#локальный-запуск" title="Запустить Studelyx из исходников"><img src="docs/github/nav/start.png" width="108" height="46" alt="Запуск"></a>
-  <a href="https://github.com/sumywebsites-oss/studelyx/issues" title="Посмотреть задачи или сообщить об ошибке"><img src="docs/github/nav/issues.png" width="101" height="46" alt="Issues"></a>
+  <a href="https://studelyx.web.app/"><b>Официальный сайт</b></a>　·　
+  <a href="https://study8-503812.web.app/"><b>Открыть в браузере</b></a>　·　
+  <a href="https://github.com/sumywebsites-oss/studelyx/releases">Все загрузки</a>　·　
+  <a href="CHANGELOG.md">Что нового</a>　·　
+  <a href="https://send.monobank.ua/jar/32Q4cw4XoP">♡ Поддержать разработчика</a>
 </p>
 
-# Studelyx
+## Начать со Studelyx
 
-Studelyx помогает школьнику спланировать день. В расписании видно, какой урок идёт и сколько осталось до звонка. Из карточки предмета можно открыть учебник, посмотреть задание и отметить его выполненным.
+Утром открой расписание и подключись к уроку. После занятия добавь фотографию задания, открой нужную страницу учебника и запусти таймер фокуса. Можно начать с локального профиля и подключить синхронизацию позже.
 
-## На компьютере и телефоне
+**[Скачать Studelyx 1.0.5 RC3 UI11 для Windows x64](https://github.com/sumywebsites-oss/studelyx/releases/download/windows-rust/Studelyx-Install-v3-1.0.5-RC3-UI11-x64.exe)** · [Контрольная сумма](https://github.com/sumywebsites-oss/studelyx/releases/download/windows-rust/Studelyx-Install-v3-1.0.5-RC3-UI11-x64.exe.sha256)
 
-| Платформа | Что можно попробовать |
+Это предварительный выпуск для Windows 10 и 11. На Android открой [доступные сборки](https://github.com/sumywebsites-oss/studelyx/releases). Сведения о новых версиях и ссылки для загрузки есть на [сайте](https://studelyx.web.app/#download-app).
+
+![Расписание и учебники на главной странице Studelyx](docs/github/home.jpg)
+
+| В течение дня | Что можно сделать |
 | --- | --- |
-| **Windows** | Открыть оверлей поверх другого окна, проверить время до урока, продиктовать запрос или обвести фрагмент экрана для поиска через Lens. |
-| **Android** | Добавить на главный экран виджет ближайших уроков или обратный отсчёт. Выбрать их можно в настройках расписания. |
-| **Браузер** | Вести расписание и домашние задания, читать свои PDF, делать заметки и сохранять резервную копию профиля. |
+| До уроков | Импортировать расписание с фотографии, проверить время и поставить напоминание |
+| На занятии | Найти материал, открыть PDF, записать заметку и сохранить страницу |
+| После уроков | Добавить домашнее задание, проверить сроки и выделить время на работу |
+| На другом устройстве | Войти в аккаунт и выбрать, какие данные переносить |
 
-## Как это выглядит
+## Обновления и помощь
 
-**Расписание на неделю.** Уроки собраны по дням. Карточка занятия связывает предмет, преподавателя, кабинет и время.
+- [Журнал изменений](CHANGELOG.md) объединяет выпуски 1.0.5 и показывает подготовку к RC4 отдельно.
+- [Сообщить об ошибке](https://github.com/sumywebsites-oss/studelyx/issues) можно без паролей, кодов входа и снимков с личными данными.
+- [Поддержать разработчика через monobank](https://send.monobank.ua/jar/32Q4cw4XoP) можно добровольно. Для использования Studelyx это не требуется.
 
-![Неделя в Studelyx с уроками по дням](docs/github/schedule-week.webp)
+### Ветки разработки
 
-<details>
-<summary>Посмотреть настройки автоматизации отдельного урока</summary>
+| [alpha](https://github.com/sumywebsites-oss/studelyx/tree/alpha) | [beta](https://github.com/sumywebsites-oss/studelyx/tree/beta) | [rc](https://github.com/sumywebsites-oss/studelyx/tree/rc) | [releases](https://github.com/sumywebsites-oss/studelyx/tree/releases) |
+| --- | --- | --- | --- |
+| Первые эксперименты | Проверка функций | Кандидаты на выпуск | Подготовленные выпуски |
 
-Для занятия можно выбрать момент напоминания и время открытия ссылки относительно звонка.
-
-![Выбор момента напоминания и открытия ссылки на занятие](docs/github/lesson-rules.webp)
-
-</details>
-
-## Версии в тестировании
-
-- **Windows 1.0.5 RC1.** Проверены запуск и перезапуск, локальная диктовка и открытие оверлея поверх игр. В эксклюзивном полноэкранном режиме игра может вернуться в окно после закрытия оверлея.
-- **Android 1.0 Beta, сборка 9.** Обновление с беты 8 и оба виджета проверены на эмуляторе Android 15. Ещё проверяем вход Google на физическом телефоне и доставку уведомлений с урока Teams.
-
-Кнопка «Скачать для Windows» вверху страницы загружает установщик Studelyx 1.0.4_1 для Windows x64.
+Ветки созданы от общей базы исходников. Установщики и их версии опубликованы в [GitHub Releases](https://github.com/sumywebsites-oss/studelyx/releases). В этой части репозитория доступна ранняя сборка с Electron. Ветка пока не содержит исходников оболочки Windows на Rust из UI11.
 
 ## Локальный запуск
 
@@ -63,3 +60,13 @@ npm run dev
 Библиотеку можно наполнить собственными PDF. Для собственного Firebase-проекта задайте веб-конфигурацию в `src/services/firebase.ts` и положите клиентский файл Android в `android/app/google-services.json`. О подключении телефона к личному серверу и переносе данных читайте в [руководстве по синхронизации](docs/LOCAL-SYNC.md).
 
 Для сборки Windows соберите [модуль калькулятора](native/calculator-engine/README.md). Файлы для локальной диктовки, версии и контрольные суммы перечислены в [описании голосового модуля](electron/native/overlay-speech/NOTICE.txt).
+
+### Для разработчиков
+
+[Локальная синхронизация](docs/LOCAL-SYNC.md) · [Облачный сервер](docs/development/CLOUD-DEPLOY.md) · [Microsoft Teams](docs/development/MICROSOFT_TEAMS_SETUP.md) · [Сборка для тестирования Google Play](docs/development/PLAY-PUBLISHING.md)
+
+Сценарии сборки для Windows лежат в [scripts/windows](scripts/windows).
+
+---
+
+© 2026 Studelyx Team. Права на сторонние библиотеки и материалы принадлежат их авторам.

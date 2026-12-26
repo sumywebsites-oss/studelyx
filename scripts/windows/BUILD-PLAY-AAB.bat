@@ -2,7 +2,7 @@
 title Studelyx Play Internal Sharing Builder
 if not defined JAVA_HOME set "JAVA_HOME=%ProgramFiles%\Android\Android Studio\jbr"
 if not defined ANDROID_HOME set "ANDROID_HOME=%LOCALAPPDATA%\Android\Sdk"
-cd /d "%~dp0"
+cd /d "%~dp0..\.."
 call npm run build:android:play
 if errorlevel 1 goto failed
 cd android
